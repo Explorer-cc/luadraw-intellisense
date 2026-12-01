@@ -1,0 +1,405 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { parseCatalog } from "../../catalog/schema";
+import { Engine } from "../../src/engine/engine";
+import { defaultSettings, type Settings } from "../../src/engine/model";
+
+const catalog = parseCatalog(
+  JSON.parse(readFileSync("src/generated/api-catalog.json", "utf8")),
+);
+const uri = "file:///drawing.tex";
+const block = (body: string, star = true, options = ""): string =>
+  `\\begin{luadraw${star ? "*" : ""}}{${options}}\n${body}\n\\end{luadraw${star ? "*" : ""}}`;
+
+function fixture(
+  body: string,
+  flags = "",
+  settings: Settings = defaultSettings,
+) {
+  const engine = new Engine(catalog);
+  const marked = `\\usepackage[${flags}]{luadraw}\n${body}`;
+  const offset = marked.indexOf("¦");
+  const text = marked.replace("¦", "");
+  engine.update({ uri, version: 1, text }, settings);
+  const diagnostics = () => engine.diagnostics(uri);
+  const labels = () =>
+    engine.completions(uri, offset).map((item) => item.label);
+  return { engine, text, offset, diagnostics, labels };
+}
+
+describe("embedded LuaDraw 3.7 editor behavior", () => {
+  it("infers constructor helpers and parameter passthrough without inventing a 3D receiver", () => {
+    const sample = fixture(
+      block(
+        "local function makeGraph() return luadraw.graph:new{} end\nlocal function keep(x) return x end\nlocal g=keep(makeGraph()); g:¦",
+      ),
+      "3d",
+    );
+    expect(sample.labels()).toContain("Dpolyline2");
+    expect(sample.labels()).not.toContain("Dpolyline3d");
+    const recursive = fixture(
+      block("local function again() return again() end; local g=again(); g:¦"),
+    );
+    expect(recursive.labels()).not.toContain("Dpolyline2");
+  });
+
+  it("completes at the first character of an existing method and replaces the whole name", () => {
+    const sample = fixture(
+      block("local g=luadraw.graph:new{}\ng:¦Dcartesian({})"),
+    );
+    const item = sample.engine
+      .completions(uri, sample.offset)
+      .find(({ label }) => label === "Dpolyline2");
+    expect(item?.insertText).toBe("Dpolyline2");
+    expect(item?.range).toEqual({
+      start: sample.offset,
+      end: sample.offset + "Dcartesian".length,
+    });
+  });
+
+  it("uses lexical scopes and publishes parallel writes after evaluating the old RHS", () => {
+    const sample = fixture(
+      block(
+        "local g, h = luadraw.graph:new{}, luadraw.graph3d:new{}\ng,h=h,g\ndo local h=1 end\nh:¦",
+      ),
+      "3d",
+    );
+    expect(sample.labels()).toContain("Dpolyline2");
+    expect(sample.labels()).not.toContain("Dpolyline3d");
+    const names = fixture(
+      block("do local hidden = 1 end\nlocal early = 2\n¦\nlocal later=3"),
+    );
+    expect(names.labels()).toContain("early");
+    expect(names.labels()).not.toContain("hidden");
+    expect(names.labels()).not.toContain("later");
+  });
+
+  it("updates captured variables and keeps independent constructed instances apart", () => {
+    const sample = fixture(
+      block(
+        "local source=luadraw.graph:new{}\nlocal function get() return source end\nlocal saved=get()\nsource=luadraw.graph3d:new{}\nlocal next=get()\nnext.Patched=42\nsaved.Patched()\nnext:¦",
+      ),
+      "3d",
+    );
+    expect(sample.labels()).toContain("Dpolyline3d");
+    expect(
+      sample
+        .diagnostics()
+        .filter((item) => item.code === "unknown-member")
+        .map((item) => sample.text.slice(item.range.start, item.range.end)),
+    ).toEqual(["Patched"]);
+  });
+
+  it("distinguishes real grouping from a function's argument delimiters", () => {
+    const setup =
+      "local function pair() return luadraw.graph:new{}, luadraw.graph3d:new{} end\n" +
+      "local function second(a,b) return b end\n";
+    const expanded = fixture(
+      block(setup + "local g = second(pair()); g:¦"),
+      "3d",
+    );
+    const grouped = fixture(
+      block(setup + "local g = second((pair())); g:¦"),
+      "3d",
+    );
+    expect(expanded.labels()).toContain("Dpolyline3d");
+    expect(grouped.labels()).not.toContain("Dpolyline3d");
+  });
+
+  it("uses precise UTF-16 offsets and isolates stale and reopened snapshots", () => {
+    const sample = fixture(
+      block("local g=luadraw.graph:new{} -- 样例 😀\ng:¦Dpolyline({0, 1})"),
+    );
+    const engine = sample.engine;
+    expect(engine.hover(uri, sample.offset + 2)?.range).toEqual({
+      start: sample.offset,
+      end: sample.offset + "Dpolyline".length,
+    });
+    engine.update({ uri, version: 0, text: "" }, defaultSettings);
+    expect(engine.hover(uri, sample.offset + 2)?.markdown).toContain(
+      "polygonal",
+    );
+    expect(() =>
+      engine.update({ uri, version: 1, text: "" }, defaultSettings),
+    ).toThrow(/version 1/);
+    const second = "file:///second.tex";
+    engine.update(
+      { uri: second, version: 5, text: sample.text },
+      { ...defaultSettings, hover: false },
+    );
+    expect(engine.hover(second, sample.offset + 2)).toBeUndefined();
+    expect(engine.hover(uri, sample.offset + 2)).toBeDefined();
+    engine.close(uri);
+    expect(engine.hover(uri, sample.offset + 2)).toBeUndefined();
+    engine.update({ uri, version: 0, text: sample.text }, defaultSettings);
+    expect(engine.hover(uri, sample.offset + 2)).toBeDefined();
+    engine.dispose();
+    expect(engine.completions(uri, sample.offset)).toEqual([]);
+  });
+
+  it("isolates nonexecuting chunks and joins ambiguous starred execution", () => {
+    const initial = block("global = luadraw.graph:new{}; local hidden=global");
+    const text = "global = luadraw.graph3d:new{}";
+    const nonstar = fixture(
+      `${initial}\n${block(text, false, "exec=false")}\n${block("global:¦")}`,
+      "3d",
+    );
+    expect(nonstar.labels()).toContain("Dpolyline2");
+    expect(nonstar.labels()).not.toContain("Dpolyline3d");
+    const star = fixture(
+      `${initial}\n${block(text, true, "exec=false")}\n${block("global:¦")}`,
+      "3d",
+    );
+    expect(star.labels()).toContain("Dpolyline3d");
+    const local = fixture(`${initial}\n${block("hid¦")}`, "3d");
+    expect(local.labels()).not.toContain("hidden");
+  });
+
+  it("does not treat shadowed require and standard libraries as built-ins", () => {
+    const sample = fixture(
+      block(
+        'local require = function(x) return x end\nrequire "luadraw_dec¦"\nlocal table={custom=1}',
+      ),
+    );
+    expect(sample.labels()).not.toContain("luadraw_decorations");
+    const library = fixture(block("local table={custom=1}; table.¦"));
+    expect(library.labels()).toEqual(["custom"]);
+    const builtin = fixture(
+      block('local loadModule=require; loadModule("luadraw_dec¦")'),
+    );
+    expect(builtin.labels()).toContain("luadraw_decorations");
+  });
+
+  it("updates inherited methods only after their transitive extension loads", () => {
+    const sample = fixture(
+      block(
+        "local g = luadraw.graph3d:new{}\ng:Dpolyline({}, 'red')\nrequire 'luadraw_linprog'\ng:Dpolyline({}, 'red')",
+      ),
+      "3d",
+    );
+    const first = sample.text.indexOf("Dpolyline");
+    const last = sample.text.lastIndexOf("Dpolyline");
+    expect(sample.engine.hover(uri, first + 1)?.markdown).toContain(
+      "files/luadraw_graph.lua:",
+    );
+    expect(sample.engine.hover(uri, last + 1)?.markdown).toContain(
+      "files/extensions/luadraw_decorations.lua:",
+    );
+  });
+
+  it("does not replay a cached request and distinguishes the raw suffix key", () => {
+    const sample = fixture(
+      block(
+        "luadraw.shift = function(patched) return patched end\nrequire 'luadraw_transformations.lua'\nluadraw.shift(1)\nrequire 'luadraw_transformations'\nluadraw.shift(1)",
+      ),
+    );
+    const cached = sample.text.indexOf("luadraw.shift(1)");
+    const replayed = sample.text.lastIndexOf("luadraw.shift(1)");
+    expect(
+      sample.engine.hover(uri, cached + "luadraw.sh".length)?.markdown,
+    ).toContain("shift(patched)");
+    expect(
+      sample.engine.hover(uri, replayed + "luadraw.sh".length)?.markdown,
+    ).toContain("files/luadraw_transformations.lua:");
+  });
+
+  it("keeps the decoration method guard tied to the first require", () => {
+    const tail =
+      "\nluadraw.graph3d = require 'luadraw_graph3d'\nrequire 'luadraw_decorations'\nlocal g=luadraw.graph3d:new{}\ng:Dang¦le3d(0, 1, 2)";
+    const cached = fixture(block("require 'luadraw_decorations'" + tail));
+    const conditional = fixture(
+      block("if outside then require 'luadraw_decorations' end" + tail),
+    );
+    const firstHover = cached.engine.hover(uri, cached.offset)?.markdown;
+    expect(firstHover).toContain("files/luadraw_graph3d.lua:");
+    expect(firstHover).not.toContain(
+      "files/extensions/luadraw_decorations.lua:",
+    );
+    const secondHover = conditional.engine.hover(
+      uri,
+      conditional.offset,
+    )?.markdown;
+    expect(secondHover).toContain("files/luadraw_graph3d.lua:");
+    expect(secondHover).toContain("files/extensions/luadraw_decorations.lua:");
+  });
+
+  it("models graph2d's returned class as the graph table, not a new subclass", () => {
+    const sample = fixture(
+      block(
+        "local class = require 'luadraw_graph2d'\nlocal g = luadraw.graph:new{}\nclass.Added = function(self, point) return point end\ng:Add¦",
+      ),
+    );
+    expect(sample.labels()).toContain("Added");
+  });
+
+  it("completes options by argument and documents defaults in the same contract", () => {
+    const sample = fixture(block("local g=luadraw.graph:new{win¦}"));
+    expect(sample.engine.completions(uri, sample.offset)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          label: "window",
+          insertText: "window = ${1}",
+        }),
+      ]),
+    );
+    const existing = fixture(
+      block('local g=luadraw.graph:new{["wind¦"]={-1,1}}'),
+    );
+    expect(existing.engine.completions(uri, existing.offset)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          label: "window",
+          insertText: "window",
+          snippet: false,
+        }),
+      ]),
+    );
+    const hover = fixture(
+      block("local g=luadraw.graph:new{}; g:Dcartesian(math.sin,{nb¦div=4})"),
+    );
+    expect(hover.engine.hover(uri, hover.offset)?.markdown).toMatch(
+      /default 4\b/i,
+    );
+    const labels = fixture(
+      block('local g=luadraw.graph:new{}; g:Dlabel("A", 0, {}, "B", 1, {po¦})'),
+    );
+    expect(labels.labels()).toContain("pos");
+  });
+
+  it("accepts partial windows and distinguishes ignored fields from runtime type errors", () => {
+    const partial = fixture(
+      block(
+        "local g=luadraw.graph:new{window={-1,1},margin=0}; g:Arrows('-Stealth'); g:Dpolyline({},'red')",
+      ),
+    );
+    expect(partial.diagnostics()).toEqual([]);
+    const invalid = fixture(
+      block(
+        "local g=luadraw.graph:new{widnow={-1,1},margin={1,1}}; g:Dpolyline(42)",
+      ),
+    );
+    expect(invalid.diagnostics().map((item) => item.code)).toEqual([
+      "unknown-option",
+      "option-type",
+      "argument-type",
+    ]);
+    expect(invalid.diagnostics()[0]?.message).toContain("ignored");
+    expect(invalid.diagnostics()[2]?.message).toContain("no polyline is drawn");
+    const ignored = fixture(
+      block(
+        "local g=luadraw.graph:new{}; g:Daffinebypiece({{0,1},{{1,0}}},{discont=false})",
+      ),
+    );
+    expect(ignored.diagnostics()).toEqual([
+      expect.objectContaining({
+        severity: "warning",
+        code: "option-value",
+        message: expect.stringContaining("ignores discont = false"),
+      }),
+    ]);
+  });
+
+  it("suggests actual projection modes and describes the unsuccessful fallback for a typo", () => {
+    const sample = fixture(
+      block('local g=luadraw.graph3d:new{viewdir="¦"}'),
+      "3d",
+    );
+    expect(sample.labels()).toEqual(expect.arrayContaining(["osi", "yOx"]));
+    expect(
+      fixture(
+        block('local g=luadraw.graph3d:new{viewdir="osi"}'),
+        "3d",
+      ).diagnostics(),
+    ).toEqual([]);
+    expect(
+      fixture(
+        block('local g=luadraw.graph3d:new{viewdir="orth0"}'),
+        "3d",
+      ).diagnostics(),
+    ).toEqual([
+      expect.objectContaining({
+        code: "option-value",
+        message: expect.stringContaining("orthographic"),
+      }),
+    ]);
+  });
+
+  it("keeps options editor help for direct aliases but avoids closed checks on open tables", () => {
+    const sample = fixture(
+      block("local opts = {win¦}; local g=luadraw.graph:new(opts)"),
+    );
+    expect(sample.labels()).toContain("window");
+    const unknownKey = fixture(
+      block(
+        "local opts={widnow={-1,1}}; opts[key]=2; local g=luadraw.graph:new(opts)",
+      ),
+    );
+    const escape = fixture(
+      block(
+        "local opts={widnow={-1,1}}; mutate(opts); local g=luadraw.graph:new(opts)",
+      ),
+    );
+    expect(unknownKey.diagnostics()).toEqual([]);
+    expect(escape.diagnostics()).toEqual([]);
+  });
+
+  it("selects the innermost call and preserves errors while a user is typing", () => {
+    const prefix = "local g=luadraw.graph:new{}; local Z=luadraw.cpx.Z; ";
+    const inner = fixture(
+      block(`${prefix}g:Dpolyline({Z(0,¦0), Z(1,1)}, false, "red")`),
+    );
+    expect(inner.engine.signature(uri, inner.offset)?.activeParameter).toBe(1);
+    expect(
+      inner.engine.signature(uri, inner.offset)?.signatures[0]?.label,
+    ).toContain("Z(");
+    const outer = fixture(
+      block(`${prefix}g:Dpolyline({Z(0,0), Z(1,1)}, false, ¦"red")`),
+    );
+    expect(outer.engine.signature(uri, outer.offset)?.activeParameter).toBe(2);
+    const incomplete = fixture(block(`${prefix}g:Dpolyline(¦`));
+    expect(
+      incomplete.engine.signature(uri, incomplete.offset)?.signatures[0]?.label,
+    ).toContain("Dpolyline");
+    expect(incomplete.diagnostics().map((item) => item.severity)).toEqual([
+      "error",
+    ]);
+  });
+
+  it("suppresses only macro-dependent failures and uses raw star syntax", () => {
+    const drawing =
+      "local g=luadraw.graph:new{}\nlocal value=\\myLuaValue\ng:Dpolyline(value)\ng:Dpolyline(42)";
+    const soft = fixture(block(drawing, false));
+    expect(soft.diagnostics().map((item) => item.code)).toEqual([
+      "argument-type",
+    ]);
+    expect(
+      fixture(block(drawing))
+        .diagnostics()
+        .map((item) => item.severity),
+    ).toContain("error");
+  });
+
+  it("keeps host namespace extensions open and honors return identity", () => {
+    const alias = fixture(
+      block(
+        "local a={}; local b=table.append(a,{}); b.saved=luadraw.graph:new{}; a.saved:¦",
+      ),
+    );
+    expect(alias.labels()).toContain("Dpolyline2");
+    const fresh = fixture(
+      block(
+        "local a={}; local b=table.copy(a); b.saved=luadraw.graph:new{}; a.saved:¦",
+      ),
+    );
+    expect(fresh.labels()).not.toContain("Dpolyline2");
+    const host = fixture(
+      block(
+        "local x=table.cop¦y({}); local y=table.notCatalogued; local z=os.type",
+      ),
+    );
+    expect(host.engine.hover(uri, host.offset)?.markdown).toContain(
+      "lualibs-2.76",
+    );
+    expect(host.diagnostics()).toEqual([]);
+  });
+});

@@ -1,0 +1,671 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_cvx_polyhedra_nets:graph3d:method:Dpolyhedron_net",
+      "summary": "Draw the 2D or 3D net of a convex polyhedron.",
+      "description": "Uses Dpolyline for the flattened facets and any gluing tabs, and Dfacet for the 3D version. Optionally labels 2D facets and both members of each cut-edge pair. Prints the net’s 2D bounds to the terminal.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "g:Dpolyhedron_net(P, options)",
+          "parameters": [
+            {
+              "name": "P",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Convex polyhedron with a vertices array of 3D points and a facets array of one-based vertex-index lists.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Unfolding and rendering options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "luadraw_cvx_polyhedra_nets.Dpolyhedron_net"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [
+        "g:Dpolyhedron_net(P, {tabs = true, facet_name = true, edge_name = true})"
+      ],
+      "limitations": [
+        "For 2D edge labels, also enable tabs; the drawing code otherwise tries to iterate over a missing twins list. In 3D, opening 0 hits the undefined poly2facet call in unfold_polyhedron."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+          "startLine": 337,
+          "endLine": 376
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-cvx-polyhedra-nets.tex",
+          "startLine": 60,
+          "endLine": 82
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_cvx_polyhedra_nets:luadraw:function:unfold_polyhedron",
+      "summary": "Unfold a convex polyhedron into a net.",
+      "description": "Build a facet tree from shared edges or from a supplied model, then rotate each facet around its hinge with its parent. An opening of 1 makes the facets coplanar; 2D mode expresses them as complex points in the plane of the net and can add gluing tabs.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "luadraw.unfold_polyhedron(P, options)",
+          "parameters": [
+            {
+              "name": "P",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Convex polyhedron with a vertices array of 3D points and a facets array of one-based vertex-index lists.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Unfolding, flattening, and tab options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "luadraw_cvx_polyhedra_nets.unfold_polyhedron"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "table"
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Net with facets in input facet order, tree, and bounds. Each tree node is {ancestor, n1, n2, angle, vertices, index}; ancestor is the parent’s tree index (0 for the root), n1 and n2 identify its hinge, angle is in degrees, and index identifies the original facet. With tabs, the result also contains tabs and twins. A rejected model can return nil."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [
+        "local net = luadraw.unfold_polyhedron(P, {tabs = true, rotate = -90})"
+      ],
+      "limitations": [
+        "Use convex solids only. Opening 0 in 3D calls an undefined global poly2facet in the stock module; it does not reliably return unmodified facets. A custom model must be connected and acyclic."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+          "startLine": 118,
+          "endLine": 334
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-cvx-polyhedra-nets.tex",
+          "startLine": 5,
+          "endLine": 58
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_cvx_polyhedra_nets:luadraw:function:unfold_tree",
+      "summary": "Reopen a polyhedron from its saved facet tree.",
+      "description": "Deep-copies the tree and reuses the stored hinges and dihedral angles. With no facet selection the hinges compose in parent-before-child order. Selecting a facet rotates its descendants with it, without separately opening their hinges.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "luadraw.unfold_tree(tree, factor, num)",
+          "parameters": [
+            {
+              "name": "tree",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "number"
+                    }
+                  ]
+                }
+              },
+              "description": "Tree returned by unfold_polyhedron.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "factor",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Multiplier applied to each selected hinge angle. Use 0 for folded and 1 for fully open.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "1"
+            },
+            {
+              "name": "num",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Original one-based facet index whose subtree should rotate. Omit to open the entire tree.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "nil"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                }
+              },
+              "description": "Lists of 3D facet vertices in tree order, not original facet order."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": ["local facets = luadraw.unfold_tree(net.tree, 0.5)"],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+          "startLine": 77,
+          "endLine": 115
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-cvx-polyhedra-nets.tex",
+          "startLine": 151,
+          "endLine": 153
+        }
+      ],
+      "review": "verified"
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "luadraw_cvx_polyhedra_nets.Dpolyhedron_net",
+      "fields": [
+        {
+          "name": "opening",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Opening fraction. At 1 the facets become coplanar; intermediate values partially unfold the solid. Forced to 1 in 2D mode.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 337,
+              "endLine": 349
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 122,
+              "endLine": 130
+            }
+          ]
+        },
+        {
+          "name": "root",
+          "type": {
+            "kind": "number"
+          },
+          "description": "One-based facet number used as the root of the automatic unfolding tree. An explicit model determines its own root.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 337,
+              "endLine": 349
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 123,
+              "endLine": 124
+            }
+          ]
+        },
+        {
+          "name": "model",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "array",
+              "element": {
+                "kind": "number"
+              }
+            }
+          },
+          "description": "Chains of adjacent facet indices, where consecutive indices specify parent and child. Each non-root facet must have exactly one parent and be reachable from the root.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 337,
+              "endLine": 349
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 128,
+              "endLine": 129
+            }
+          ]
+        },
+        {
+          "name": "to2d",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Flatten the fully opened facets to complex coordinates in the net plane. Implied by tabs.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 337,
+              "endLine": 349
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 124,
+              "endLine": 130
+            }
+          ]
+        },
+        {
+          "name": "tabs",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Add gluing tabs and report the matching cut edge pairs. Implies to2d.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 337,
+              "endLine": 349
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 126,
+              "endLine": 130
+            }
+          ]
+        },
+        {
+          "name": "tabs_wd",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Perpendicular thickness of each glue tab, in net coordinates.",
+          "optional": true,
+          "defaultText": "0.2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 337,
+              "endLine": 349
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 131,
+              "endLine": 131
+            }
+          ]
+        },
+        {
+          "name": "tabs_lg",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Ratio of a glue tab’s shorter side to the edge length, normally between 0 and 1.",
+          "optional": true,
+          "defaultText": "0.5",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 337,
+              "endLine": 349
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 132,
+              "endLine": 133
+            }
+          ]
+        },
+        {
+          "name": "rotate",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Rotation in degrees: in the 2D net plane or around the normal through the root facet centroid in 3D.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 337,
+              "endLine": 349
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 125,
+              "endLine": 125
+            }
+          ]
+        },
+        {
+          "name": "facet_name",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Write the original facet number at its centroid in a 2D net.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 344,
+              "endLine": 366
+            }
+          ]
+        },
+        {
+          "name": "edge_name",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Write matching edge numbers at both edges of each 2D cut pair. Requires tabs.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 345,
+              "endLine": 363
+            }
+          ]
+        },
+        {
+          "name": "tabs_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ drawing options for the glue tabs.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 346,
+              "endLine": 354
+            }
+          ]
+        },
+        {
+          "name": "facet_options",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
+          },
+          "description": "TikZ options string for 2D facets, or a Dfacet options table for 3D facets. Nil uses the called drawing method’s defaults.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 348,
+              "endLine": 372
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+          "startLine": 337,
+          "endLine": 374
+        }
+      ]
+    },
+    {
+      "id": "luadraw_cvx_polyhedra_nets.unfold_polyhedron",
+      "fields": [
+        {
+          "name": "opening",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Opening fraction. At 1 the facets become coplanar; intermediate values partially unfold the solid. Forced to 1 in 2D mode.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 122,
+              "endLine": 130
+            }
+          ]
+        },
+        {
+          "name": "root",
+          "type": {
+            "kind": "number"
+          },
+          "description": "One-based facet number used as the root of the automatic unfolding tree. An explicit model determines its own root.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 123,
+              "endLine": 124
+            }
+          ]
+        },
+        {
+          "name": "model",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "array",
+              "element": {
+                "kind": "number"
+              }
+            }
+          },
+          "description": "Chains of adjacent facet indices, where consecutive indices specify parent and child. Each non-root facet must have exactly one parent and be reachable from the root.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 128,
+              "endLine": 129
+            }
+          ]
+        },
+        {
+          "name": "to2d",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Flatten the fully opened facets to complex coordinates in the net plane. Implied by tabs.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 124,
+              "endLine": 130
+            }
+          ]
+        },
+        {
+          "name": "tabs",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Add gluing tabs and report the matching cut edge pairs. Implies to2d.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 126,
+              "endLine": 130
+            }
+          ]
+        },
+        {
+          "name": "tabs_wd",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Perpendicular thickness of each glue tab, in net coordinates.",
+          "optional": true,
+          "defaultText": "0.2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 131,
+              "endLine": 131
+            }
+          ]
+        },
+        {
+          "name": "tabs_lg",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Ratio of a glue tab’s shorter side to the edge length, normally between 0 and 1.",
+          "optional": true,
+          "defaultText": "0.5",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 132,
+              "endLine": 133
+            }
+          ]
+        },
+        {
+          "name": "rotate",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Rotation in degrees: in the 2D net plane or around the normal through the root facet centroid in 3D.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+              "startLine": 125,
+              "endLine": 125
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+          "startLine": 118,
+          "endLine": 133
+        }
+      ]
+    }
+  ]
+}

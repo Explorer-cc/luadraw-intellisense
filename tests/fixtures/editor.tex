@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{luadraw}
+\begin{document}
+Dcartesian is ordinary text here.
+local outside = = 2
+\begin{luadraw}{name=visual}
+local function sample(x) return x end
+local function makeGraph() return luadraw.graph:new{window={-1,1}} end
+local g = makeGraph()
+table.unpack()
+g:Arrows
+g:Dcartesian(sample, {nbdiv=4})
+g:Daffinebypiece({{0,1},{{1,0}}}, {discont=false})
+local absent = g.LuaDrawNoSuchMethod
+\end{luadraw}
+\begin{luadraw*}{name=broken}
+local syntax = = 1
+require "luadraw_shadedforms"
+g:D
+\end{luadraw*}
+
+\end{document}

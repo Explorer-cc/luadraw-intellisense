@@ -1,0 +1,7 @@
+dist/
+*.vsix
+catalog/sources/
+catalog/baseline.json
+catalog/inventory.json
+src/generated/
+luadraw-src-v3.7/

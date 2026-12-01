@@ -1,0 +1,3316 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Cone_outline",
+      "summary": "Computes the characteristic outline elements of a cone (without facets), taking the projection mode and 3D matrix into account.",
+      "description": "Builds an orthonormal frame of the base plane (ld.orthoframe), transforms it and the axis by the graph's 3D matrix, solves for the two base points where the tangent plane contains the observer direction (ld.solve over [-pi,pi], camera-based normal in central projection), and assembles the visible/hidden outlines and the side path as Dpath3d-style instruction lists. When the base circle is visible it is part of the visible path and of the sections; otherwise the visible silhouette uses two tangent generators. When no tangency exists, the base circle (or the side circle facing the observer) is returned instead. Dispatch: a call with a single trailing point after B and R (the three-argument form B, R, H) is the right form (H arrives in the V slot, axis V = H-B); the V/H form is used when the fourth argument is a point3d.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Cone_outline/1",
+          "label": "graph3d:Cone_outline(B, R, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the circular base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Vertex point3d of the cone; the cone is right (axis HB, base orthogonal to it).",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "table"
+              },
+              "description": "A record with side, hiddenside, visible and hidden paths; section and hiddensection lists of paths; angle in projected degrees relative to screen horizontal; and tangency points when found."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Cone_outline/2",
+          "label": "graph3d:Cone_outline(B, R, V, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the circular base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Non-zero vector normal to the base plane (tilted cone).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Vertex point3d of the cone.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "table"
+              },
+              "description": "A record with side, hiddenside, visible and hidden paths; section and hiddensection lists of paths; angle in projected degrees relative to screen horizontal; and tangency points when found."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 19,
+          "endLine": 84
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 602,
+          "endLine": 633
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Cone_tangency",
+      "summary": "Returns the tangency points of a cone with the viewing direction.",
+      "description": "Thin wrapper over graph3d:Cone_outline returning its tangency field.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Cone_tangency/1",
+          "label": "graph3d:Cone_tangency(B, R, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Vertex point3d; right cone.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "The two base tangency points, or nil when no pair is found."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Cone_tangency/2",
+          "label": "graph3d:Cone_tangency(B, R, V, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Base-normal vector (tilted cone).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Vertex point3d.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "The two base tangency points, or nil when no pair is found."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 292,
+          "endLine": 296
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 634,
+          "endLine": 648
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 19,
+          "endLine": 84
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Cylinder_outline",
+      "summary": "Computes the characteristic outline elements of a cylinder (without facets).",
+      "description": "Same machinery as graph3d:Cone_outline for a cylinder: the tangency list has four points (two per base); each visible base appears as a section path, hidden bases go to the hidden path, and the side path concatenates the two silhouette generators with the two base arcs. Dispatch: same as the cone outline — H in the V slot selects the right form, an explicit V followed by H selects the tilted form.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Cylinder_outline/1",
+          "label": "graph3d:Cylinder_outline(B, R, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the first circular base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second base; the cylinder is right (axis HB).",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "table"
+              },
+              "description": "A record with side, hiddenside, visible and hidden paths; section and hiddensection lists of paths; angle in projected degrees relative to screen horizontal; and tangency points when found."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Cylinder_outline/2",
+          "label": "graph3d:Cylinder_outline(B, R, V, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the first circular base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Non-zero vector normal to the bases (tilted cylinder).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second base.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "table"
+              },
+              "description": "A record with side, hiddenside, visible and hidden paths; section and hiddensection lists of paths; angle in projected degrees relative to screen horizontal; and tangency points when found."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 86,
+          "endLine": 168
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 602,
+          "endLine": 633
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Cylinder_tangency",
+      "summary": "Returns the tangency points of a cylinder with the viewing direction.",
+      "description": "Thin wrapper over graph3d:Cylinder_outline returning its tangency field.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Cylinder_tangency/1",
+          "label": "graph3d:Cylinder_tangency(B, R, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the first base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second base; right cylinder.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Four tangency points (two on the first base, then two on the second), or nil when no pair is found."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Cylinder_tangency/2",
+          "label": "graph3d:Cylinder_tangency(B, R, V, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the first base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Base-normal vector (tilted cylinder).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second base.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Four tangency points (two on the first base, then two on the second), or nil when no pair is found."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 299,
+          "endLine": 303
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 634,
+          "endLine": 648
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 86,
+          "endLine": 168
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dcone",
+      "summary": "Draws a cone without facets (wireframe or gradient fill); hidden parts are drawn unless hiddenstyle is \"noline\".",
+      "description": "Draws a right or tilted circular cone, with optional side and base fills. The supplied options table is populated with defaults.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dcone/1",
+          "label": "graph3d:Dcone(C, r, V, A, options)",
+          "parameters": [
+            {
+              "name": "C",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the circular base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Non-zero vector normal to the base plane (tilted cone).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "A",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Vertex point3d of the cone.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dcone/options"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dcone/2",
+          "label": "graph3d:Dcone(C, r, A, options)",
+          "parameters": [
+            {
+              "name": "C",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the circular base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "A",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Vertex point3d; the cone is right (base orthogonal to AC).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dcone/options"
+            }
+          ],
+          "returns": [],
+          "preferred": false
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dcone/3",
+          "label": "graph3d:Dcone(A, V, r, options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Vertex point3d of the cone.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Axis vector; the base is centered at A+V (right cone, legacy syntax).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dcone/options"
+            }
+          ],
+          "returns": [],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 426,
+          "endLine": 508
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 434,
+          "endLine": 478
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 479,
+          "endLine": 494
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dcut_sphere",
+      "summary": "Draws the portion of a sphere lying in the half-space of a cutting plane.",
+      "description": "Draws the portion of the sphere on the normal side of the plane using a clipping path. The visible and hidden intersection arcs and the facing circular section can be drawn independently.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dcut_sphere/1",
+          "label": "graph3d:Dcut_sphere(C, R, P, options)",
+          "parameters": [
+            {
+              "name": "C",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the sphere.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the sphere.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "P",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                ]
+              },
+              "description": "Cutting plane {B, n}: the part drawn is the one containing the vector n; only the outside of the sphere is drawn, never the interior.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dcut_sphere/options"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "A plane missing the sphere can cause an error: Sphere_tangency returns no value, but Dcut_sphere takes the length of that result before testing for intersection.",
+        "The manual’s field list calls section a string. In 3.7 it acts as a truthy switch; use section_options for the TikZ options."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 658,
+          "endLine": 718
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 510,
+          "endLine": 533
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 565,
+          "endLine": 601
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 311,
+          "endLine": 341
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dcylinder",
+      "summary": "Draws a cylinder without facets (wireframe or gradient fill); hidden parts are drawn unless hiddenstyle is \"noline\".",
+      "description": "Draws the side and visible bases, then the analytic outlines or a faceted grid. The graph’s line and fill settings are restored afterwards. The supplied options table is populated with defaults.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dcylinder/1",
+          "label": "graph3d:Dcylinder(A, r, V, B, options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of one circular base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the bases.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Non-zero vector normal to the circular faces (tilted cylinder).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the opposite face.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dcylinder/options"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dcylinder/2",
+          "label": "graph3d:Dcylinder(A, r, B, options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of one circular base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the bases.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the opposite face; the cylinder is right (faces orthogonal to AB).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dcylinder/options"
+            }
+          ],
+          "returns": [],
+          "preferred": false
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dcylinder/3",
+          "label": "graph3d:Dcylinder(A, V, r, options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of one circular base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Axis vector; the opposite face is centered at A+V (right cylinder, legacy syntax).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the bases.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dcylinder/options"
+            }
+          ],
+          "returns": [],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 345,
+          "endLine": 423
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 434,
+          "endLine": 478
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dfrustum",
+      "summary": "Draws a truncated cone without facets (wireframe or gradient fill); the equal-radii (cylinder) path is currently broken.",
+      "description": "Draws a right or tilted truncated cone with circular bases and optional fills. The supplied options table is populated with defaults.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dfrustum/1",
+          "label": "graph3d:Dfrustum(A, R, r, V, B, options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the face with radius R.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the first face; must differ from r (R = r hits the broken cylinder path).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the second face.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Non-zero vector normal to the circular faces (tilted frustum).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second face.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dfrustum/options"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dfrustum/2",
+          "label": "graph3d:Dfrustum(A, R, r, B, options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the face with radius R.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the first face; must differ from r (R = r hits the broken cylinder path).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the second face.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second face; faces orthogonal to AB (right frustum).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dfrustum/options"
+            }
+          ],
+          "returns": [],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Equal radii reach a call to the undefined global isPoint3d before the cylinder fallback. Use Dcylinder for equal radii.",
+        "With old=true in the short form, the normal is computed before the endpoint is shifted by A: it is V−A, not V."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 511,
+          "endLine": 594
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 434,
+          "endLine": 478
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 495,
+          "endLine": 509
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dsphere",
+      "summary": "Draws a sphere without facets (outline, equator or grid, optional ball shading).",
+      "description": "Draws the apparent circle with optional ball shading, followed by either the equator or a grid, depending on mode. The supplied options table is populated with defaults.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Dsphere/1",
+          "label": "graph3d:Dsphere(A, r, options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the sphere.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing options; see the fields below.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_frustum_and_co:graph3d:method:Dsphere/options"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Equator mode expects two tangency points; a degenerate view without them cannot draw the equator."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 597,
+          "endLine": 656
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 510,
+          "endLine": 533
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Frustum_outline",
+      "summary": "Computes the characteristic outline elements of a truncated cone (without facets); delegates to the cylinder version when R = r.",
+      "description": "Identical to the cone/cylinder outline construction, with the apex replaced by the point S = (H-k*B)/(1-k) (k = r/R) so the silhouette generators stop at the small base; the tangency list has four points (two on each base). Falls back to Cylinder_outline when R equals r. Dispatch: H in the V slot selects the right form (V = H-B), an explicit V followed by H selects the tilted form.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Frustum_outline/1",
+          "label": "graph3d:Frustum_outline(B, R, r, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the base with radius R.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the first base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the second base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second base; the frustum is right (bases orthogonal to HB).",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "table"
+              },
+              "description": "A record with side, hiddenside, visible and hidden paths; section and hiddensection lists of paths; angle in projected degrees relative to screen horizontal; and tangency points when found."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Frustum_outline/2",
+          "label": "graph3d:Frustum_outline(B, R, r, V, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the base with radius R.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the first base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the second base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Non-zero vector normal to the bases (tilted frustum).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second base.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "table"
+              },
+              "description": "A record with side, hiddenside, visible and hidden paths; section and hiddensection lists of paths; angle in projected degrees relative to screen horizontal; and tangency points when found."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 171,
+          "endLine": 269
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 602,
+          "endLine": 633
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Frustum_tangency",
+      "summary": "Returns the tangency points of a truncated cone with the viewing direction.",
+      "description": "Thin wrapper over graph3d:Frustum_outline returning its tangency field.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Frustum_tangency/1",
+          "label": "graph3d:Frustum_tangency(B, R, r, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the base with radius R.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the first base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the second base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second base; right frustum.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Four tangency points (two on the first base, then two on the second), or nil when no pair is found."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Frustum_tangency/2",
+          "label": "graph3d:Frustum_tangency(B, R, r, V, H)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the base with radius R.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the first base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the second base.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "V",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Base-normal vector (tilted frustum).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "H",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the second base.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Four tangency points (two on the first base, then two on the second), or nil when no pair is found."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 305,
+          "endLine": 309
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 634,
+          "endLine": 648
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 171,
+          "endLine": 269
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Sphere_outline",
+      "summary": "Computes the apparent outline of a sphere.",
+      "description": "In affine modes the apparent circle is the great circle normal to the observer direction (expressed back in user coordinates through the inverse 3D matrix); in central projection the sphere {C,R} is intersected with the mid-camera sphere (ld.interSS) to obtain the true apparent circle.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Sphere_outline/1",
+          "label": "graph3d:Sphere_outline(C, R)",
+          "parameters": [
+            {
+              "name": "C",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the sphere.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "table"
+              },
+              "description": "A record with visible (the 3D apparent-circle path) and data = {center, radius, normal}."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 271,
+          "endLine": 288
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 602,
+          "endLine": 633
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Sphere_tangency",
+      "summary": "Returns the tangency points of the intersection circle between a sphere and a plane, with respect to the viewing direction.",
+      "description": "Intersects the plane with the sphere (ld.interPS), builds a frame of the intersection circle transformed by the 3D matrix, solves for the points where the sight direction is tangent to that circle (camera-based in central projection) and maps the solutions back through the inverse matrix.",
+      "signatures": [
+        {
+          "id": "luadraw_frustum_and_co:graph3d:method:Sphere_tangency/1",
+          "label": "graph3d:Sphere_tangency(C, R, P)",
+          "parameters": [
+            {
+              "name": "C",
+              "type": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "description": "Center point3d of the sphere.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "R",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Radius of the sphere.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "P",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                ]
+              },
+              "description": "Plane {A, n} cutting the sphere.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Tangency points in user coordinates (two or an empty list); no value when the plane does not cut the sphere."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 311,
+          "endLine": 341
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 634,
+          "endLine": 648
+        }
+      ],
+      "review": "verified"
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dcone/options",
+      "closed": true,
+      "fields": [
+        {
+          "name": "mode",
+          "type": {
+            "kind": "number"
+          },
+          "description": "1 (mGrid) draws a faceted grid; any other value draws the analytic outlines (documented default: mWireframe = 0).",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "insertDefault": 0,
+          "suggestedValues": [0, 1]
+        },
+        {
+          "name": "hiddenstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of hidden lines. An explicit style overrides the global hidden-lines setting; use noline to suppress them.",
+          "optional": true,
+          "defaultText": "luadraw.Hiddenlines and luadraw.Hiddenlinestyle or \"noline\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "suggestedValues": ["noline", "dotted", "solid"]
+        },
+        {
+          "name": "hiddencolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of hidden lines.",
+          "optional": true,
+          "defaultText": "edgecolor",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "edgecolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of visible edges.",
+          "optional": true,
+          "defaultText": "current line color",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "edgestyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of visible edges.",
+          "optional": true,
+          "defaultText": "current line style",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "edgewidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Width of the visible edges, in tenths of a point.",
+          "optional": true,
+          "defaultText": "current line width",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Fill color (color string or RGB table); an empty string leaves the solid unfilled.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "opacity",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Opacity of the fill.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "insertDefault": 1
+        },
+        {
+          "name": "gradient",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Use linear gradients for the side and visible bases when filling. False uses a uniform fill.",
+          "optional": true,
+          "defaultText": "true",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "insertDefault": true
+        },
+        {
+          "name": "gradside",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Left, middle, and right color percentages for the side gradient.",
+          "optional": true,
+          "defaultText": "{50, 10, 100}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "gradsection",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Left, middle, and right color percentages for the base gradient.",
+          "optional": true,
+          "defaultText": "{25, 18, 50}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 426,
+              "endLine": 508
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "apex",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Draw a small point at the apex in wireframe mode when there are no tangency points and the side path is nonempty.",
+          "optional": true,
+          "defaultText": "true",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 446,
+              "endLine": 448
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 492,
+              "endLine": 499
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 479,
+              "endLine": 494
+            }
+          ],
+          "insertDefault": true
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 426,
+          "endLine": 508
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 434,
+          "endLine": 478
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 479,
+          "endLine": 494
+        }
+      ]
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dcut_sphere/options",
+      "closed": true,
+      "fields": [
+        {
+          "name": "mode",
+          "type": {
+            "kind": "number"
+          },
+          "description": "0 draws the outline and equator, 1 draws the outline and faceted grid, and any other value draws the outline alone (documented constant: mBorder = 2).",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ],
+          "insertDefault": 0,
+          "suggestedValues": [0, 1, 2]
+        },
+        {
+          "name": "hiddenstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of hidden lines. An explicit style overrides the global hidden-lines setting; use noline to suppress them.",
+          "optional": true,
+          "defaultText": "luadraw.Hiddenlines and luadraw.Hiddenlinestyle or \"noline\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ],
+          "suggestedValues": ["noline", "dotted", "solid"]
+        },
+        {
+          "name": "hiddencolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of hidden lines.",
+          "optional": true,
+          "defaultText": "edgecolor",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "edgecolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of visible edges.",
+          "optional": true,
+          "defaultText": "current line color",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "edgestyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of visible edges.",
+          "optional": true,
+          "defaultText": "current line style",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "edgewidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Width of the visible edges, in tenths of a point.",
+          "optional": true,
+          "defaultText": "current line width",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Ball-shading color; an empty string leaves the sphere unfilled.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "opacity",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Opacity of the fill.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ],
+          "insertDefault": 1
+        },
+        {
+          "name": "visibletrace",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ drawing options for the visible intersection arc. An empty string suppresses the arc.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 658,
+              "endLine": 718
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 565,
+              "endLine": 601
+            }
+          ]
+        },
+        {
+          "name": "hiddentrace",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ drawing options for the hidden intersection arc. An empty string suppresses the arc.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 658,
+              "endLine": 718
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 565,
+              "endLine": 601
+            }
+          ]
+        },
+        {
+          "name": "outline",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Draw the clipping outline using the visibletrace options.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 658,
+              "endLine": 718
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 565,
+              "endLine": 601
+            }
+          ],
+          "insertDefault": false
+        },
+        {
+          "name": "section",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "When truthy, draw the full circular section if it faces the observer. Pass TikZ drawing options separately in section_options.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 658,
+              "endLine": 718
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 565,
+              "endLine": 601
+            }
+          ],
+          "insertDefault": false
+        },
+        {
+          "name": "section_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ drawing options passed to the visible section circle.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 658,
+              "endLine": 718
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 565,
+              "endLine": 601
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 658,
+          "endLine": 718
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 510,
+          "endLine": 533
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 565,
+          "endLine": 601
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 311,
+          "endLine": 341
+        }
+      ]
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dcylinder/options",
+      "closed": true,
+      "fields": [
+        {
+          "name": "mode",
+          "type": {
+            "kind": "number"
+          },
+          "description": "1 (mGrid) draws a faceted grid; any other value draws the analytic outlines (documented default: mWireframe = 0).",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "insertDefault": 0,
+          "suggestedValues": [0, 1]
+        },
+        {
+          "name": "hiddenstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of hidden lines. An explicit style overrides the global hidden-lines setting; use noline to suppress them.",
+          "optional": true,
+          "defaultText": "luadraw.Hiddenlines and luadraw.Hiddenlinestyle or \"noline\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "suggestedValues": ["noline", "dotted", "solid"]
+        },
+        {
+          "name": "hiddencolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of hidden lines.",
+          "optional": true,
+          "defaultText": "edgecolor",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "edgecolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of visible edges.",
+          "optional": true,
+          "defaultText": "current line color",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "edgestyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of visible edges.",
+          "optional": true,
+          "defaultText": "current line style",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "edgewidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Width of the visible edges, in tenths of a point.",
+          "optional": true,
+          "defaultText": "current line width",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Fill color (color string or RGB table); an empty string leaves the solid unfilled.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "opacity",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Opacity of the fill.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "insertDefault": 1
+        },
+        {
+          "name": "gradient",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Use linear gradients for the side and visible bases when filling. False uses a uniform fill.",
+          "optional": true,
+          "defaultText": "true",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "insertDefault": true
+        },
+        {
+          "name": "gradside",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Left, middle, and right color percentages for the side gradient.",
+          "optional": true,
+          "defaultText": "{50, 10, 100}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "gradsection",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Left, middle, and right color percentages for the base gradient.",
+          "optional": true,
+          "defaultText": "{25, 18, 50}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 345,
+              "endLine": 423
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 345,
+          "endLine": 423
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 434,
+          "endLine": 478
+        }
+      ]
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dfrustum/options",
+      "closed": true,
+      "fields": [
+        {
+          "name": "mode",
+          "type": {
+            "kind": "number"
+          },
+          "description": "1 (mGrid) draws a faceted grid; any other value draws the analytic outlines (documented default: mWireframe = 0).",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "insertDefault": 0,
+          "suggestedValues": [0, 1]
+        },
+        {
+          "name": "hiddenstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of hidden lines. An explicit style overrides the global hidden-lines setting; use noline to suppress them.",
+          "optional": true,
+          "defaultText": "luadraw.Hiddenlines and luadraw.Hiddenlinestyle or \"noline\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "suggestedValues": ["noline", "dotted", "solid"]
+        },
+        {
+          "name": "hiddencolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of hidden lines.",
+          "optional": true,
+          "defaultText": "edgecolor",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "edgecolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of visible edges.",
+          "optional": true,
+          "defaultText": "current line color",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "edgestyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of visible edges.",
+          "optional": true,
+          "defaultText": "current line style",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "edgewidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Width of the visible edges, in tenths of a point.",
+          "optional": true,
+          "defaultText": "current line width",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Fill color (color string or RGB table); an empty string leaves the solid unfilled.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "opacity",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Opacity of the fill.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "insertDefault": 1
+        },
+        {
+          "name": "gradient",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Use linear gradients for the side and visible bases when filling. False uses a uniform fill.",
+          "optional": true,
+          "defaultText": "true",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ],
+          "insertDefault": true
+        },
+        {
+          "name": "gradside",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Left, middle, and right color percentages for the side gradient.",
+          "optional": true,
+          "defaultText": "{50, 10, 100}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "gradsection",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Left, middle, and right color percentages for the base gradient.",
+          "optional": true,
+          "defaultText": "{25, 18, 50}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 511,
+              "endLine": 594
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 434,
+              "endLine": 478
+            }
+          ]
+        },
+        {
+          "name": "old",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Interpret the second base center as an offset from A. The base normal is not recomputed after the shift.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 528,
+              "endLine": 534
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 495,
+              "endLine": 509
+            }
+          ],
+          "insertDefault": false
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 511,
+          "endLine": 594
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 434,
+          "endLine": 478
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 495,
+          "endLine": 509
+        }
+      ]
+    },
+    {
+      "id": "luadraw_frustum_and_co:graph3d:method:Dsphere/options",
+      "closed": true,
+      "fields": [
+        {
+          "name": "mode",
+          "type": {
+            "kind": "number"
+          },
+          "description": "0 draws the outline and equator, 1 draws the outline and faceted grid, and any other value draws the outline alone (documented constant: mBorder = 2).",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ],
+          "insertDefault": 0,
+          "suggestedValues": [0, 1, 2]
+        },
+        {
+          "name": "hiddenstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of hidden lines. An explicit style overrides the global hidden-lines setting; use noline to suppress them.",
+          "optional": true,
+          "defaultText": "luadraw.Hiddenlines and luadraw.Hiddenlinestyle or \"noline\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ],
+          "suggestedValues": ["noline", "dotted", "solid"]
+        },
+        {
+          "name": "hiddencolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of hidden lines.",
+          "optional": true,
+          "defaultText": "edgecolor",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "edgecolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of visible edges.",
+          "optional": true,
+          "defaultText": "current line color",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "edgestyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Style of visible edges.",
+          "optional": true,
+          "defaultText": "current line style",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "edgewidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Width of the visible edges, in tenths of a point.",
+          "optional": true,
+          "defaultText": "current line width",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Ball-shading color; an empty string leaves the sphere unfilled.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ]
+        },
+        {
+          "name": "opacity",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Opacity of the fill.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_frustum_and_co.lua",
+              "startLine": 597,
+              "endLine": 656
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+              "startLine": 510,
+              "endLine": 533
+            }
+          ],
+          "insertDefault": 1
+        }
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_frustum_and_co.lua",
+          "startLine": 597,
+          "endLine": 656
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+          "startLine": 510,
+          "endLine": 533
+        }
+      ]
+    }
+  ]
+}

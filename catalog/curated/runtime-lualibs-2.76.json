@@ -1,0 +1,255 @@
+[
+  {
+    "id": "lualibs-2.76:math:function:log10",
+    "summary": "Returns the base-10 logarithm of a number.",
+    "description": "Lualibs installs this compatibility helper only when math.log10 is absent; its fallback delegates to math.log(x, 10). It is not part of the documented Lua 5.3 standard library.",
+    "signatures": [
+      {
+        "id": "lualibs-2.76:math:function:log10:1",
+        "label": "math.log10(x)",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "string"
+                }
+              ]
+            },
+            "description": "Number or numeric string accepted by math.log.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "number"
+            },
+            "description": "The base-10 logarithm."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": ["math.log10(100) -- 2"],
+    "limitations": [
+      "Use math.log(x, 10) for portable Lua 5.3 code. An implementation supplied by the host is not replaced."
+    ],
+    "evidence": [
+      {
+        "sourceId": "lualibs-2.76",
+        "file": "lualibs/lualibs-math.lua",
+        "startLine": 118,
+        "endLine": 126
+      },
+      {
+        "sourceId": "lua53-manual",
+        "file": "lua53-manual.html",
+        "startLine": 9300,
+        "endLine": 9311
+      },
+      {
+        "sourceId": "lua53-manual",
+        "file": "lua53-manual.html",
+        "startLine": 1938,
+        "endLine": 2004
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "lualibs-2.76:os:field:type",
+    "summary": "The host operating-system family reported by lualibs.",
+    "description": "Lualibs fills an unset os.type with \"windows\" or \"unix\" using path separator conventions. This is a LuaLaTeX/lualibs field, not a Lua 5.3 standard field.",
+    "signatures": [],
+    "examples": ["local windows = os.type == \"windows\""],
+    "limitations": [
+      "An existing truthy value is retained. \"unix\" is a broad classification, not a distribution name."
+    ],
+    "evidence": [
+      {
+        "sourceId": "lualibs-2.76",
+        "file": "lualibs/lualibs-os.lua",
+        "startLine": 197,
+        "endLine": 207
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "string"
+    }
+  },
+  {
+    "id": "lualibs-2.76:table:function:append",
+    "summary": "Appends the elements of a list to a destination table in place.",
+    "description": "Starts at #t + 1 and copies list[1] through list[#list] in order. Returns the original destination, not a copy. This is a LuaLaTeX/lualibs helper, not a Lua 5.3 standard function.",
+    "signatures": [
+      {
+        "id": "lualibs-2.76:table:function:append:1",
+        "label": "table.append(t, list)",
+        "parameters": [
+          {
+            "name": "t",
+            "type": {
+              "kind": "table"
+            },
+            "description": "Destination sequence to mutate.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "list",
+            "type": {
+              "kind": "table"
+            },
+            "description": "Source sequence to append.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "table"
+            },
+            "description": "The same destination table passed as t."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [
+      "local t = {1}; table.append(t, {2, 3}) -- t is now {1, 2, 3}"
+    ],
+    "limitations": [
+      "Uses Lua length, indexing, and assignment operations; operands with suitable metamethods can participate. Non-sequence tables follow Lua’s length rules."
+    ],
+    "evidence": [
+      {
+        "sourceId": "lualibs-2.76",
+        "file": "lualibs/lualibs-table.lua",
+        "startLine": 324,
+        "endLine": 331
+      }
+    ],
+    "review": "verified",
+    "returnBehavior": {
+      "kind": "alias",
+      "parameter": 0
+    }
+  },
+  {
+    "id": "lualibs-2.76:table:function:copy",
+    "summary": "Recursively copies a table, including table keys and values.",
+    "description": "Tracks visited tables so it can reuse copies for shared references and cycles. It shares the original metatable rather than copying it. This is a LuaLaTeX/lualibs helper, not a Lua 5.3 standard function.",
+    "signatures": [
+      {
+        "id": "lualibs-2.76:table:function:copy:1",
+        "label": "table.copy(t, [tables])",
+        "parameters": [
+          {
+            "name": "t",
+            "type": {
+              "kind": "table"
+            },
+            "description": "Table to copy.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "table"
+                },
+                "effect": "error",
+                "message": "table.copy requires a table to traverse with next.",
+                "evidence": [
+                  {
+                    "sourceId": "lualibs-2.76",
+                    "file": "lualibs/lualibs-table.lua",
+                    "startLine": 463,
+                    "endLine": 495
+                  }
+                ]
+              },
+              {
+                "kind": "required",
+                "effect": "error",
+                "message": "table.copy requires a source table.",
+                "evidence": [
+                  {
+                    "sourceId": "lualibs-2.76",
+                    "file": "lualibs/lualibs-table.lua",
+                    "startLine": 463,
+                    "endLine": 495
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tables",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "table"
+                },
+                {
+                  "kind": "boolean"
+                }
+              ]
+            },
+            "description": "Optional visited-table mapping from original tables to copies. Omit it or pass nil or false to create a new cache.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "a new cache"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "table"
+            },
+            "description": "A new outer table containing the copied entries."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": ["local clone = table.copy(original)"],
+    "limitations": [
+      "Copies tables, not other object types. A caller-provided cache is mutated; existing cache entries can be reused by nested references. Protected metatables may prevent the copy from succeeding."
+    ],
+    "evidence": [
+      {
+        "sourceId": "lualibs-2.76",
+        "file": "lualibs/lualibs-table.lua",
+        "startLine": 463,
+        "endLine": 495
+      },
+      {
+        "sourceId": "lua53-manual",
+        "file": "lua53-manual.html",
+        "startLine": 7448,
+        "endLine": 7485
+      },
+      {
+        "sourceId": "lua53-manual",
+        "file": "lua53-manual.html",
+        "startLine": 7339,
+        "endLine": 7352
+      }
+    ],
+    "review": "verified",
+    "returnBehavior": {
+      "kind": "fresh"
+    }
+  }
+]

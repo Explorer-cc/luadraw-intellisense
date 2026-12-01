@@ -1,0 +1,1499 @@
+[
+  {
+    "id": "luadraw_transformations:luadraw:function:affin",
+    "summary": "Apply an affinity along a direction.",
+    "description": "For every point A, compute its oblique projection C onto d parallel to v and return C + k*(A-C).",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.affin(L, d, v, k)",
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "A point, a list of points, or a list of point lists. Real numbers are accepted as points on the horizontal axis.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                }
+              ]
+            },
+            "description": "Line as {point on the line, nonzero direction vector}.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Nonzero direction along which points move; it must not be parallel to d.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "k",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Signed scale factor along v.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "required",
+                "effect": "no-effect",
+                "message": "A missing or non-numeric factor causes no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.7",
+                    "file": "files/luadraw_transformations.lua",
+                    "startLine": 211,
+                    "endLine": 218
+                  }
+                ]
+              },
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "number"
+                },
+                "effect": "no-effect",
+                "message": "A missing or non-numeric factor causes no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.7",
+                    "file": "files/luadraw_transformations.lua",
+                    "startLine": 211,
+                    "endLine": 218
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  }
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed point or lists of points, or no value if the transform rejects its arguments or produces no points."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The implementation does not explicitly guard against v parallel to the line; the calculation can yield undefined values or fail."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 211,
+        "endLine": 232
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 1,
+        "endLine": 6
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 8,
+        "endLine": 9
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:ftransform",
+    "summary": "Applies an arbitrary function to a point, a list of points, or a list of lists.",
+    "description": "Apply f to one point or map it over each point in a list or nested list. Nil images are omitted from lists, and empty components are discarded.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.ftransform(L, f)",
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "A point, a list of points, or a list of point lists. Real numbers are accepted as points on the horizontal axis.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "f",
+            "type": {
+              "kind": "function"
+            },
+            "description": "Mapping called on each point, including plain real values without conversion.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "For a scalar, returns the callback result; for lists, returns the mapped structure or no value if no items remain."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "In lists, cpx.Jump is preserved without calling f. The single-point branch tests the global z instead of L, so a scalar sentinel is not reliably preserved."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 1,
+        "endLine": 6
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 11,
+        "endLine": 12
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:hom",
+    "summary": "Homothety (scaling) with a given center and ratio.",
+    "description": "Homothety (scaling) with a given center and ratio.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations:luadraw:function:hom:1",
+        "label": "ld.hom(L, factor, center)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "Complex number, list of complex numbers, or list of lists (image target).",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "factor",
+            "description": "Homothety ratio.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "center",
+            "description": "Homothety center.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Image of L by the homothety; equivalent to ld.simil(L, factor, 0, center)."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 205,
+        "endLine": 209
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 15,
+        "endLine": 16
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:inv",
+    "summary": "Invert points in a circle.",
+    "description": "For each point A, computes centre + rayon^2/conjugate(A-centre). A point equal to the center itself has no image.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.inv(L, rayon, centre)",
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "A point, a list of points, or a list of point lists. Real numbers are accepted as points on the horizontal axis.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "rayon",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Positive radius of the inversion circle.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "centre",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Center of the inversion circle.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  }
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed point or lists of points, or no value for an invalid radius, a scalar at the center, or an empty result."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 234,
+        "endLine": 250
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 1,
+        "endLine": 6
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 17,
+        "endLine": 18
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:proj",
+    "summary": "Orthogonal projection onto a line.",
+    "description": "Orthogonal projection onto a line.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations:luadraw:function:proj:1",
+        "label": "ld.proj(L, d)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "Complex number, list of complex numbers, or list of lists (image target).",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "description": "Line {point, direction vector} with a non-zero direction.",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Image of L by the orthogonal projection onto d; nil when d is invalid or its direction vector is zero."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 50,
+        "endLine": 73
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 21,
+        "endLine": 22
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:projO",
+    "summary": "Project points obliquely onto a line.",
+    "description": "Projects each point onto d along a line parallel to v.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.projO(L, d, v)",
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "A point, a list of points, or a list of point lists. Real numbers are accepted as points on the horizontal axis.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                }
+              ]
+            },
+            "description": "Line as {point on the line, nonzero direction vector}.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Nonzero direction along which points move; it must not be parallel to d.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  }
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Projected point or lists of points, or no value if a line or direction argument is rejected."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The implementation does not explicitly guard against v parallel to the line; the calculation can yield undefined values or fail."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 75,
+        "endLine": 94
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 1,
+        "endLine": 6
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 23,
+        "endLine": 24
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:rotate",
+    "summary": "Rotation with a given angle in degrees.",
+    "description": "Rotation with a given angle in degrees.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations:luadraw:function:rotate:1",
+        "label": "ld.rotate(L, angle, center)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "Complex number, list of complex numbers, or list of lists (image target).",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "angle",
+            "description": "Rotation angle in degrees (counterclockwise when positive).",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "center",
+            "description": "Rotation center.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Image of L by the rotation; equivalent to ld.simil(L, 1, angle, center)."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 184,
+        "endLine": 188
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 27,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:shift",
+    "summary": "Translation by a vector.",
+    "description": "Translation by a vector.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations:luadraw:function:shift:1",
+        "label": "ld.shift(L, u)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "Complex number, list of complex numbers, or list of lists (image target).",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "u",
+            "description": "Translation vector.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Image of L by the translation of vector u; nil when u cannot be converted."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [
+      "ld.shift(ld.sss_triangle(4,5,3), 2*i-2) -- move a constructed triangle"
+    ],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 190,
+        "endLine": 203
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 30,
+        "endLine": 31
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:simil",
+    "summary": "Direct similarity (rotation-scaling) with center, ratio and angle.",
+    "description": "Direct similarity (rotation-scaling) with center, ratio and angle.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations:luadraw:function:simil:1",
+        "label": "ld.simil(L, factor, angle, center)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "Complex number, list of complex numbers, or list of lists (image target).",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "factor",
+            "description": "Similarity ratio (any real number, negative values add a half-turn).",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "angle",
+            "description": "Rotation angle in degrees.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "center",
+            "description": "Center of the similarity.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Image under center + factor*exp(i*theta)*(A-center), with theta converted from degrees to radians. No value is returned for an invalid factor, angle or center."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 167,
+        "endLine": 182
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 33,
+        "endLine": 34
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:sym",
+    "summary": "Orthogonal symmetry (reflection) about a line.",
+    "description": "Orthogonal symmetry (reflection) about a line.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations:luadraw:function:sym:1",
+        "label": "ld.sym(L, d)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "Complex number, list of complex numbers, or list of lists (image target).",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "description": "Axis line {point, direction vector} with non-zero direction.",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Image of L by the reflection across d; nil on invalid arguments."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 96,
+        "endLine": 119
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 36,
+        "endLine": 37
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:symG",
+    "summary": "Glide symmetry: reflection about a line followed by a translation.",
+    "description": "Glide symmetry: reflection about a line followed by a translation.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations:luadraw:function:symG:1",
+        "label": "ld.symG(L, d, v)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "Complex number, list of complex numbers, or list of lists (image target).",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "description": "Axis line {point, direction vector}.",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "description": "Non-zero translation vector applied after the reflection.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Image of L by the reflection across d translated by v; nil on invalid arguments."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 142,
+        "endLine": 164
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 39,
+        "endLine": 40
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations:luadraw:function:symO",
+    "summary": "Reflect points obliquely across a line.",
+    "description": "For each point A, computes 2*C - A, where C is the projection of A onto d along v.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.symO(L, d, v)",
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "A point, a list of points, or a list of point lists. Real numbers are accepted as points on the horizontal axis.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                }
+              ]
+            },
+            "description": "Line as {point on the line, nonzero direction vector}.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Nonzero direction along which points move; it must not be parallel to d.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  }
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Reflected point or lists of points, or no value if a line or direction argument is rejected."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The implementation does not explicitly guard against v parallel to the line; the calculation can yield undefined values or fail."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 121,
+        "endLine": 140
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_transformations.lua",
+        "startLine": 19,
+        "endLine": 47
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 1,
+        "endLine": 6
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 41,
+        "endLine": 42
+      }
+    ],
+    "review": "verified"
+  }
+]

@@ -1,0 +1,23 @@
+LuaDraw 3.7, copyright 2026 Patrick Fradin, is distributed under the LaTeX
+Project Public License 1.3c or later. This extension's API catalog is modified
+English interface documentation derived from the original LuaDraw sources and
+manual. It does not replace LuaDraw and is not endorsed by the author. That
+material retains the same license. Evidence points into the unmodified 3.7
+snapshot in the project's catalog/sources directory. No original LuaDraw
+implementation is included in the extension or executed by it.
+
+Upstream: https://github.com/pfradin/luadraw
+License: https://www.latex-project.org/lppl/lppl-1-3c.txt
+
+Lua 5.3 reference material is based on the official manual by Roberto
+Ierusalimschy, Luiz Henrique de Figueiredo, and Waldemar Celes:
+https://www.lua.org/manual/5.3/manual.html
+Copyright 2015–2020 Lua.org, PUC-Rio. See the MIT terms in LICENSE.
+
+The original lualibs 2.76 source archive is offline verification evidence,
+not bundled. It is GPL v2 with its original license and notices:
+https://mirrors.ctan.org/macros/luatex/generic/lualibs.zip
+The catalog describes four host APIs from it and contains no Lua helper code.
+
+The extension bundles luaparse 0.3.1 and Zod. Their copyright notices and
+MIT license are in LICENSE.

@@ -1,0 +1,1058 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_shadedforms:graph:method:Dcolorbar",
+      "summary": "Draws a color-bar legend: a gradient-filled rectangle built from a palette, with optional graduated numeric labels along the bar.",
+      "description": "Draws adjacent gradient rectangles between consecutive palette colors. The signed width determines which side of the reference axis contains the bar. Labels and ticks are placed along that axis. The default values=0 produces a single label at the maximum because linspace appends the final endpoint.",
+      "signatures": [
+        {
+          "id": "luadraw_shadedforms:graph:method:Dcolorbar:1",
+          "label": "graph:Dcolorbar(A, pal, options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Reference point at the start of the bar.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "pal",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    }
+                  ],
+                  "allowExtra": true
+                }
+              },
+              "description": "Palette of {r,g,b} triples, with each component from 0 to 1.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "shadedforms.Dcolorbar"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [
+        "g:Dcolorbar(Z(-2,-4), pal.GasFlame, {minmax={0,7}, values=8})",
+        "g:Dcolorbar(Z(-1,1), pal.Autumn, {dir=1, length=6, width=1, addvalues={0.25,0.5,0.75}, labelpos=\"S\"})"
+      ],
+      "limitations": [
+        "Explicit values are sorted in place. The addvalues list is modified to include both endpoints."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_shadedforms.lua",
+          "startLine": 120,
+          "endLine": 163
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+          "startLine": 53,
+          "endLine": 95
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_real.lua",
+          "startLine": 78,
+          "endLine": 97
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_shadedforms:graph:method:Dshadedpolyline",
+      "summary": "Draws a 2D polygonal line as a band of trapezoids filled with a continuous color gradient: each vertex maps to a value whose normalized position in the component's min/max selects the palette color.",
+      "description": "Draws a two-dimensional polyline as a strip of gradient-filled trapezoids, using the palette to color a numeric value at each point. Multiple components are normalized separately.",
+      "signatures": [
+        {
+          "id": "luadraw_shadedforms:graph:method:Dshadedpolyline:1",
+          "label": "graph:Dshadedpolyline(L1, pal, options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "L1",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "Polyline or list of polylines.",
+              "optional": false,
+              "nil": false,
+              "constraints": [
+                {
+                  "kind": "type",
+                  "effect": "no-effect",
+                  "message": "An input that is not a table does not draw a polyline.",
+                  "evidence": [
+                    {
+                      "sourceId": "luadraw-3.7",
+                      "file": "files/extensions/luadraw_shadedforms.lua",
+                      "startLine": 21,
+                      "endLine": 118
+                    },
+                    {
+                      "sourceId": "luadraw-3.7",
+                      "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+                      "startLine": 5,
+                      "endLine": 51
+                    }
+                  ],
+                  "type": {
+                    "kind": "table"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "pal",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    }
+                  ],
+                  "allowExtra": true
+                }
+              },
+              "description": "Palette of {r,g,b} triples, with each component from 0 to 1.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "shadedforms.Dshadedpolyline"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [
+        "g:Dshadedpolyline(L, ld.palRainbow, {values=f, width=12}) -- f:(x,y)->R colors an ODE solution curve",
+        "g:Dshadedpolyline(ld.polyreg(0,2,8), ld.palGasFlame, {values=\"y\", width=24, close=true})"
+      ],
+      "limitations": [
+        "The invalid-input early return does not restore the temporarily modified luadraw.epsilon."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_shadedforms.lua",
+          "startLine": 21,
+          "endLine": 118
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+          "startLine": 5,
+          "endLine": 51
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_shadedforms:graph:method:Dshadedrectangle",
+      "summary": "Fills a rectangle from scalar values sampled on a grid, with optional bilinear shading and a color-bar legend.",
+      "description": "Samples a scalar field on a rectangular grid. The sampled minimum and maximum map to the ends of the palette. Cells are shaded at their four corners by default, or filled with solid colors if bilinear is false. An optional color bar displays the sampled value range.",
+      "signatures": [
+        {
+          "id": "luadraw_shadedforms:graph:method:Dshadedrectangle:1",
+          "label": "graph:Dshadedrectangle(x1, x2, y1, y2, pal, options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "x1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Left edge.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Right edge.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Bottom edge.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Top edge.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "pal",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    }
+                  ],
+                  "allowExtra": true
+                }
+              },
+              "description": "Palette of {r,g,b} triples, with each component from 0 to 1.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "shadedforms.Dshadedrectangle"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [
+        "g:Dshadedrectangle(-4, 4, -5, 5, pal.Picnic, {values=Nf, bar=\"right\", baroptions={addvalues={0.5,1.5,2.5,3.5}}})"
+      ],
+      "limitations": [
+        "Bilinear shading requires the TikZ shadings library. An explicit baroptions table is modified by this method."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_shadedforms.lua",
+          "startLine": 166,
+          "endLine": 274
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+          "startLine": 97,
+          "endLine": 137
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_shadedforms:graph:method:Dshadedregion",
+      "summary": "Fills the region enclosed by a path with a palette gradient: clips the drawing to the path and runs Dshadedrectangle over the path's bounding box.",
+      "description": "Computes the path bounds, runs Dshadedrectangle on that rectangle, and clips the result to the path. The palette range is sampled over the bounding rectangle, not just inside the path.",
+      "signatures": [
+        {
+          "id": "luadraw_shadedforms:graph:method:Dshadedregion:1",
+          "label": "graph:Dshadedregion(apath, pal, options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "apath",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Clipping path, in the mixed point and instruction format accepted by Dpath.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "pal",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    }
+                  ],
+                  "allowExtra": true
+                }
+              },
+              "description": "Palette of {r,g,b} triples, with each component from 0 to 1.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "shadedforms.Dshadedrectangle"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [
+        "g:Dshadedregion({4,0,4,3,\"e\"}, pal.getPal(pal.Grays,{reverse=true}), {values=f, grid={20,20}})"
+      ],
+      "limitations": ["Bilinear shading requires the TikZ shadings library."],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_shadedforms.lua",
+          "startLine": 276,
+          "endLine": 283
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+          "startLine": 139,
+          "endLine": 161
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_shadedforms.lua",
+          "startLine": 166,
+          "endLine": 274
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+          "startLine": 97,
+          "endLine": 137
+        }
+      ],
+      "review": "verified"
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "shadedforms.Dcolorbar",
+      "fields": [
+        {
+          "name": "minmax",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Numeric range mapped to the first and last palette colors.",
+          "optional": true,
+          "defaultText": "{0,1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 120,
+              "endLine": 163
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 53,
+              "endLine": 95
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_real.lua",
+              "startLine": 78,
+              "endLine": 97
+            }
+          ]
+        },
+        {
+          "name": "dir",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "ref",
+                "name": "cpx"
+              }
+            ]
+          },
+          "description": "Direction vector of the longer side; normalized by the method.",
+          "optional": true,
+          "defaultText": "cpx.I",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 120,
+              "endLine": 163
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 53,
+              "endLine": 95
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_real.lua",
+              "startLine": 78,
+              "endLine": 97
+            }
+          ]
+        },
+        {
+          "name": "length",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Length of the longer side.",
+          "optional": true,
+          "defaultText": "8",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 120,
+              "endLine": 163
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 53,
+              "endLine": 95
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_real.lua",
+              "startLine": 78,
+              "endLine": 97
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Signed width; a negative width puts the bar on the opposite side.",
+          "optional": true,
+          "defaultText": "0.5",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 120,
+              "endLine": 163
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 53,
+              "endLine": 95
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_real.lua",
+              "startLine": 78,
+              "endLine": 97
+            }
+          ]
+        },
+        {
+          "name": "values",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "number"
+                }
+              }
+            ]
+          },
+          "description": "Number of evenly spaced labels, or a list of explicit labels (sorted in place). Zero displays the maximum endpoint.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 120,
+              "endLine": 163
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 53,
+              "endLine": 95
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_real.lua",
+              "startLine": 78,
+              "endLine": 97
+            }
+          ]
+        },
+        {
+          "name": "addvalues",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "List to label in addition to the endpoints; takes precedence over values. Endpoints are inserted into this list.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 120,
+              "endLine": 163
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 53,
+              "endLine": 95
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_real.lua",
+              "startLine": 78,
+              "endLine": 97
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Decimal places shown in tick labels.",
+          "optional": true,
+          "defaultText": "2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 120,
+              "endLine": 163
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 53,
+              "endLine": 95
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_real.lua",
+              "startLine": 78,
+              "endLine": 97
+            }
+          ]
+        },
+        {
+          "name": "labelpos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Position of labels relative to the long-side axis.",
+          "optional": true,
+          "defaultText": "\"E\"",
+          "suggestedValues": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 120,
+              "endLine": 163
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 53,
+              "endLine": 95
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_real.lua",
+              "startLine": 78,
+              "endLine": 97
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_shadedforms.lua",
+          "startLine": 120,
+          "endLine": 163
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+          "startLine": 53,
+          "endLine": 95
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_real.lua",
+          "startLine": 78,
+          "endLine": 97
+        }
+      ]
+    },
+    {
+      "id": "shadedforms.Dshadedpolyline",
+      "fields": [
+        {
+          "name": "values",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "function"
+              }
+            ]
+          },
+          "description": "Use x, y, or a scalar function f(x,y).",
+          "optional": true,
+          "defaultText": "\"x\"",
+          "suggestedValues": ["x", "y"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 21,
+              "endLine": 118
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 5,
+              "endLine": 51
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Band width in tenths of a point.",
+          "optional": true,
+          "defaultText": "current line width",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 21,
+              "endLine": 118
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 5,
+              "endLine": 51
+            }
+          ]
+        },
+        {
+          "name": "close",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Close the polyline. A closed component also enables closure.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 21,
+              "endLine": 118
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 5,
+              "endLine": 51
+            }
+          ]
+        },
+        {
+          "name": "clip",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Clip to {x1,x2,y1,y2} before the graph transform; by default the graph window clips the result.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 21,
+              "endLine": 118
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 5,
+              "endLine": 51
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_shadedforms.lua",
+          "startLine": 21,
+          "endLine": 118
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+          "startLine": 5,
+          "endLine": 51
+        }
+      ]
+    },
+    {
+      "id": "shadedforms.Dshadedrectangle",
+      "fields": [
+        {
+          "name": "grid",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Subdivision counts in the x and y directions.",
+          "optional": true,
+          "defaultText": "{15,15}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 166,
+              "endLine": 274
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 97,
+              "endLine": 137
+            }
+          ]
+        },
+        {
+          "name": "values",
+          "type": {
+            "kind": "function"
+          },
+          "description": "Scalar function f(x,y) sampled at grid vertices.",
+          "optional": true,
+          "defaultText": "function(x,y) return cpx.abs(Z(x,y)) end",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 166,
+              "endLine": 274
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 97,
+              "endLine": 137
+            }
+          ]
+        },
+        {
+          "name": "bilinear",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Shade each cell bilinearly; false uses a solid color per cell.",
+          "optional": true,
+          "defaultText": "true",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 166,
+              "endLine": 274
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 97,
+              "endLine": 137
+            }
+          ]
+        },
+        {
+          "name": "bar",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Side on which to draw a palette legend. Any unrecognized position draws no legend.",
+          "optional": true,
+          "defaultText": "\"none\"",
+          "suggestedValues": ["none", "left", "right", "top", "bottom"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 166,
+              "endLine": 274
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 97,
+              "endLine": 137
+            }
+          ]
+        },
+        {
+          "name": "bardist",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Gap between filled rectangle and legend.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 166,
+              "endLine": 274
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 97,
+              "endLine": 137
+            }
+          ]
+        },
+        {
+          "name": "baroptions",
+          "type": {
+            "kind": "table"
+          },
+          "description": "Options forwarded to Dcolorbar, with sampled minmax and side-dependent direction applied by the rectangle.",
+          "optional": true,
+          "defaultText": "{}",
+          "nestedOptionSet": "shadedforms.Dcolorbar",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 166,
+              "endLine": 274
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 97,
+              "endLine": 137
+            }
+          ]
+        },
+        {
+          "name": "out",
+          "type": {
+            "kind": "table"
+          },
+          "description": "List to which the sampled minimum and maximum are appended.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_shadedforms.lua",
+              "startLine": 166,
+              "endLine": 274
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+              "startLine": 97,
+              "endLine": 137
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_shadedforms.lua",
+          "startLine": 166,
+          "endLine": 274
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+          "startLine": 97,
+          "endLine": 137
+        }
+      ]
+    }
+  ]
+}

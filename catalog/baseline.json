@@ -1,0 +1,468 @@
+{
+  "archive": "luadraw-3.7-input.zip",
+  "sha256": "4f3464e216425aac60e17b7193c20036dffb154a74daf66423627de4ec184c65",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "955b117cbb9754c089702a64d93910a15d173bc5652f0ef48ff4e5141b14b6a9"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Appendices.tex",
+      "sha256": "05b1fad9e3dd078c999231e2e5380b05f15e44e306bb7543b0d9168c547b7257"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-coils-chains.tex",
+      "sha256": "0d766c12a88f2595a88e3e08fa5b781b47bfaee068d2fe74eba9d802384c635f"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+      "sha256": "7b7b62d56ceaaa354f95f1c35e417bea51918a9fdb0d14d5a88d70d5e54572ff"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-cvx-polyhedra-nets.tex",
+      "sha256": "d0fb021bcd39fe10da8544223ceef6fcd678574acb8c2a713de8eab87c98df70"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-decorations.tex",
+      "sha256": "34f79db04cb71aba85d4d7ae930542df11f305e9e7d781c38bbf8b475e5dd8fa"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+      "sha256": "f6004c2cbe511b9b081f59367122ede3dad898b11ba384b302af7fd998417635"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-linprog.tex",
+      "sha256": "0b4ce935ca67fc6521fdb9bb5e5159dcb520ef5e517acf1a33a91ab3b3eb790f"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+      "sha256": "a1608cb8321213746199fecb610f3d9188e9da9dcdcad1214d3d89275a223937"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-palettes.tex",
+      "sha256": "1f1e9df6749a5c0bfa547b794fa9f614c06ff9891b9e138ad0f9bd7e071748f4"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-pdfliteral.tex",
+      "sha256": "f173040d8131ceb4071019de8dd8d86e43b88cc02fec22869b5e5146c2631e32"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-polyhedrons.tex",
+      "sha256": "1c9c7c771fd0ca1e2e5182e6bbeb483fdfa45a511620fd88ea0d1bf317a1ad4f"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-povray.tex",
+      "sha256": "ec733313fb0a70e9f9f9b51cf1e179d5455017f62db09e98a944870c35bd07e2"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-shadedforms.tex",
+      "sha256": "11b6a39fb95d4599c6c4101b353bbefc45dc823865ae4bf3f0a0de59536ab7c7"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-spherical.tex",
+      "sha256": "6168b04eacf9817118cac0c831d43f1ff59791815469b1b9b8a1a1298a0a62bc"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Extensions.tex",
+      "sha256": "d668457b0d6ecc062cca513aefa7b6dbcbc2df111b1b634c3b3d82fa0f7164be"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-History.tex",
+      "sha256": "f438f7cb3d5a59020649274f9251566852bc32cfdc494bde406be61d4a6669d9"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+      "sha256": "8be30a93788943ab4a551818e4882e36900173b3da6983ff3d52be726f1eb9fa"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+      "sha256": "a6dac033fbdf4ebbe41f86633c995306e03a435949ff2f999293f58803eb27cb"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc2d-en-section-3-Geometric-Constructions.tex",
+      "sha256": "b5f2ddeb027d801d56ad5816409299bc986b7d0df768960ab2de454efc1e67a4"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+      "sha256": "c884b19f85cb3851e8f8ef55e1d4f706cd92c77b70bad3c491b0dd5a133ee423"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+      "sha256": "771b01d9c1ed9352a6141fa1599e4deed8cf32b7fda1e96023e492655b642568"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc2d-en-section-6-Matrix-Calculus.tex",
+      "sha256": "79dd3bf01ffbaacc2e7163493c3bedee42fec7a4af7866aef60f5d677be5132d"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc2d-en-section-7-Adding-Your-Own-Methods.tex",
+      "sha256": "5e03a4c0771e78bf34ec6e42c374b38a32ea687976a33ecbe42a9a78705f7342"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc2d-en.tex",
+      "sha256": "4d898a46be00428f78b00896896ef1ff4c8e1f935cc544615a22f56942e79bf0"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+      "sha256": "be648b411e28710816770ce10bc314b100f5a4d3273dc091c3e587fa23d39966"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+      "sha256": "10ad424b530ee1360715262f08f8c8a4913ad0b3a0f2b559fab35182bc6e4aef"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+      "sha256": "3ad0ae2ad5a6804d0735016c866903e8f6a3abc7cf7726549f71093991c77a24"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc3d-en-section-4-Faceted-Solids.tex",
+      "sha256": "19e715ec337f0d07262f0ab9336b23794135d4752033688a81ab241d324b69dc"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc3d-en-section-5-Dscene3d-Method.tex",
+      "sha256": "ef23f9bb1951b3d09273214fe4b3e07be50ef204a3df71e93485f2d5d46487a1"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc3d-en-section-6-Geometric-Constructions.tex",
+      "sha256": "bcf8e20ecc0c74c255c62a56d8f91692c8abecd60c72a3eb8689d90deb8f4ee9"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+      "sha256": "cc153c6017568de97c4e6aeceda214276354ac521f667ec9909a3575404200c9"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc3d-en-section-8-More-Advanced-Examples.tex",
+      "sha256": "5eb7c51b44f1d7885975c1740cdcf05c524b0930862b956931ac25c89acdf451"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc3d-en.tex",
+      "sha256": "ba62af9a3fdcd8c12df11930767211c8897e6ca03d71902a6599286c77ea8306"
+    },
+    {
+      "path": "doc/src/luadraw-doc-en.tex",
+      "sha256": "825b4ce63bbb1335ae95aecc2ac84c7dbbf5eb08a3231395cfe791d0274d5664"
+    },
+    {
+      "path": "files/extensions/luadraw_coils_chains.lua",
+      "sha256": "9d4c145040b0319423d6978181528805590214067227719bbf4d7cf94ee5de84"
+    },
+    {
+      "path": "files/extensions/luadraw_compile_tex.lua",
+      "sha256": "b7bf994b044102df71905b36fd79c7a22db084e6b9203aa5369014af9714c3d8"
+    },
+    {
+      "path": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
+      "sha256": "fa5543ca53320f97cf40070ad4b1469195bab8d20408814022710f93020a907a"
+    },
+    {
+      "path": "files/extensions/luadraw_decorations.lua",
+      "sha256": "846e395b13ee4f5a2c8d06d84e8234b82c76311377e040a7607c45c0c7e6736f"
+    },
+    {
+      "path": "files/extensions/luadraw_fields.lua",
+      "sha256": "7a3ecd3349a2dfc026281bac4fc251274c9c3f0600eed69e720fb0ae04c210c4"
+    },
+    {
+      "path": "files/extensions/luadraw_linprog.lua",
+      "sha256": "e3661f8d6dab4f8fa13e10fe89857fd378b13666f85fe47ab905627d69ff6496"
+    },
+    {
+      "path": "files/extensions/luadraw_log_axes.lua",
+      "sha256": "88b9c6a547dcd87df4e514f8097a047faace95ccd1a2dff4548c97cfe3ad3a0a"
+    },
+    {
+      "path": "files/extensions/luadraw_palettes.lua",
+      "sha256": "6af7f87d6389a11ac719391a3eb40c9f2c0931212d4af325e3f690e482fde2af"
+    },
+    {
+      "path": "files/extensions/luadraw_pdfliteral.lua",
+      "sha256": "eda7d3783f38ee3c6e440ede75045bb9e444287259bf08333d591d92e9b3c7cd"
+    },
+    {
+      "path": "files/extensions/luadraw_polyhedrons.lua",
+      "sha256": "66fad3ee7e4dd55e6cd1e30e45c986d90b52426837a63885f8442b21c78562eb"
+    },
+    {
+      "path": "files/extensions/luadraw_povray.lua",
+      "sha256": "1347f933a848d1507f7a5e09ef4812932f87ae81c26b4f1312c4e7fd92a47177"
+    },
+    {
+      "path": "files/extensions/luadraw_shadedforms.lua",
+      "sha256": "e540e4f5754453242c5cef0c339f3a8e4082815b3b1110a29be31a3fa9681469"
+    },
+    {
+      "path": "files/extensions/luadraw_spherical.lua",
+      "sha256": "0be33ec63b64dc4c1cf251dd1d44e4220cad39c64aa1381046c234581f4b53ad"
+    },
+    {
+      "path": "files/luadraw.sty",
+      "sha256": "8b89a764a25e396fa7ff6cfa9a6bf69a33fe0d511466a811b0ef96c891ebbafb"
+    },
+    {
+      "path": "files/luadraw_base.lua",
+      "sha256": "a72e498e5d7d1737f7fea963e43bc952fb27572b853975f456f4e81068052477"
+    },
+    {
+      "path": "files/luadraw_build3d.lua",
+      "sha256": "6e91e5cffe82615dae2e8134d71ca830430122814d2980a6306e9aaba9681d27"
+    },
+    {
+      "path": "files/luadraw_calc.lua",
+      "sha256": "f30f9ccab9a90f850678511a4a92c93d00426a3d02fa00396eec08678ba66d02"
+    },
+    {
+      "path": "files/luadraw_central_perspective.lua",
+      "sha256": "938bcb45187f14946cfac3eff1a44be83ca09efec7334f1056a7cc4731252ba8"
+    },
+    {
+      "path": "files/luadraw_colors.lua",
+      "sha256": "93d536b25e1a53da09adf3c6406a32dd6a1c1cfe388f3d370592783886ec7181"
+    },
+    {
+      "path": "files/luadraw_complex.lua",
+      "sha256": "7142194aaa73b8854eeb67d31161c6a9195e5fb80cda59fea639b667492542a1"
+    },
+    {
+      "path": "files/luadraw_curves.lua",
+      "sha256": "175ba366cf7026b2cbb495e041a49ba0e4045d033fe3e090bd5c5600b80890a2"
+    },
+    {
+      "path": "files/luadraw_frustum_and_co.lua",
+      "sha256": "c4f4ae2c05aca17408594572674b90b6d477a0042bb24ff676a8b6c435f26b51"
+    },
+    {
+      "path": "files/luadraw_graph.lua",
+      "sha256": "cfab594525e6267243dede0f3e1db89c5ee518d525306aa671cb095f8354bb5d"
+    },
+    {
+      "path": "files/luadraw_graph2d.lua",
+      "sha256": "d5f04027995a8d9b5f54b14b293dee8bb563ae59b072c2ad342eefd3dc5852cb"
+    },
+    {
+      "path": "files/luadraw_graph3d.lua",
+      "sha256": "bd7520f8a45fe32a4ca720500429a56c26781d5118c993ea85ac79b8185d4940"
+    },
+    {
+      "path": "files/luadraw_lines.lua",
+      "sha256": "e44d54ab698e55282fdbe5cfe15546e359a977fa5bb285f87aab0f22ad24088b"
+    },
+    {
+      "path": "files/luadraw_lines3d.lua",
+      "sha256": "e1a1c0a6123306ca4fa602af4d7d5790ef0c60e851021477aac6bd430d78192a"
+    },
+    {
+      "path": "files/luadraw_matrix.lua",
+      "sha256": "71ffe035483769c744fe44c37d63d3fdc7419885bcfce8e936c6aa67312ef469"
+    },
+    {
+      "path": "files/luadraw_matrix3d.lua",
+      "sha256": "c91984ff868c68e5b412f4841f48d866d217211e417d24720653b6b26e09ed05"
+    },
+    {
+      "path": "files/luadraw_point3d.lua",
+      "sha256": "f2320332d9ec8a643cc1efcff623e5701a65e2fc23ab7cc34180fa7544dbb4ef"
+    },
+    {
+      "path": "files/luadraw_real.lua",
+      "sha256": "2d6a1263059bff33702665f977ba82b5d7ad6c528d12ccff5b3728f92d5ffc34"
+    },
+    {
+      "path": "files/luadraw_scene3d.lua",
+      "sha256": "57e18cb381ceba26216152aef71c25f24d7dfd07aab30022e5edbbaaa22f1287"
+    },
+    {
+      "path": "files/luadraw_transformations.lua",
+      "sha256": "4fb01488d92b11c1d847efc962d445add0bb607bd8cf6a72d717402ea990e3af"
+    },
+    {
+      "path": "files/luadraw_transformations3d.lua",
+      "sha256": "46177c889f0ece72a38e7b1af950339f560ce6b959ffb1f82ebd18ec570230e5"
+    }
+  ],
+  "schemaVersion": 1,
+  "luadrawVersion": "3.7",
+  "luaVersion": "5.3",
+  "sourceKind": "user-supplied-snapshot",
+  "auxiliarySources": [
+    {
+      "sourceId": "lua53-manual",
+      "version": "5.3",
+      "url": "https://www.lua.org/manual/5.3/manual.html",
+      "license": "MIT (Lua.org, PUC-Rio)",
+      "archive": "lua53-manual.html",
+      "sha256": "d7a5813ba6c70561179f466548a1d614e133b1e81003ad939a453e22a5ef672f",
+      "files": [
+        {
+          "path": "lua53-manual.html",
+          "sha256": "d7a5813ba6c70561179f466548a1d614e133b1e81003ad939a453e22a5ef672f"
+        }
+      ]
+    },
+    {
+      "sourceId": "lualibs-2.76",
+      "version": "2.76",
+      "url": "https://mirrors.ctan.org/macros/luatex/generic/lualibs.zip",
+      "license": "GPL-2.0-only",
+      "archive": "lualibs-2.76.zip",
+      "sha256": "f6e59d4455b3af2bcee2fa4ae35f3a56d7247351852b9d1880cba4e5bff271e3",
+      "files": [
+        {
+          "path": "lualibs/LICENSE",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+        },
+        {
+          "path": "lualibs/NEWS",
+          "sha256": "2c117db8dbef0f47792a010e57e4e169299155f7cdb015018497ca225b8755d3"
+        },
+        {
+          "path": "lualibs/README.md",
+          "sha256": "8d72a5ae2c30c078d94ceb335db4c145155b1a6507914a7881ccdfe6e4ad1c03"
+        },
+        {
+          "path": "lualibs/lualibs-basic-merged.lua",
+          "sha256": "a7970784ab066597d5003ac0e35cecae64784a0e3056aed034ed22397e580c59"
+        },
+        {
+          "path": "lualibs/lualibs-boolean.lua",
+          "sha256": "9d84c6eb409ad3a0a97a36a245aa39d9bbc67dd093395eb3c77ae0d5ad7dd685"
+        },
+        {
+          "path": "lualibs/lualibs-compat.lua",
+          "sha256": "93c0a38d03278e68fb2aa3f7a1cea090555ddb981225a5771530e678d28301ba"
+        },
+        {
+          "path": "lualibs/lualibs-dir.lua",
+          "sha256": "ce3f4a724c11c20a400ee595b816c30ccc68b656c754378d99f0b9c65cd398ad"
+        },
+        {
+          "path": "lualibs/lualibs-extended-merged.lua",
+          "sha256": "ada22ed59f683cfc3a645830201f77c2a3d4d06aaca2924297cef7192b0a9e13"
+        },
+        {
+          "path": "lualibs/lualibs-file.lua",
+          "sha256": "ff2abbe9002677f15ed0b5ff3fd824c6acb66067d79467577ddae501100081ff"
+        },
+        {
+          "path": "lualibs/lualibs-function.lua",
+          "sha256": "d6c4bdea579d19cf261b756c1157431d8057597ca7d51d34e7c642ed1a240f17"
+        },
+        {
+          "path": "lualibs/lualibs-io.lua",
+          "sha256": "489c38830cd17f6774383ef01a1129499c99c4b7fdc485b1c3a9b788b6b56383"
+        },
+        {
+          "path": "lualibs/lualibs-lpeg.lua",
+          "sha256": "b72955c6b9d67f4d35e1e2828360073d4fb63c60aa5567216290ca902a988146"
+        },
+        {
+          "path": "lualibs/lualibs-lua.lua",
+          "sha256": "3b40d9c6aed5b2e00a51f5590f5ad479af33d5b94bed337cdb2001196f1b3f3e"
+        },
+        {
+          "path": "lualibs/lualibs-math.lua",
+          "sha256": "146694c92fa4e9530b974c0228191e2fe232d3117cdf724c90a3736dc4c84c47"
+        },
+        {
+          "path": "lualibs/lualibs-md5.lua",
+          "sha256": "a3541e251e7b8cf2a835436d92a4feeda87675980986172bcf78211b307e31d5"
+        },
+        {
+          "path": "lualibs/lualibs-number.lua",
+          "sha256": "a729ebe706a4b4be58b0d67993c60aaf487a153fb1a2ae0eb930d4086e04f68c"
+        },
+        {
+          "path": "lualibs/lualibs-os.lua",
+          "sha256": "aa8acebb2553c52543b9f3526a8bcd39ea722d001bb5f8efba2b1632ba37bbd3"
+        },
+        {
+          "path": "lualibs/lualibs-package.lua",
+          "sha256": "dfdfcaebcdbaaf76e95c28f7f15f3b5519161fb062c7430a4996f172f3d49a47"
+        },
+        {
+          "path": "lualibs/lualibs-set.lua",
+          "sha256": "c4e52ead493f488afe7558d5c658d447c506f5d1a8594c10a75edcf1aa115440"
+        },
+        {
+          "path": "lualibs/lualibs-string.lua",
+          "sha256": "63dee7c52cc7322f7cb3b7ed00ba2fd8d391e098094f23b42097971c339aab45"
+        },
+        {
+          "path": "lualibs/lualibs-table.lua",
+          "sha256": "05c7e514a06d42f4d1414f594e4f524839fd0356235b54f835ba40d8d7136175"
+        },
+        {
+          "path": "lualibs/lualibs-trac-inf.lua",
+          "sha256": "0d165aeb962687734391759de5e58d648bbc1d32437aac447174de3fc7f6b9c3"
+        },
+        {
+          "path": "lualibs/lualibs-unicode.lua",
+          "sha256": "7dcfd8301b6fce66173b789d206f24495fc6eeb0e69d0d439b35dbac6c47efa4"
+        },
+        {
+          "path": "lualibs/lualibs-url.lua",
+          "sha256": "0ea453fd17e91ae04e200e0c94e95ef92c93c15d53635fe24d60a868da38fef6"
+        },
+        {
+          "path": "lualibs/lualibs-util-deb.lua",
+          "sha256": "bd79efc85f5937bb3114791a52d8678a547188a83c3aadf86778a63d1e5d56a5"
+        },
+        {
+          "path": "lualibs/lualibs-util-dim.lua",
+          "sha256": "032bf1fc7e882dbc7e2255e4e9ac58931e899980ab88f83f0c7b9b0d9b905f26"
+        },
+        {
+          "path": "lualibs/lualibs-util-fil.lua",
+          "sha256": "9caea30f528ad86ab0d53b72279d091842e061862b0ac63ccd514cbdabbf34cd"
+        },
+        {
+          "path": "lualibs/lualibs-util-jsn.lua",
+          "sha256": "13af4b25b75b87264d170f081f3a24875a48e64c7af956e8d27285b0e2af283f"
+        },
+        {
+          "path": "lualibs/lualibs-util-lua.lua",
+          "sha256": "681de501e18794b50fb5598332c13847835681023676394a3a198d7bcc154c18"
+        },
+        {
+          "path": "lualibs/lualibs-util-prs.lua",
+          "sha256": "2f1f1abcac0e89a3004c187999814ec4cc81ba23737f23f88d7a25055a37d5f7"
+        },
+        {
+          "path": "lualibs/lualibs-util-sac.lua",
+          "sha256": "2280bacb07d534036f257c37dde20d7109045ec5a0901940427861877e8527c1"
+        },
+        {
+          "path": "lualibs/lualibs-util-sta.lua",
+          "sha256": "ff6fe2d23137f1c84c4f82928153d0ef6c236ae880529b6845313cfe5f42ec47"
+        },
+        {
+          "path": "lualibs/lualibs-util-sto.lua",
+          "sha256": "7f59c8c6c411c2589cdebd6863c1367430d78f20136d659fa18edf537c966186"
+        },
+        {
+          "path": "lualibs/lualibs-util-str.lua",
+          "sha256": "a6fadeff8193e0f1cd3ed35f2d59769d649b6ee010c6e7504fd1fe95d558fb3d"
+        },
+        {
+          "path": "lualibs/lualibs-util-tab.lua",
+          "sha256": "2e3d64cc4a12617d103584956e5b3ecebb220263e4cee0d35eddb6a5a0a1af1c"
+        },
+        {
+          "path": "lualibs/lualibs-util-tpl.lua",
+          "sha256": "50efc7375fa682cb0408632b209ec8a3681ccde2abf1ecfe7e56c7974441c1f4"
+        },
+        {
+          "path": "lualibs/lualibs-util-zip.lua",
+          "sha256": "72e5d7eb4c1037a98f802c658b429c6ada5390be143f3657d12f1ae2b7198a2b"
+        },
+        {
+          "path": "lualibs/lualibs.dtx",
+          "sha256": "d2d4f5a0e8b430690c6f7eff9b87680dce13b45d63301861c08071831add21e6"
+        },
+        {
+          "path": "lualibs/lualibs.pdf",
+          "sha256": "cda4074b8b7e63defe618b5aa11d9b87343f0ff70b54d32491025217d13eb6d4"
+        }
+      ]
+    }
+  ]
+}

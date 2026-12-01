@@ -1,0 +1,1691 @@
+[
+  {
+    "id": "luadraw_point3d:luadraw:function:whatis",
+    "review": "verified",
+    "summary": "Prints the type and value of a variable to the terminal during compilation (3D-aware version).",
+    "description": "Prints the type and value of x, including complex numbers, 3D points and their lists. Recursively describes fields of tables recognized as polyhedra or edge structures.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:luadraw:function:whatis#1",
+        "label": "luadraw.whatis(x, msg)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "variable to inspect",
+            "optional": true,
+            "nil": true
+          },
+          {
+            "name": "msg",
+            "type": {
+              "kind": "string"
+            },
+            "description": "label printed before the type to locate the variable in the terminal output",
+            "optional": true,
+            "nil": true,
+            "defaultText": "\"It\""
+          }
+        ],
+        "returns": []
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "This definition is the 3D-aware replacement of the simpler 2D debugging function."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 248,
+        "endLine": 283
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 68,
+        "endLine": 70
+      }
+    ]
+  },
+  {
+    "id": "luadraw_point3d:pt3d:constant:Origin",
+    "summary": "The 3D point (0,0,0): the origin of the coordinate system.",
+    "description": "Predefined point equal to pt3d.M(0,0,0).",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 287,
+        "endLine": 287
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 11,
+        "endLine": 11
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "pt3d"
+    }
+  },
+  {
+    "id": "luadraw_point3d:pt3d:constant:vecI",
+    "summary": "The unit vector (1,0,0) of the x-axis.",
+    "description": "Predefined constant of the pt3d class. Same value as pt3d.M(1,0,0). Note that the doc also allows building any point as x*vecI + y*vecJ + z*vecK (scalar must be on the left).",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 288,
+        "endLine": 288
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 12,
+        "endLine": 12
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "pt3d"
+    }
+  },
+  {
+    "id": "luadraw_point3d:pt3d:constant:vecJ",
+    "summary": "The unit vector (0,1,0) of the y-axis.",
+    "description": "Predefined constant of the pt3d class. Same value as pt3d.M(0,1,0).",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 289,
+        "endLine": 289
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 13,
+        "endLine": 13
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "pt3d"
+    }
+  },
+  {
+    "id": "luadraw_point3d:pt3d:constant:vecK",
+    "summary": "The unit vector (0,0,1) of the z-axis.",
+    "description": "Predefined constant of the pt3d class. Same value as pt3d.M(0,0,1). Commonly used as the normal vector of the xOy plane.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 290,
+        "endLine": 290
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 14,
+        "endLine": 14
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "pt3d"
+    }
+  },
+  {
+    "id": "luadraw_point3d:pt3d:field:x",
+    "summary": "The x coordinate of a 3D point.",
+    "description": "The x coordinate is stored as a public field on the point returned by the constructor.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 23,
+        "endLine": 23
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_point3d:pt3d:field:y",
+    "summary": "The y coordinate of a 3D point.",
+    "description": "The y coordinate is stored as a public field on the point returned by the constructor.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 27,
+        "endLine": 27
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 23,
+        "endLine": 23
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_point3d:pt3d:field:z",
+    "summary": "The z coordinate of a 3D point.",
+    "description": "The z coordinate is stored as a public field on the point returned by the constructor.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 28,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 23,
+        "endLine": 23
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:M",
+    "summary": "Shorthand Cartesian constructor: returns the 3D point (x, y, z).",
+    "description": "Dot-called (pt3d.M(x,y,z), no self). Equivalent to pt3d:new(x,y,z); the same point can also be written x*vecI + y*vecJ + z*vecK.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:M:1",
+        "label": "pt3d.M(x, y, z)",
+        "parameters": [
+          {
+            "name": "x",
+            "description": "x-coordinate",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "y",
+            "description": "y-coordinate",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "z",
+            "description": "z-coordinate",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "pt3d — (x,y,z), or nothing if any coordinate is nil, NaN or infinite"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 182,
+        "endLine": 184
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 18,
+        "endLine": 18
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:Mc",
+    "review": "verified",
+    "summary": "Cylindrical constructor: returns the 3D point with cylindrical coordinates (r, theta, z).",
+    "description": "Dot-called. theta is expressed in radians (unlike the angle argument of rotate3d, which is in degrees). The z coordinate is copied verbatim.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:Mc#1",
+        "label": "pt3d.Mc(r, theta, z)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "r",
+            "type": {
+              "kind": "number"
+            },
+            "description": "radial distance",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "theta",
+            "type": {
+              "kind": "number"
+            },
+            "description": "azimuth angle in radians",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "z",
+            "type": {
+              "kind": "number"
+            },
+            "description": "height",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Point (r*cos(theta), r*sin(theta), z), or no result for missing or non-finite coordinates."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 193,
+        "endLine": 196
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 3,
+        "endLine": 27
+      }
+    ]
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:Ms",
+    "review": "verified",
+    "summary": "Spherical constructor: returns the 3D point with spherical coordinates (r, theta, phi).",
+    "description": "Dot-called; theta and phi are in radians. Ms(r,theta,pi/2) gives the point of the xOy plane at polar coordinates (r,theta); Ms(r,0,0) gives r*vecK.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:Ms#1",
+        "label": "pt3d.Ms(r, theta, phi)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "r",
+            "type": {
+              "kind": "number"
+            },
+            "description": "radius",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "theta",
+            "type": {
+              "kind": "number"
+            },
+            "description": "azimuth angle in radians",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "phi",
+            "type": {
+              "kind": "number"
+            },
+            "description": "polar angle in radians, measured from the positive z-axis",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Point (r*cos(theta)*sin(phi), r*sin(theta)*sin(phi), r*cos(phi)), or no result for missing or non-finite coordinates."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 187,
+        "endLine": 190
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 3,
+        "endLine": 27
+      }
+    ]
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:N1",
+    "review": "verified",
+    "summary": "1-norm (Manhattan norm) of a 3D point.",
+    "description": "Dot-called. Used for cheap distance comparisons, e.g. the duplicate test in pt3d.insert3d (N1(B-A) <= eps).",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:N1#1",
+        "label": "pt3d.N1(u)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "u",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "point/vector",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Sum of the absolute coordinates; no result for nil."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 112,
+        "endLine": 116
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 40,
+        "endLine": 66
+      }
+    ]
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:abs",
+    "review": "verified",
+    "summary": "Euclidean norm of a 3D point.",
+    "description": "Returns zero for the zero vector. The calculation scales by the largest absolute coordinate to avoid squaring large or small coordinates directly.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:abs#1",
+        "label": "pt3d.abs(u)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "u",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "point/vector",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Euclidean norm, or no result for nil."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 97,
+        "endLine": 103
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 40,
+        "endLine": 66
+      }
+    ]
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:abs2",
+    "summary": "Squared Euclidean norm of a 3D point.",
+    "description": "Dot-called. Cheaper than pt3d.abs when only relative distances matter (e.g. inside inv3d).",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:abs2:1",
+        "label": "pt3d.abs2(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "point/vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "number — u.x^2 + u.y^2 + u.z^2, or nothing if u is nil"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 91,
+        "endLine": 94
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 47,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:angle",
+    "review": "verified",
+    "summary": "Angular difference between two non-zero 3D vectors, in radians.",
+    "description": "Normalizes both vectors, then clamps their dot product near either endpoint using epsilon before taking the inverse cosine.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:angle#1",
+        "label": "pt3d.angle(V1, V2, epsilon)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "V1",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "first vector (non-zero)",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "V2",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "second vector (non-zero)",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "epsilon",
+            "type": {
+              "kind": "number"
+            },
+            "description": "tolerance used to snap the cosine to +-1 before calling acos",
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Angle in radians in [0, pi], or no result when a vector has coordinates close enough to zero to prevent normalization."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": ["Supply two non-nil vectors."],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 127,
+        "endLine": 138
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 40,
+        "endLine": 66
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 155,
+        "endLine": 166
+      }
+    ]
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:angle3d",
+    "summary": "Alias of pt3d.angle: angular difference between two 3D vectors in radians.",
+    "description": "Dot-called. One-line delegation to pt3d.angle(V1, V2, epsilon); the documented name for this operation.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:angle3d:1",
+        "label": "pt3d.angle3d(V1, V2, epsilon)",
+        "parameters": [
+          {
+            "name": "V1",
+            "description": "first vector (non-zero)",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "V2",
+            "description": "second vector (non-zero)",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "epsilon",
+            "description": "acos snapping tolerance",
+            "type": {
+              "kind": "number"
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "number — angle in radians in [0, pi]; nothing for a null vector"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 198,
+        "endLine": 200
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 57,
+        "endLine": 57
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 127,
+        "endLine": 138
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:det",
+    "summary": "Determinant of three 3D vectors.",
+    "description": "Dot-called. det(B-A, C-A, D-A) is six times the volume of tetrahedron ABCD and tests coplanarity.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:det:1",
+        "label": "pt3d.det(u, v, w)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "first vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "description": "second vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "w",
+            "description": "third vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Signed determinant. Values with magnitude below ld.epsilon are replaced by zero; a nil operand produces no result."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 141,
+        "endLine": 147
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 53,
+        "endLine": 53
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:dot",
+    "summary": "Dot (scalar) product of two 3D vectors.",
+    "description": "Dot-called. Orthogonal vectors give exactly 0 thanks to the epsilon snapping of ld.isNul.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:dot:1",
+        "label": "pt3d.dot(u, v)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "first vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "description": "second vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "The dot product u.x*v.x + u.y*v.y + u.z*v.z, with magnitudes below ld.epsilon replaced by zero; no value if either operand is nil."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 119,
+        "endLine": 125
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 51,
+        "endLine": 51
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:insert3d",
+    "review": "verified",
+    "summary": "Inserts a 3D point into a list without duplicates and returns its position.",
+    "description": "Searches the list in order for a point whose Manhattan distance from A is at most eps. If none matches, appends A to the same table.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:insert3d#1",
+        "label": "pt3d.insert3d(L, A, eps)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "ref",
+                "name": "pt3d"
+              }
+            },
+            "description": "Point list to mutate.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "A",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "point to insert",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "eps",
+            "type": {
+              "kind": "number"
+            },
+            "description": "duplicate tolerance: an existing B with pt3d.N1(B-A) <= eps counts as a duplicate",
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "number"
+            },
+            "description": "One-based index of the matching or appended point."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 213,
+        "endLine": 225
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 40,
+        "endLine": 66
+      }
+    ]
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:isListOfListOfPt3d",
+    "summary": "Tests whether a value is a non-empty list of non-empty lists of 3D points.",
+    "description": "Dot-called. The shape recognized as \"3D polyline with several components\".",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:isListOfListOfPt3d:1",
+        "label": "pt3d.isListOfListOfPt3d(S)",
+        "parameters": [
+          {
+            "name": "S",
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Value to test.",
+            "optional": false,
+            "nil": true
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "boolean — true when S is a table with #S > 0 and every S[k] satisfies pt3d.isListOfPt3d"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 233,
+        "endLine": 237
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 68,
+        "endLine": 70
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:isListOfPt3d",
+    "summary": "Tests whether a value is a non-empty list whose every element is a 3D point.",
+    "description": "Dot-called. Returns false for nil, empty tables and lists containing any non-pt3d element.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:isListOfPt3d:1",
+        "label": "pt3d.isListOfPt3d(S)",
+        "parameters": [
+          {
+            "name": "S",
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Value to test.",
+            "optional": false,
+            "nil": true
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "boolean — true when S is a table with #S > 0 and every S[k] is a pt3d"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 227,
+        "endLine": 231
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 68,
+        "endLine": 70
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:isNul",
+    "summary": "Tests whether a 3D point is the null vector, within ld.epsilon (1e-16 by default).",
+    "description": "Dot-called. The threshold is the global ld.epsilon (1e-16 unless temporarily changed by some 2D functions).",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:isNul:1",
+        "label": "pt3d.isNul(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "point/vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "boolean"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "boolean — true when |x|, |y| and |z| are all below ld.epsilon; nothing if u is nil"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 155,
+        "endLine": 159
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:isPoint3d",
+    "summary": "Tests whether a value is a 3D point (an instance of the pt3d class).",
+    "description": "Dot-called. Returns false for nil, plain tables, numbers and complex numbers.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:isPoint3d:1",
+        "label": "pt3d.isPoint3d(a)",
+        "parameters": [
+          {
+            "name": "a",
+            "description": "value to test",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "boolean — true when a has the pt3d class as metatable"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 37,
+        "endLine": 39
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 25,
+        "endLine": 25
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:isobar3d",
+    "summary": "Isobarycenter (centroid) of the 3D points in a list.",
+    "description": "Averages the 3D point entries visited by ipairs. Other entries are ignored; a nil hole ends traversal.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:isobar3d:1",
+        "label": "pt3d.isobar3d(L)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "list whose pt3d elements are averaged; non-pt3d elements are ignored",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "pt3d — arithmetic mean of the 3D point elements; nothing if L contains no 3D point (division 0/0 is rejected by the constructor)"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 202,
+        "endLine": 211
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 63,
+        "endLine": 63
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:normalize",
+    "summary": "Returns the unit vector with the direction of u.",
+    "description": "Dot-called. The null vector cannot be normalized and yields nil.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:normalize:1",
+        "label": "pt3d.normalize(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "vector to normalize",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "A point on the unit sphere in the direction of u, or no value for a nearly null vector."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Passing nil is not supported: the subsequent norm calculation assumes a point."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 161,
+        "endLine": 166
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 59,
+        "endLine": 59
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:prod",
+    "summary": "Cross product of two 3D vectors.",
+    "description": "Dot-called. prod(B-A, C-A) is a normal vector of the plane through A, B, C; the result is not normalized (use pt3d.normalize).",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:prod:1",
+        "label": "pt3d.prod(u, v)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "first vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "description": "second vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "pt3d — u x v = (u.y*v.z-v.y*u.z, u.z*v.x-v.z*u.x, u.x*v.y-v.x*u.y), or nothing if an operand is nil"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 150,
+        "endLine": 153
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 55,
+        "endLine": 55
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:round",
+    "summary": "Rounds each coordinate of a 3D point.",
+    "description": "Dot-called. Uses ld.round (floor(x*10^n + 0.5)/10^n); nbDeci defaults to 0, i.e. whole numbers.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:round:1",
+        "label": "pt3d.round(u, nbDeci)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "point to round",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "nbDeci",
+            "description": "number of decimal places",
+            "type": {
+              "kind": "number"
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "pt3d — coordinates rounded to nbDeci decimals, or nothing if u is nil"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 106,
+        "endLine": 109
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 61,
+        "endLine": 61
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:function:toPoint3d",
+    "summary": "Converts a real or complex number into a 3D point.",
+    "description": "Converts a real number to (a,0,0), lifts a complex number to (re,im,0), and returns an existing 3D point unchanged. Other input types produce no result.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:function:toPoint3d:1",
+        "label": "pt3d.toPoint3d(a)",
+        "parameters": [
+          {
+            "name": "a",
+            "description": "value to convert",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "pt3d — a itself if already a 3D point; (a,0,0) for a real number; (re,im,0) for a complex number; nothing for other types"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 41,
+        "endLine": 47
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 27,
+        "endLine": 27
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:method:dup",
+    "summary": "Duplicates a 3D point: returns an independent copy with the same coordinates.",
+    "description": "Colon-called (A:dup()). Since operators already build fresh points, dup is only needed when aliasing a shared point (such as pt3d.Origin) that may later be modified in place.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:method:dup:1",
+        "label": "pt3d:dup()",
+        "parameters": [],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "pt3d — new point equal to the receiver"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 177,
+        "endLine": 179
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:method:new",
+    "summary": "Constructor: creates a new 3D point with Cartesian coordinates x, y, z.",
+    "description": "Low-level constructor used by pt3d.M, pt3d.Mc and pt3d.Ms. The returned table has fields x, y, z and the pt3d class as metatable, so all class methods and operators are available. Called with a missing or non-finite coordinate it returns nothing (behaves as nil) instead of raising an error. Prefer the shorthand constructors pt3d.M, pt3d.Mc, pt3d.Ms in user code.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:method:new:1",
+        "label": "pt3d:new(x, y, z)",
+        "parameters": [
+          {
+            "name": "x",
+            "description": "x-coordinate",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "y",
+            "description": "y-coordinate",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "z",
+            "description": "z-coordinate",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "pt3d — the new 3D point, or nothing if any coordinate is nil, NaN or infinite"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 24,
+        "endLine": 34
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 16,
+        "endLine": 16
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_point3d:pt3d:method:tostring",
+    "summary": "Returns the string representation \"M(x,y,z)\" of the point.",
+    "description": "Colon-called on the point (A:tostring()); also wired as the __tostring metamethod.",
+    "signatures": [
+      {
+        "id": "luadraw_point3d:pt3d:method:tostring:1",
+        "label": "pt3d:tostring()",
+        "parameters": [],
+        "returns": [
+          {
+            "type": {
+              "kind": "string"
+            },
+            "description": "string — \"M(x,y,z)\""
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 168,
+        "endLine": 170
+      },
+      {
+        "sourceId": "luadraw-3.7",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 23,
+        "endLine": 23
+      }
+    ],
+    "review": "verified"
+  }
+]

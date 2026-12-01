@@ -1,0 +1,1524 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_fields:graph3d:method:Dsurfacefield",
+      "summary": "Draws a tangent vector field over a parametric surface, with optional facet rendering and culling.",
+      "description": "Draws a normalized tangent vector field alone or with its surface facets. When the surface is enabled, facet sorting and culling control the associated vectors.",
+      "signatures": [
+        {
+          "id": "luadraw_fields:graph3d:method:Dsurfacefield:1",
+          "label": "graph3d:Dsurfacefield(p, f, args)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "p",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Surface parameterization p(u,v) returning a 3D point.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Callback f(u,v) returning {f1,f2}, the coefficients of the tangent basis vectors.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "args",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Field options, including an explicit vector color to avoid the defective fallback.",
+              "optional": false,
+              "nil": false,
+              "optionSet": "fields.surface",
+              "constraints": [
+                {
+                  "kind": "required",
+                  "effect": "error",
+                  "message": "Pass a field options table with a color: the default color lookup is invalid on a standard graph.",
+                  "evidence": [
+                    {
+                      "sourceId": "luadraw-3.7",
+                      "file": "files/extensions/luadraw_fields.lua",
+                      "startLine": 225,
+                      "endLine": 239
+                    },
+                    {
+                      "sourceId": "luadraw-3.7",
+                      "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+                      "startLine": 64,
+                      "endLine": 82
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [
+        "g:Dsurfacefield(surface, field, {color=\"Navy\", domain={-4,4,-4,4}, surface_options={backcull=true, opacity=0}})"
+      ],
+      "limitations": [
+        "Supply args.color explicitly: without it the implementation indexes self.paramam rather than self.param.",
+        "The extension installs this method only if graph3d exists when the module is loaded.",
+        "The facet edge width fallback is self.param.edgewidth, not the current line width. Set surface_options.edgewidth explicitly if you need a particular width."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 225,
+          "endLine": 329
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+          "startLine": 28,
+          "endLine": 106
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 94,
+          "endLine": 157
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 159,
+          "endLine": 222
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_graph3d.lua",
+          "startLine": 1139,
+          "endLine": 1187
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_fields:graph:method:Dgradientfield",
+      "summary": "Draws the gradient field of a numeric function f:(x,y)->R: the gradient is approximated by central differences and rendered through Dvectorfield with the same options.",
+      "description": "Approximates the gradient of a scalar function by centered finite differences and passes it to Dvectorfield for normalized drawing.",
+      "signatures": [
+        {
+          "id": "luadraw_fields:graph:method:Dgradientfield:1",
+          "label": "graph:Dgradientfield(f, args?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Scalar function f(x,y) returning a real number.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "args",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "fields.vector"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 61,
+          "endLine": 71
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+          "startLine": 5,
+          "endLine": 26
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 50,
+          "endLine": 59
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_fields:graph:method:DplotXY",
+      "summary": "Extension override of graph:DplotXY: besides the core two-real-lists form it accepts X as a list of names (strings), drawing them as rotated tick labels at abscissae 1..n under the polyline of points (k, Y[k]).",
+      "description": "Draws a polyline from paired X and Y values. Numeric X values are used as abscissas. For string X values, positions are 1, 2, … and each string is drawn as a rotated tick label.",
+      "signatures": [
+        {
+          "id": "luadraw_fields:graph:method:DplotXY:1",
+          "label": "graph:DplotXY(X, Y, draw_options?, clip?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "X",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "number"
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "string"
+                    }
+                  }
+                ]
+              },
+              "description": "List of numeric abscissas or category labels.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "Y",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "number"
+                }
+              },
+              "description": "Ordinates paired with X; use the same list length.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Extra TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            },
+            {
+              "name": "clip",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ],
+                    "allowExtra": true
+                  },
+                  {
+                    "kind": "boolean"
+                  }
+                ]
+              },
+              "description": "Optional clipping rectangle; false disables clipping. Supply a draw-options string (possibly empty) to forward clipping correctly.",
+              "optional": true,
+              "nil": true,
+              "constraints": [
+                {
+                  "kind": "allowed",
+                  "effect": "error",
+                  "message": "A boolean clip value must be false; true is treated as a rectangle and fails to unpack.",
+                  "evidence": [
+                    {
+                      "sourceId": "luadraw-3.7",
+                      "file": "files/extensions/luadraw_fields.lua",
+                      "startLine": 74,
+                      "endLine": 91
+                    },
+                    {
+                      "sourceId": "luadraw-3.7",
+                      "file": "files/luadraw_graph.lua",
+                      "startLine": 588,
+                      "endLine": 603
+                    }
+                  ],
+                  "values": [false]
+                }
+              ]
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": ["g:DplotXY({\"A\",\"B\",\"C\"}, {2,4,3}, \"blue\")"],
+      "limitations": [
+        "With the standard Dpolyline installed, pass a string (even \"\") rather than nil as draw_options if supplying a clipping rectangle; otherwise the rectangle lands in the drawing-options slot."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 74,
+          "endLine": 91
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+          "startLine": 5,
+          "endLine": 26
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 681,
+          "endLine": 710
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-7-Adding-Your-Own-Methods.tex",
+          "startLine": 134,
+          "endLine": 180
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_graph.lua",
+          "startLine": 588,
+          "endLine": 619
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_fields:graph:method:Dvectorfield",
+      "summary": "Draws a 2D vector field: computes ld.field over a view rectangle (the graph window by default) and strokes the segments through Dpolyline, clipped to that view.",
+      "description": "Draws the segments from luadraw.field on the graph and clips them to the sampling rectangle.",
+      "signatures": [
+        {
+          "id": "luadraw_fields:graph:method:Dvectorfield:1",
+          "label": "graph:Dvectorfield(f, args?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Callback f(x,y) returning a table {vx,vy}.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "args",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "fields.vector"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [
+        "g:Dvectorfield(function(x,y) return {-y,x} end, {draw_options=\"-stealth\"})"
+      ],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 50,
+          "endLine": 59
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+          "startLine": 5,
+          "endLine": 26
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 19,
+          "endLine": 48
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_fields:luadraw:function:field",
+      "summary": "Computes a 2D vector field as a list of equal-length segments: f is sampled at the centers of a grid over [x1;x2]x[y1;y2], each vector normalized and centered on its sample point.",
+      "description": "Samples a 2D field at grid-cell centers. Nonzero vectors are normalized and represented by segments centered on each sample; failed evaluations and zero vectors are skipped.",
+      "signatures": [
+        {
+          "id": "luadraw_fields:luadraw:function:field:1",
+          "label": "luadraw.field(f, x1, x2, y1, y2, grid?, long?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Callback f(x,y) returning a table {vx,vy}.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Start of the x interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "End of the x interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Start of the y interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "End of the y interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "grid",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              },
+              "description": "Grid node counts along the two parameter axes; samples are taken between adjacent nodes.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{25,25}"
+            },
+            {
+              "name": "long",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Length of each normalized vector.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "smaller grid step"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  ],
+                  "allowExtra": true
+                }
+              },
+              "description": "List of {tail,head} segments, expressed as pairs of complex points."
+            }
+          ]
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 19,
+          "endLine": 48
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+          "startLine": 5,
+          "endLine": 26
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_fields:luadraw:function:surfacefield",
+      "summary": "Computes a vector field tangent to a parameterized 3D surface: at each mesh center the vector f1*dp/du + f2*dp/dv is normalized and returned as a (optionally arrow-headed) 3D polyline.",
+      "description": "Samples a tangent field at parameter-grid cell centers. The linear combination f1·∂p/∂u + f2·∂p/∂v is normalized and centered at the corresponding point on the surface.",
+      "signatures": [
+        {
+          "id": "luadraw_fields:luadraw:function:surfacefield:1",
+          "label": "luadraw.surfacefield(p, f, u1, u2, v1, v2, grid?, length?, arrows?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "p",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Surface parameterization p(u,v) returning a 3D point.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Callback f(u,v) returning {f1,f2}, the coefficients of the tangent basis vectors.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "u1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Start of the u interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "u2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "End of the u interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "v1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Start of the v interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "v2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "End of the v interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "grid",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              },
+              "description": "Grid node counts along the two parameter axes; samples are taken between adjacent nodes.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{25,25}"
+            },
+            {
+              "name": "length",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Length of each vector.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "smaller grid step"
+            },
+            {
+              "name": "arrows",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Include geometric arrowheads in the tangent plane.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                }
+              },
+              "description": "List of 3D polylines; each is one vector with or without an arrowhead."
+            }
+          ]
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "The extension installs this function only if graph3d exists when the module is loaded."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 120,
+          "endLine": 157
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+          "startLine": 28,
+          "endLine": 62
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 94,
+          "endLine": 118
+        }
+      ],
+      "review": "verified"
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "fields.surface",
+      "fields": [
+        {
+          "name": "domain",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Parameter rectangle {u1,u2,v1,v2}.",
+          "optional": true,
+          "defaultText": "first four coordinates of the current 3D viewport",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "grid",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Grid node counts along the two parameter axes; samples are taken between adjacent nodes.",
+          "optional": true,
+          "defaultText": "{25,25}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "length",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Length of each normalized vector.",
+          "optional": true,
+          "defaultText": "smaller grid step without facets; 0.25 with facets",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "clip",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Clip to the current 3D graph window.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "arrows",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Use auto for geometric tangent-plane arrows, or supply a TikZ arrow specification.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto", "-", "-stealth"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Vector color. Supply a color explicitly: the fallback indexes the misspelled self.paramam.",
+          "optional": false,
+          "defaultText": "no working default on a standard graph",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Vector line width.",
+          "optional": true,
+          "defaultText": "current line width",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "field_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ drawing options for vectors.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "surface_options",
+          "type": {
+            "kind": "table"
+          },
+          "description": "Optional facet settings; nil draws only vectors.",
+          "optional": true,
+          "defaultText": "nil",
+          "nestedOptionSet": "fields.surface.facets",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 225,
+          "endLine": 329
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 159,
+          "endLine": 222
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+          "startLine": 28,
+          "endLine": 106
+        }
+      ]
+    },
+    {
+      "id": "fields.surface.facets",
+      "fields": [
+        {
+          "name": "usepalette",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    }
+                  ],
+                  "allowExtra": true
+                }
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "function"
+                  }
+                ]
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Palette and facet value selector. This method reads only the palette and selector.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              }
+            ]
+          },
+          "description": "Surface face color, as a TikZ color name or RGB triple.",
+          "optional": true,
+          "defaultText": "\"white\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_graph3d.lua",
+              "startLine": 1139,
+              "endLine": 1187
+            }
+          ]
+        },
+        {
+          "name": "backcull",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Remove back-facing facets and their associated vectors.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "contrast",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Strength of face shading.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "opacity",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Surface opacity; zero suppresses filled faces, though wireframe can still draw edges.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "mode",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Facet rendering mode. The shaded-only and wireframe modes have explicit handling.",
+          "optional": true,
+          "defaultText": "3",
+          "suggestedValues": [0, 3, 5],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "twoside",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Use different shading for the two sides; false is honored.",
+          "optional": true,
+          "defaultText": "true",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "edgestyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Line style for the facet edges.",
+          "optional": true,
+          "defaultText": "current line style",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "edgecolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Facet edge color.",
+          "optional": true,
+          "defaultText": "current line color",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        },
+        {
+          "name": "edgewidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Facet edge width.",
+          "optional": true,
+          "defaultText": "self.param.edgewidth (not set on a standard graph)",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 225,
+              "endLine": 329
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 159,
+              "endLine": 222
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 28,
+              "endLine": 106
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 225,
+          "endLine": 329
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 159,
+          "endLine": 222
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+          "startLine": 28,
+          "endLine": 106
+        }
+      ]
+    },
+    {
+      "id": "fields.vector",
+      "fields": [
+        {
+          "name": "view",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Sampling rectangle {x1,x2,y1,y2}.",
+          "optional": true,
+          "defaultText": "current graph window",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 50,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 19,
+              "endLine": 48
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 5,
+              "endLine": 26
+            }
+          ]
+        },
+        {
+          "name": "grid",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Grid node counts along the two parameter axes; samples are taken between adjacent nodes.",
+          "optional": true,
+          "defaultText": "{25,25}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 50,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 19,
+              "endLine": 48
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 5,
+              "endLine": 26
+            }
+          ]
+        },
+        {
+          "name": "length",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Length of each normalized vector.",
+          "optional": true,
+          "defaultText": "smaller grid step",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 50,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 19,
+              "endLine": 48
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 5,
+              "endLine": 26
+            }
+          ]
+        },
+        {
+          "name": "draw_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ options forwarded to Dpolyline.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 50,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/extensions/luadraw_fields.lua",
+              "startLine": 19,
+              "endLine": 48
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+              "startLine": 5,
+              "endLine": 26
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 50,
+          "endLine": 71
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/extensions/luadraw_fields.lua",
+          "startLine": 19,
+          "endLine": 48
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
+          "startLine": 5,
+          "endLine": 26
+        }
+      ]
+    }
+  ]
+}

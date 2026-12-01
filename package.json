@@ -1,0 +1,111 @@
+{
+  "name": "luadraw-intellisense",
+  "displayName": "LuaDraw IntelliSense",
+  "description": "LuaDraw 3.7 editing support for LaTeX: completion, documentation, signature help and diagnostics.",
+  "version": "0.9.9",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:latex",
+    "onLanguage:tex"
+  ],
+  "main": "./dist/extension.js",
+  "files": [
+    "dist/extension.js",
+    "dist/api-catalog.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "configuration": {
+      "title": "LuaDraw IntelliSense",
+      "properties": {
+        "luadrawLsp.completionEnabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Enable LuaDraw and Lua 5.3 completion."
+        },
+        "luadrawLsp.hoverEnabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Show verified English API documentation."
+        },
+        "luadrawLsp.signatureEnabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Show call signatures and active parameters."
+        },
+        "luadrawLsp.diagnosticsEnabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Report Lua syntax errors inside LuaDraw environments."
+        },
+        "luadrawLsp.memberDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Report high-confidence unknown LuaDraw members."
+        },
+        "luadrawLsp.callDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Warn about verified argument and option violations."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "catalog:extract": "tsx tools/catalog/extract.ts",
+    "catalog:assemble": "tsx tools/catalog/assemble.ts",
+    "catalog:validate": "tsx tools/catalog/validate.ts",
+    "test": "vitest run",
+    "build": "node tools/build.mjs",
+    "test:vscode": "npm run build && node tools/run-vscode.mjs",
+    "benchmark": "tsx tools/benchmark.ts",
+    "release:check": "npm run catalog:validate && npm run typecheck && npm run lint && npm run format:check && npm test",
+    "vscode:prepublish": "npm run release:check && npm run build",
+    "package:vsix": "vsce package --no-dependencies --allow-missing-repository --no-rewrite-relative-links"
+  },
+  "dependencies": {
+    "luaparse": "0.3.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/luaparse": "0.2.12",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.92.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.25.5",
+    "eslint": "^9.0.0",
+    "fflate": "^0.8.2",
+    "prettier": "^3.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.1.0"
+  }
+}

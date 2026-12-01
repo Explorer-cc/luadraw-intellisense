@@ -1,0 +1,2178 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_curves:luadraw:constant:bezier_nbdots",
+      "summary": "Minimum number of points computed when converting a Bézier curve to a polyline (12).",
+      "description": "Mutable minimum sampling count, initially 12. Used by ld.bezier and by ld.path for Bézier segments when no count is supplied.",
+      "signatures": [],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 19,
+          "endLine": 19
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 521,
+          "endLine": 534
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1077,
+          "endLine": 1089
+        }
+      ],
+      "review": "verified",
+      "valueType": {
+        "kind": "number"
+      }
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:affinebypiece",
+      "summary": "Builds the polygonal line of a piecewise affine function.",
+      "description": "Builds piecewise line segments from a subdivision and affine coefficients. Consecutive pieces with the same shared endpoint are joined.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.affinebypiece(def[, discont])",
+          "parameters": [
+            {
+              "name": "def",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "number"
+                    },
+                    "minLength": 2
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "tuple",
+                      "items": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "number"
+                        }
+                      ],
+                      "allowExtra": true
+                    }
+                  }
+                ],
+                "allowExtra": true
+              },
+              "description": "Breakpoints and one {slope, intercept} pair for each interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "discont",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "True splits components at jumps. False joins the pieces into a single flat point sequence.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "true"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "List of components by default, or a flat sequence when discont is false; no value when there are no segments."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 147,
+          "endLine": 180
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 628,
+          "endLine": 659
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:bezier",
+      "summary": "Samples a cubic Bézier curve as a polygonal line.",
+      "description": "Samples a cubic Bézier segment on [0, 1] using the parameterized sampler with discontinuity splitting disabled and a subdivision limit of 2.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.bezier(a, c1, c2, b[, nbdots])",
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Start point.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "c1",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "First control point.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "c2",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Second control point.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "b",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "End point.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "nbdots",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Initial sample count.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "ld.bezier_nbdots"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Sampled polyline as a list of connected components, or no value when no component is produced."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 521,
+          "endLine": 534
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 19,
+          "endLine": 101
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1061,
+          "endLine": 1074
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1077,
+          "endLine": 1089
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:cartesian",
+      "summary": "Samples the curve y = f(x) and returns it as a polygonal line.",
+      "description": "Samples the graph of y = f(x) as complex points with real coordinate x and imaginary coordinate f(x).",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.cartesian(f, x1, x2[, nbdots[, discont[, nbdiv]]])",
+          "parameters": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Real-valued function of the horizontal coordinate x.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Lower bound of the output interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Upper bound of the output interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "nbdots",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Initial number of samples before adaptive subdivision.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "40"
+            },
+            {
+              "name": "discont",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Allow additional component breaks when subdivision cannot resolve a gap.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            },
+            {
+              "name": "nbdiv",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Maximum recursive subdivision level.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "5"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Sampled polyline as a list of connected components, or no value when no component is produced."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 111,
+          "endLine": 117
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 21,
+          "endLine": 101
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 551,
+          "endLine": 570
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 505,
+          "endLine": 528
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:curvilinear_param",
+      "summary": "Curvilinear parametrization of a polyline by arc length.",
+      "description": "Precomputes cumulative segment lengths and returns a function that interpolates by a fraction of the total length. Values of t outside [0, 1] clamp to the endpoints.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.curvilinear_param(L[, close])",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "Point sequence, or a list of components from which only the first is used.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "close",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Include a closing segment from the last point to the first.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "function"
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Interpolating function of normalized distance t, or no value for a missing or empty input list."
+            },
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Total length, including the closing segment when requested."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 650,
+          "endLine": 679
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 790,
+          "endLine": 817
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:implicit",
+      "summary": "Computes an implicit curve f(x,y) = 0 by marching squares over a grid.",
+      "description": "Samples f on a rectangular grid, locates sign changes on grid edges by bisection, and joins the resulting segments with ld.merge.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.implicit(f, x1, x2, y1, y2, grid)",
+          "parameters": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Real-valued function of x and y whose zero set is sampled.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Left bound.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Right bound.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Bottom bound.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Top bound.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "grid",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              },
+              "description": "Positive subdivision counts {horizontal, vertical}. No default in this function.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Sampled polyline as a list of connected components, or no value when no component is produced."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 215,
+          "endLine": 303
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_lines.lua",
+          "startLine": 1361,
+          "endLine": 1426
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 729,
+          "endLine": 751
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:odeRK4",
+      "summary": "Solves Y'(t) = f(t,Y) with the classic 4th-order Runge-Kutta scheme.",
+      "description": "Uses classical fourth-order Runge–Kutta steps in each direction from t0.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.odeRK4(f, t0, Y0, tmin, tmax, nbdots)",
+          "parameters": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Derivative function f(t, Y) returning a number for scalar Y or a number list for vector Y.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "t0",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Initial time; use a value in the integration interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "Y0",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "number"
+                    }
+                  }
+                ]
+              },
+              "description": "Initial value at t0, either a number or a sequence of state components.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "tmin",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Left end of the integration interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "tmax",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Right end of the integration interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "nbdots",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Nominal sample count used to compute integration steps; supply a count greater than one.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "number"
+                  }
+                }
+              },
+              "description": "First row contains sample times in ascending order; subsequent rows hold the corresponding state components."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "The numerical integration can stop early and return partial rows; nbdots does not guarantee an exact row length. A callback error can propagate."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 306,
+          "endLine": 390
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 513,
+          "endLine": 519
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 661,
+          "endLine": 727
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:odeRkf45",
+      "summary": "Solves Y'(t) = f(t,Y) with the Runge-Kutta-Fehlberg 4(5) adaptive scheme.",
+      "description": "Uses the Runge–Kutta–Fehlberg 4(5) error estimate to adjust the step length in each direction from t0.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.odeRkf45(f, t0, Y0, tmin, tmax, nbdots)",
+          "parameters": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Derivative function f(t, Y) returning a number for scalar Y or a number list for vector Y.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "t0",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Initial time; use a value in the integration interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "Y0",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "number"
+                    }
+                  }
+                ]
+              },
+              "description": "Initial value at t0, either a number or a sequence of state components.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "tmin",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Left end of the integration interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "tmax",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Right end of the integration interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "nbdots",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Nominal sample count used to compute integration steps; supply a count greater than one.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "number"
+                  }
+                }
+              },
+              "description": "First row contains sample times in ascending order; subsequent rows hold the corresponding state components."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "The numerical integration can stop early and return partial rows; nbdots does not guarantee an exact row length. A callback error can propagate."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 392,
+          "endLine": 511
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 513,
+          "endLine": 519
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 661,
+          "endLine": 727
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:odesolve",
+      "summary": "ODE solver dispatcher selecting the integration method.",
+      "description": "Dispatches to the adaptive Runge–Kutta–Fehlberg solver by default or to the classic fourth-order solver when method is \"rk4\".",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.odesolve(f, t0, Y0, tmin, tmax, nbdots[, method])",
+          "parameters": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Derivative function f(t, Y) returning a number for scalar Y or a number list for vector Y.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "t0",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Initial time; use a value in the integration interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "Y0",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "number"
+                    }
+                  }
+                ]
+              },
+              "description": "Initial value at t0, either a number or a sequence of state components.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "tmin",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Left end of the integration interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "tmax",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Right end of the integration interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "nbdots",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Nominal sample count used to compute integration steps; supply a count greater than one.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "method",
+              "type": {
+                "kind": "string"
+              },
+              "description": "\"rkf45\" selects adaptive Runge–Kutta–Fehlberg; \"rk4\" selects fourth-order Runge–Kutta.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"rkf45\"",
+              "constraints": [
+                {
+                  "kind": "allowed",
+                  "effect": "no-effect",
+                  "values": ["rkf45", "rk4"],
+                  "message": "An unrecognized method produces no result.",
+                  "evidence": [
+                    {
+                      "sourceId": "luadraw-3.7",
+                      "file": "files/luadraw_curves.lua",
+                      "startLine": 513,
+                      "endLine": 519
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "number"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "First row contains sample times in ascending order; subsequent rows hold the corresponding state components. An unsupported method returns no value."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "The numerical integration can stop early and return partial rows; nbdots does not guarantee an exact row length. A callback error can propagate."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 513,
+          "endLine": 519
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 306,
+          "endLine": 511
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 661,
+          "endLine": 727
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:parabola",
+      "summary": "Represent a parabolic arc as a Bézier path.",
+      "description": "Builds a cubic Bézier path starting at A, passing through B at t = 0.5, and ending at C.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.parabola(A, B, C)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Start point.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Point on the arc at the middle of its parameter interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "End point.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "A five-item path: start, two control points, end, and the \"b\" command."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": ["g:Dpath(ld.parabola(0, cpx.Z(1, 1), 2))"],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 746,
+          "endLine": 748
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1083,
+          "endLine": 1088
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:param_path",
+      "summary": "Build a parametrization of an existing 2D path.",
+      "description": "Converts the path to line and Bézier pieces and gives each piece an equal subinterval of [0, 1]. Within each piece it evaluates either the cubic Bézier polynomial or the polyline parametrization by distance.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.param_path(P)",
+          "parameters": [
+            {
+              "name": "P",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "A nonempty 2D path containing drawing commands and their operands.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "function"
+              },
+              "description": "A function p(t) returning the corresponding point on the path for t in [0, 1]."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": ["local p = ld.param_path(ld.spline(points))"],
+      "limitations": [
+        "This is not a global arc-length parametrization. Separate subpaths can cause jumps. The implementation does not clamp the actual piece parameter for t outside [0, 1]. A single command packing multiple cubic segments is treated as one Bézier piece."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 650,
+          "endLine": 744
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_lines.lua",
+          "startLine": 1842,
+          "endLine": 1876
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1155,
+          "endLine": 1186
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:parametric",
+      "summary": "Samples a parametric curve and returns it as a polygonal line.",
+      "description": "Samples a complex-valued parameterization on an interval. Chords are subdivided adaptively according to their length and midpoint deviation.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.parametric(p, t1, t2[, nbdots[, discont[, nbdiv]]])",
+          "parameters": [
+            {
+              "name": "p",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Function of a real parameter returning a complex point, or nil where undefined.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "t1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Lower bound of the output interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "t2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Upper bound of the output interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "nbdots",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Initial number of samples before adaptive subdivision.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "40"
+            },
+            {
+              "name": "discont",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Allow additional component breaks when subdivision cannot resolve a gap.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            },
+            {
+              "name": "nbdiv",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Maximum recursive subdivision level.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "5"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Sampled polyline as a list of connected components, or no value when no component is produced."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Initial evaluations are protected, but midpoint refinement calls the parameterization directly. Return nil rather than throwing for undefined values."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 21,
+          "endLine": 101
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 505,
+          "endLine": 528
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:periodic",
+      "summary": "Samples a periodic function over an extended interval by translating one period.",
+      "description": "Samples a base period, translates copies by multiples of its length, and clips the result to the requested x-interval.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.periodic(f, period, x1, x2[, nbdots[, discont[, nbdiv]]])",
+          "parameters": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Real-valued function evaluated on the base period.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "period",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              },
+              "description": "Base interval {start, end}, with start < end.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Lower bound of the output interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Upper bound of the output interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "nbdots",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Initial number of samples before adaptive subdivision.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "40"
+            },
+            {
+              "name": "discont",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Allow additional component breaks when subdivision cannot resolve a gap.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            },
+            {
+              "name": "nbdiv",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Maximum recursive subdivision level.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "5"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Sampled polyline as a list of connected components, or no value when no component is produced."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 120,
+          "endLine": 144
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 21,
+          "endLine": 101
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_lines.lua",
+          "startLine": 1034,
+          "endLine": 1075
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 572,
+          "endLine": 593
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 505,
+          "endLine": 528
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:polar",
+      "summary": "Samples a polar curve rho(t) and returns it as a polygonal line.",
+      "description": "Samples the polar curve as cpx.Zp(rho(t), t) and returns its polygonal approximation.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.polar(rho, t1, t2[, nbdots[, discont[, nbdiv]]])",
+          "parameters": [
+            {
+              "name": "rho",
+              "type": {
+                "kind": "function"
+              },
+              "description": "Real-valued radial function of the angle t in radians.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "t1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Lower bound of the output interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "t2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Upper bound of the output interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "nbdots",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Initial number of samples before adaptive subdivision.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "40"
+            },
+            {
+              "name": "discont",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Allow additional component breaks when subdivision cannot resolve a gap.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            },
+            {
+              "name": "nbdiv",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Maximum recursive subdivision level.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "5"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Sampled polyline as a list of connected components, or no value when no component is produced."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 104,
+          "endLine": 109
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 21,
+          "endLine": 101
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 531,
+          "endLine": 549
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 505,
+          "endLine": 528
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:read_csv_file",
+      "summary": "Reads a CSV file into lists of values or dictionaries.",
+      "description": "Reads delimited text using Lua patterns, trimming each field and optionally converting numeric values.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.read_csv_file(file[, options])",
+          "parameters": [
+            {
+              "name": "file",
+              "type": {
+                "kind": "string"
+              },
+              "description": "File name or path passed to io.lines.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "CSV parsing options.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "luadraw_curves:read_csv_file:options"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "kind": "table"
+                    }
+                  ]
+                }
+              },
+              "description": "Rows as arrays of values or, with dic enabled, tables keyed by header name."
+            },
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "string"
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Column names when header is enabled; otherwise nil."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "This parser does not implement CSV quoting, escaping, or empty fields. The separator and comment settings participate in Lua patterns. File errors from io.lines propagate."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 752,
+          "endLine": 813
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+          "startLine": 172,
+          "endLine": 191
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:spline",
+      "summary": "Computes the natural or constrained cubic spline through points as a path.",
+      "description": "Returns a cubic spline through the supplied points. An endpoint without a supplied tangent uses a natural boundary condition.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.spline(liste[, v1[, v2]])",
+          "parameters": [
+            {
+              "name": "liste",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                "minLength": 2
+              },
+              "description": "Ordered interpolation points.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "v1",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Tangent vector imposed at the first endpoint.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "nil"
+            },
+            {
+              "name": "v2",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Tangent vector imposed at the last endpoint.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "nil"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "union",
+                          "types": [
+                            {
+                              "kind": "number"
+                            },
+                            {
+                              "kind": "ref",
+                              "name": "cpx"
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Path made of cubic Bézier segments; no value when fewer than two points are supplied."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 536,
+          "endLine": 620
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1092,
+          "endLine": 1134
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1100,
+          "endLine": 1115
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:stepfunction",
+      "summary": "Builds the polygonal line of a step (piecewise constant) function.",
+      "description": "Builds piecewise horizontal segments from a subdivision and heights. Adjacent intervals of the same height are joined.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.stepfunction(def[, discont])",
+          "parameters": [
+            {
+              "name": "def",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "number"
+                    },
+                    "minLength": 2
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "number"
+                    }
+                  }
+                ],
+                "allowExtra": true
+              },
+              "description": "Breakpoints and one constant height for each interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "discont",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "True splits components at jumps. False joins the pieces into a single flat point sequence.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "true"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "List of components by default, or a flat sequence when discont is false; no value when there are no segments."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 182,
+          "endLine": 213
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 595,
+          "endLine": 626
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_curves:luadraw:function:tcurve",
+      "summary": "Interpolation curve through points with imposed left/right tangent vectors.",
+      "description": "Interpolates points with cubic Bézier segments. Each point supplies a left tangent and, optionally, a different right tangent.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.tcurve(L)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Alternating point and tangent-specification table {point1, {t1, a1[, t2, a2]}, point2, ...}. Angles are in degrees; omitted right tangent uses the left tangent.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "Bézier path satisfying the specified tangent directions and magnitudes between successive points."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "When a non-nil tangent magnitude is supplied, its corresponding angle must also be supplied."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 622,
+          "endLine": 648
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1117,
+          "endLine": 1153
+        }
+      ],
+      "review": "verified"
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "luadraw_curves:read_csv_file:options",
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "files/luadraw_curves.lua",
+          "startLine": 752,
+          "endLine": 813
+        },
+        {
+          "sourceId": "luadraw-3.7",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+          "startLine": 172,
+          "endLine": 191
+        }
+      ],
+      "fields": [
+        {
+          "name": "header",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Use the first nonblank, noncomment record as column names.",
+          "optional": true,
+          "defaultText": "true",
+          "insertDefault": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_curves.lua",
+              "startLine": 762,
+              "endLine": 763
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+              "startLine": 172,
+              "endLine": 191
+            }
+          ]
+        },
+        {
+          "name": "dic",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Return dictionaries keyed by header names instead of row arrays. Has no effect when header is false.",
+          "optional": true,
+          "defaultText": "false",
+          "insertDefault": false,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_curves.lua",
+              "startLine": 764,
+              "endLine": 765
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+              "startLine": 172,
+              "endLine": 191
+            }
+          ]
+        },
+        {
+          "name": "sep",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Delimiter characters interpolated into a Lua pattern character class.",
+          "optional": true,
+          "defaultText": "\",\"",
+          "insertDefault": ",",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_curves.lua",
+              "startLine": 766,
+              "endLine": 766
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+              "startLine": 172,
+              "endLine": 191
+            }
+          ]
+        },
+        {
+          "name": "num",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Convert each data field with tonumber when possible; leave other values as trimmed strings.",
+          "optional": true,
+          "defaultText": "true",
+          "insertDefault": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_curves.lua",
+              "startLine": 769,
+              "endLine": 770
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+              "startLine": 172,
+              "endLine": 191
+            }
+          ]
+        },
+        {
+          "name": "comment",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Lua pattern matched at the start of a comment line. Escape a literal percent sign as %%.",
+          "optional": true,
+          "defaultText": "\"%%\"",
+          "insertDefault": "%%",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "files/luadraw_curves.lua",
+              "startLine": 767,
+              "endLine": 768
+            },
+            {
+              "sourceId": "luadraw-3.7",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+              "startLine": 172,
+              "endLine": 191
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
