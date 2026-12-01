@@ -22,6 +22,8 @@
     "dist/extension.js",
     "dist/api-catalog.json",
     "README.md",
+    "README.en.md",
+    "docs/images/dpolyline-hover.png",
     "CHANGELOG.md",
     "LICENSE",
     "NOTICE"

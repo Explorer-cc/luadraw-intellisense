@@ -1,10 +1,20 @@
 # LuaDraw IntelliSense
 
+简体中文 · [English](README.en.md)
+
 为 Windows 桌面 VS Code 提供 LuaDraw 3.7 补全、英文悬停、签名帮助和静态诊断。只分析当前 `.tex` 里的 `luadraw` 和 `luadraw*` 代码，不执行 Lua／TeX，不修改包或扩展加载语句。
+
+![VS Code 在 LaTeX 文档内显示 g:Dpolyline 的英文说明与调用签名](docs/images/dpolyline-hover.png)
 
 ## 使用
 
-在 VS Code 里运行 **Extensions: Install from VSIX…**，选择 `luadraw-intellisense-0.9.9.vsix`。打开由 LaTeX 语言扩展识别的 `.tex` 文件：
+从源码试用时，在仓库根目录用 Node.js 22 运行 `npm ci` 和 `npm run build`。然后在 PowerShell 启动扩展开发宿主，无需安装插件：
+
+```powershell
+code --new-window --extensionDevelopmentPath="$PWD" .\tests\fixtures\editor.tex
+```
+
+如需安装，运行 `npm run package:vsix`，在 VS Code 中选择 **Extensions: Install from VSIX…**，打开生成的 `luadraw-intellisense-0.9.9.vsix`。在 LaTeX 或 TeX 语言模式下打开 `.tex` 文件：
 
 ```latex
 \usepackage{luadraw}
