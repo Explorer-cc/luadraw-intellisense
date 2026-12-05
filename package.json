@@ -1,6 +1,7 @@
 {
   "name": "luadraw-intellisense",
   "displayName": "LuaDraw IntelliSense",
+  "icon": "docs/images/icon.png",
   "description": "LuaDraw 3.7 editing support for LaTeX: completion, documentation, signature help and diagnostics.",
   "version": "0.9.9",
   "publisher": "explorerqwq",
@@ -24,6 +25,7 @@
     "dist/api-catalog.json",
     "README.md",
     "README.en.md",
+    "docs/images/icon.png",
     "docs/images/dpolyline-hover.png",
     "CHANGELOG.md",
     "LICENSE",
