@@ -3,9 +3,10 @@
   "displayName": "LuaDraw IntelliSense",
   "description": "LuaDraw 3.7 editing support for LaTeX: completion, documentation, signature help and diagnostics.",
   "version": "0.9.9",
-  "publisher": "local",
+  "publisher": "explorerqwq",
   "private": true,
   "license": "MIT",
+  "repository": "https://github.com/Explorer-cc/luadraw-intellisense.git",
   "engines": {
     "vscode": "^1.92.0"
   },
@@ -89,7 +90,7 @@
     "benchmark": "tsx tools/benchmark.ts",
     "release:check": "npm run catalog:validate && npm run typecheck && npm run lint && npm run format:check && npm test",
     "vscode:prepublish": "npm run release:check && npm run build",
-    "package:vsix": "vsce package --no-dependencies --allow-missing-repository --no-rewrite-relative-links"
+    "package:vsix": "vsce package --no-dependencies"
   },
   "dependencies": {
     "luaparse": "0.3.1",

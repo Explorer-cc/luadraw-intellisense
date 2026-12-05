@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { setTimeout as delay } from "node:timers/promises";
 import * as vscode from "vscode";
 
-export const extensionId = "local.luadraw-intellisense";
+export const extensionId = "explorerqwq.luadraw-intellisense";
 
 export function requiredEnv(name: string): string {
   const value = process.env[name];
