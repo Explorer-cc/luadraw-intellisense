@@ -10,7 +10,7 @@
 
 - **扩展标识：** 本项目的 Publisher ID 是 `explorerqwq`，扩展名是 `luadraw-intellisense`。[编辑器测试](tests/vscode/harness.ts) 使用完整标识 `explorerqwq.luadraw-intellisense` 查找安装后的扩展。
 - **商店介绍：** [`package.json`](package.json) 已指定 [GitHub 仓库](https://github.com/Explorer-cc/luadraw-intellisense)。打包时保留默认的相对链接转换；两份 README 和截图需在 GitHub 默认分支上可访问。
-- **版本：** 首发可以使用 `0.9.9`，不要求从 `1.0.0` 开始。`0.x` 不等于 Marketplace 预发布渠道。后续上架更新时使用更高版本，并同步锁文件和[变更记录](CHANGELOG.md)。
+- **版本：** 上架更新时使用高于商店当前版本的版本号，并同步锁文件和[变更记录](CHANGELOG.md)。
 - **许可：** 保留 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。原创扩展代码采用 MIT；源自 LuaDraw 的接口资料采用 LPPL 1.3c 或更高版本，其他第三方资料保留各自许可。
 
 ## 3. 打包并验收
@@ -26,7 +26,7 @@ npm run package:vsix
 
 按[行为规格中的验收要求](SPEC.md#目录与验收)，在隔离的 VS Code 配置中安装新包，与 LaTeX Workshop 一起测试。若使用项目的 `npm run test:vscode`，将 `LUADRAW_VSIX` 指向刚打好的文件，`LATEX_WORKSHOP_PATH` 指向已安装的 LaTeX Workshop 扩展目录；不设 `LUADRAW_VSIX` 测到的是开发版本，而不是准备上传的安装包。
 
-确认补全与 Tab 占位、悬停、签名提示、三档诊断和文档关闭重开均符合规格，记录性能验收结果。检查扩展详情页的截图和英文 README 链接。若修改了代码、清单或文档，重新打包并验收，不要沿用旧包的结果。
+确认补全与 Tab 占位、悬停、签名提示、三档诊断和文档关闭重开均符合规格，记录性能验收结果。检查商店详情页是否默认显示英文、截图能否加载、顶部的“简体中文”链接能否打开中文版。若修改了代码、清单或文档，重新打包并验收，不要沿用旧包的结果。
 
 ## 4. 上传并确认上架
 
