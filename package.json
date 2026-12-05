@@ -101,7 +101,7 @@
     "@types/node": "^22.0.0",
     "@types/vscode": "1.92.0",
     "@vscode/test-electron": "^2.5.2",
-    "@vscode/vsce": "^3.9.2",
+    "@vscode/vsce": "4.1.1",
     "esbuild": "^0.25.5",
     "eslint": "^9.0.0",
     "fflate": "^0.8.2",

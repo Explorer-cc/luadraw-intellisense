@@ -1,0 +1,94 @@
+name: Publish extension
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag matching package.json (e.g. v0.9.10)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  accept:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      sha256: ${{ steps.package.outputs.sha256 }}
+    steps:
+      - name: Preserve repository line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: Check release tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($env:RELEASE_TAG -cne "v$version") { throw "Expected release tag v$version" }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Check and package
+        id: package
+        run: |
+          $vsix = Join-Path $env:RUNNER_TEMP release.vsix
+          npm run package:vsix -- --out $vsix
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "sha256=$((Get-FileHash $vsix -Algorithm SHA256).Hash.ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          "LUADRAW_VSIX=$vsix" >> $env:GITHUB_ENV
+      - name: Prepare VS Code and LaTeX Workshop
+        run: |
+          node --input-type=module -e "import { downloadAndUnzipVSCode } from '@vscode/test-electron'; import { appendFileSync } from 'node:fs'; const exe = await downloadAndUnzipVSCode({ version: '1.119.0', cachePath: process.env.RUNNER_TEMP + '/editor' }); appendFileSync(process.env.GITHUB_ENV, 'VSCODE_EXECUTABLE=' + exe + '\n');"
+      - name: Install LaTeX Workshop in an isolated profile
+        run: |
+          $cli = Join-Path (Split-Path $env:VSCODE_EXECUTABLE) bin/code.cmd
+          $extensions = Join-Path $env:RUNNER_TEMP workshop-extensions
+          & $cli --user-data-dir "$env:RUNNER_TEMP/workshop-user" --extensions-dir $extensions --install-extension james-yu.latex-workshop@10.20.0 --force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $workshop = Get-Item "$extensions/james-yu.latex-workshop-10.20.0" -ErrorAction Stop
+          "LATEX_WORKSHOP_PATH=$($workshop.FullName)" >> $env:GITHUB_ENV
+      - name: Test installed VSIX
+        run: npm run test:vscode
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: accepted-vsix
+          path: ${{ runner.temp }}/release.vsix
+          if-no-files-found: error
+
+  publish:
+    needs: accept
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: accepted-vsix
+          path: ${{ runner.temp }}/accepted
+      - name: Verify and publish the accepted VSIX
+        working-directory: ${{ runner.temp }}/accepted
+        env:
+          EXPECTED_SHA256: ${{ needs.accept.outputs.sha256 }}
+        run: |
+          printf '%s  release.vsix\n' "$EXPECTED_SHA256" | sha256sum --check --strict
+          "$GITHUB_WORKSPACE/node_modules/.bin/vsce" publish --oidc --packagePath release.vsix

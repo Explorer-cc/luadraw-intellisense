@@ -1,6 +1,6 @@
 # 发布到 VS Code Marketplace
 
-首次发布建议手动上传：先用最终的 VSIX 做安装验收，再把**同一个文件**上传到商店。推送 GitHub、运行发布检查或在本地打包，都不会自动上架。
+可以[手动上传](#4-上传并确认上架)，也可以[手动触发 GitHub Actions](#5-用-github-actions-发布)。两种方式都先验收 VSIX，再上传同一个文件。普通推送、创建标签和本地打包都不会自动上架。
 
 ## 1. 注册发布者（仅首次）
 
@@ -34,4 +34,23 @@ npm run package:vsix
 2. 首发选择 **New extension → Visual Studio Code**，上传第 3 步验收通过的 VSIX。后续更新进入已有扩展，上传新版本，不要另建条目。
 3. 等待 Marketplace 校验和扫描。上架后在 VS Code 扩展面板搜索 `@id:发布者ID.luadraw-intellisense`，核对发布者、版本、截图和文档链接，再从商店安装并验证 `g:Dpolyline` 悬停。
 
-手动网页上传不需要配置 GitHub Actions 或发布令牌。后续若改用自动发布，参阅微软的[扩展发布指南](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)和 [GitHub Actions Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)。
+手动网页上传不需要配置 GitHub Actions 或发布令牌。
+
+## 5. 用 GitHub Actions 发布
+
+**一次性设置**
+
+1. 将[发布工作流](.github/workflows/publish.yml)和配套依赖改动合入默认分支。在仓库的 **Settings → Environments** 创建 `production`，限制为仅默认分支可部署。若需要发布前再确认，可配置审批人。限制谁能创建或移动发布标签，发布时只选已审查的提交。
+2. 在 [Marketplace 发布者后台](https://marketplace.visualstudio.com/manage)进入 `explorerqwq`，选择 **Trusted Publishing → Create**。策略名称自定，Repository owner 填 `Explorer-cc`，Repository 填 `luadraw-intellisense`，Workflow 填 `publish.yml`，Environment 填 `production`。这项授权使用 OIDC，不需要 PAT 或 GitHub Secret。详见[微软发布指南](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)。
+
+**每次发布**
+
+1. 确认版本尚未上架，按第 2 节同步版本和变更记录，再为该提交创建并推送 `v<版本>` 标签。例如 `v0.9.10` 必须指向 `package.json` 版本为 `0.9.10` 的提交。
+2. 在 **Actions → Publish extension → Run workflow** 中选择**默认分支**运行工作流，在 `tag` 输入框中填写已有标签。也可以在仓库目录用 GitHub CLI 触发：
+
+   ```console
+   gh workflow run publish.yml -f tag=v0.9.10
+   ```
+
+3. 在 Actions 运行页查看 `accept`：它检出标签，在 Windows 上执行发布检查并打包，用 VS Code `1.119.0` 和 LaTeX Workshop `10.20.0` 安装测试。版本不匹配、打包或测试失败均不会发布。可从运行页下载 `accepted-vsix` 核对实物；编辑器测试结果在 `Test installed VSIX` 日志中。
+4. `publish` 使用默认分支工作流的发布工具，下载本次验收的文件并核对 SHA-256，匹配后才上传。只有这个任务能申请发布凭证。如果启用了环境审批，在此处批准。不要把这条工作流当作试运行：成功会真正上架。完成后按第 4 节核对商店页面。
