@@ -1,6 +1,6 @@
 # 发布到 VS Code Marketplace
 
-可以[手动上传](#4-上传并确认上架)，也可以[手动触发 GitHub Actions](#5-用-github-actions-发布)。两种方式都先验收 VSIX，再上传同一个文件。普通推送、创建标签和本地打包都不会自动上架。
+推荐[推送版本标签，让 GitHub Actions 发布](#5-用-github-actions-发布)，也可以[手动上传](#4-上传并确认上架)。两种方式都先验收 VSIX，再上传同一个文件。普通分支推送和本地打包不会上架。
 
 ## 1. 注册发布者（仅首次）
 
@@ -45,12 +45,15 @@ npm run package:vsix
 
 **每次发布**
 
-1. 确认版本尚未上架，按第 2 节同步版本和变更记录，再为该提交创建并推送 `v<版本>` 标签。例如 `v0.9.10` 必须指向 `package.json` 版本为 `0.9.10` 的提交。
-2. 在 **Actions → Publish extension → Run workflow** 中选择**默认分支**运行工作流，在 `tag` 输入框中填写已有标签。也可以在仓库目录用 GitHub CLI 触发：
+1. 确认新版本尚未上架，按第 2 节同步版本和变更记录，将发版提交推送到 `main`。
+2. 给该提交创建并推送新的 `v主版本.次版本.修订号` 标签。例如下面的命令只适用于 `HEAD` 已在 `main` 上且 `package.json` 版本为 `1.0.1` 的情况：
 
    ```console
-   gh workflow run publish.yml -f tag=v0.9.10
+   git tag -a v1.0.1 -m "LuaDraw IntelliSense 1.0.1"
+   git push origin v1.0.1
    ```
+
+   **推送新标签就是发布确认**，不用再点 **Run workflow**。[标签工作流](.github/workflows/release-tag.yml) 会在 `main` 上启动 `Publish extension`，所以 `production` 环境仍只允许 `main`，不必放行标签或另配令牌。更改、删除标签不触发自动发布。对于已有但尚未发布的标签，仍可在 `main` 上手动运行 `Publish extension` 并填写标签。
 
 3. 在 Actions 运行页查看 `accept`：它检出标签，在 Windows 上执行发布检查并打包，用 VS Code `1.119.0` 和 LaTeX Workshop `10.20.0` 安装测试。版本不匹配、打包或测试失败均不会发布。可从运行页下载 `accepted-vsix` 核对实物；编辑器测试结果在 `Test installed VSIX` 日志中。
 4. `publish` 使用默认分支工作流的发布工具，下载本次验收的文件并核对 SHA-256，匹配后才上传。只有这个任务能申请发布凭证。如果启用了环境审批，在此处批准。不要把这条工作流当作试运行：成功会真正上架。完成后按第 4 节核对商店页面。
