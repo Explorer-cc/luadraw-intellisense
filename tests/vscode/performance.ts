@@ -138,12 +138,14 @@ export async function diagnosticPerformance(
       await closeAndClear(document);
     }
   }
+  const publicationDeadlineMs = 1_500;
   const slow = samples.filter(
-    (sample) => sample.lines === 5_000 && sample.milliseconds > 1_000,
+    (sample) =>
+      sample.lines === 5_000 && sample.milliseconds > publicationDeadlineMs,
   );
   assert.deepEqual(
     slow,
     [],
-    "Edit-to-publication deadline exceeded (includes the 300 ms debounce)",
+    `Edit-to-publication exceeded ${publicationDeadlineMs} ms (includes the 300 ms debounce)`,
   );
 }

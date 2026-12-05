@@ -39,12 +39,11 @@
 - 处理：`.prettierignore` 增加 `luadraw-src-v3.7/`。
 - 验证：复跑 `npm run release:check`，五步全部通过。
 
-### 2. 诊断耗时没有被基准工具覆盖
+### 2. 诊断延迟由编辑器安装验收覆盖
 
-- SPEC 要求“诊断含防抖不超过 1 秒”。`tools/benchmark.ts` 只测补全、悬停、签名和冷启动。
+- `tools/benchmark.ts` 测补全、悬停、签名和冷启动；`tests/vscode/performance.ts` 在真实编辑器里测从编辑到收到最新诊断的耗时，包括 300 ms 防抖。
 - 一次性脚本在合成的 5000 行单块文档上测 `update + diagnostics`：p95 452 ms，中位数 379 ms，加 300 ms 防抖约 750 ms。样本 20 次，单机，合成文档，只能作参考，不是验收数据。
-- 仓库里没有 SPEC 要求的“机器、Node、VS Code 版本和实际指标”记录。
-- 建议：在 `benchmark.ts` 增加诊断计时和 1 秒阈值，并把输出记入发布记录。
+- 按 [SPEC](SPEC.md#目录与验收)，5,000 行文档的诊断优化目标为 1 秒，发布验收上限为每次 1.5 秒。安装验收报告记录机器、Node、VS Code 版本和每次编辑的实际耗时。
 
 ### 3. 性能实测
 
