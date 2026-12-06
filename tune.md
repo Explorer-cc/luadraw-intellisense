@@ -1,6 +1,8 @@
-# 代码审查与调优记录
+# LuaDraw IntelliSense 0.2.0 代码审查与调优记录
 
-审查对象：LuaDraw IntelliSense 0.2.0 当前工作区。审查期间只改了 `AGENTS.md`（新增“结构与命令”一节）和 `.prettierignore`（加 `luadraw-src-v3.7/`），未改源码。
+本文保留 0.2.0 审查时的测量值、测试结果和未验证项，不是 1.0.0 的验收报告。当前版本的指标见[行为规格](SPEC.md#目录与验收)，实测结果按[发布流程](publish.md#3-打包并验收)留存。
+
+当时只改了 `AGENTS.md`（新增“结构与命令”一节）和 `.prettierignore`（加 `luadraw-src-v3.7/`），未改源码。
 
 评分方法借用 content-quality-auditor 的做法：每项带证据，未核实的项单独列为 Unknown，不按已知项重新折算总分。该 skill 的 80 项 CORE-EEAT 基准、`rubric-score.py` 和 schema 未取到，也不适用于代码，所以下表是自拟的 0–5 分，不是 CORE-EEAT 分数。
 
@@ -100,10 +102,10 @@
 - VSIX 内的 `extension.js`、`api-catalog.json`、`package.json` 与 `dist/` 一致，`src/generated/api-catalog.json` 与 `dist/api-catalog.json` 一致。VSIX 没有过期。
 - README、SPEC 与 `package.json` 的六个设置项一致。
 
-## 建议的处理顺序
+## 审查时的处理建议
 
 1. 已完成：`.prettierignore` 加 `luadraw-src-v3.7/`，`release:check` 通过。
-2. `benchmark.ts` 增加诊断计时，并记录机器、Node、VS Code 版本和实际指标。
+2. 记录诊断发布耗时。当时建议在 `benchmark.ts` 增加计时；现由真实编辑器测试测量，见问题 2，不再作为引擎基准的待办。
 3. 在 VS Code 1.119.0 隔离配置里安装 VSIX，与 LaTeX Workshop 共存，按 SPEC 验收。
 4. 决定 `engines.vscode` 下限。
 5. 合并问题 4 的重复判断。

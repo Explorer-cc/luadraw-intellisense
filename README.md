@@ -16,7 +16,7 @@ code --new-window --extensionDevelopmentPath="$PWD" .\tests\fixtures\editor.tex
 
 To install it instead, run `npm run package:vsix`, then choose **Extensions: Install from VSIX…** in VS Code and select the generated `.vsix` file.
 
-Open a `.tex` file in LaTeX or TeX language mode:
+Open a local `.tex` file or start a new, unsaved document. Set the language mode to LaTeX or TeX and try:
 
 ```latex
 \usepackage{luadraw}
@@ -26,9 +26,13 @@ g:Dpolyline({0, 1, 2}, "red")
 \end{luadraw*}
 ```
 
-Type `g:` to list methods, accept a completion, and press Tab to move between required arguments. Hover over `Dpolyline` to see both calling forms. In supported option tables, completion suggests fields and values; hover shows field documentation and defaults. APIs that require another module are labeled rather than automatically imported.
+Type `g:` to list methods, accept a completion, and press Tab to move between required arguments. Hover over `Dpolyline` to see both calling forms. In supported option tables, completion suggests fields and values; hover shows field documentation and defaults. APIs that require another module are labeled. Type `require("luadraw_` to see matching module names; the extension never adds a `require` statement for you.
 
-Diagnostics distinguish Lua syntax **errors**, **warnings** about verified argument or option misuse (including ignored inputs), and **information** about members known not to exist. Search for `luadrawLsp` in Settings to configure completion, hover, signature help, and the three diagnostic categories independently.
+Search for `luadrawLsp` in Settings to configure completion, hover, and signature help independently. Diagnostics have three separate switches; turn off all three to disable diagnostics:
+
+- `diagnosticsEnabled` — Lua syntax errors only. This is not a master switch.
+- `memberDiagnostics` — information about members known not to exist.
+- `callDiagnostics` — warnings about verified argument or option misuse, including inputs that are ignored or have no effect.
 
 ## Development
 

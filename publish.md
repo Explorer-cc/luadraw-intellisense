@@ -19,14 +19,19 @@
 
 ```powershell
 npm ci
+npm run benchmark
 npm run package:vsix
 ```
+
+保存发版提交的基准输出。若 `npm run benchmark` 退出码非零，停止发布。这一步测的是引擎冷启动和查询耗时，不包括编辑器开销；`release:check` 和标签发布工作流都不会代跑。
 
 `package:vsix` 会通过 `vscode:prepublish` 先运行 `release:check` 和构建，再生成 `luadraw-intellisense-<版本>.vsix`。不要上传改 Publisher ID 之前生成的旧包，即使文件名相同。
 
 按[行为规格中的验收要求](SPEC.md#目录与验收)，在隔离的 VS Code 配置中安装新包，与 LaTeX Workshop 一起测试。若使用项目的 `npm run test:vscode`，将 `LUADRAW_VSIX` 指向刚打好的文件，`LATEX_WORKSHOP_PATH` 指向已安装的 LaTeX Workshop 扩展目录；不设 `LUADRAW_VSIX` 测到的是开发版本，而不是准备上传的安装包。
 
-确认补全与 Tab 占位、悬停、签名提示、三档诊断和文档关闭重开均符合规格，记录性能验收结果。检查商店详情页是否默认显示英文、截图能否加载、顶部的“简体中文”链接能否打开中文版。若修改了代码、清单或文档，重新打包并验收，不要沿用旧包的结果。
+将 `LUADRAW_TEST_REPORT` 设为可写的 JSON 文件路径，再运行编辑器测试，可保存安装模式、CPU、Node 和 VS Code 版本、用例结果及每次诊断发布耗时。测试覆盖补全与 Tab 占位、悬停、签名、三档诊断和关闭重开，但不测三项交互在编辑器内的 p95；这部分须按规格另行测量并保存结果。
+
+检查商店详情页是否默认显示英文、截图能否加载、顶部的“简体中文”链接能否打开中文版。若修改了代码、清单或文档，重新打包并验收，不要沿用旧包的结果。
 
 ## 4. 上传并确认上架
 
@@ -45,7 +50,7 @@ npm run package:vsix
 
 **每次发布**
 
-1. 确认新版本尚未上架，按第 2 节同步版本和变更记录，将发版提交推送到 `main`。
+1. 确认新版本尚未上架，按第 2 节同步版本和变更记录，将发版提交推送到 `main`。推标签前，在该提交上运行 `npm run benchmark`，确认通过并保存输出；按第 3 节留存真实编辑器的交互延迟记录。不要用旧版本的结果或工作流里的诊断耗时代替。
 2. 给该提交创建并推送新的 `v主版本.次版本.修订号` 标签。例如下面的命令只适用于 `HEAD` 已在 `main` 上且 `package.json` 版本为 `1.0.1` 的情况：
 
    ```console

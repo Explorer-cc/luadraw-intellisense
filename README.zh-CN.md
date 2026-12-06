@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文
 
-为 Windows 桌面 VS Code 提供 LuaDraw 3.7 补全、英文悬停、签名帮助和静态诊断。只分析当前 `.tex` 里的 `luadraw` 和 `luadraw*` 代码，不执行 Lua／TeX，不修改包或扩展加载语句。
+为 Windows 桌面 VS Code 提供 LuaDraw 3.7 补全、英文悬停、签名帮助和静态诊断。只分析当前文档里的 `luadraw` 和 `luadraw*` 环境，不执行 Lua 或 TeX，不扫描其他文件，也不修改包或扩展加载语句。
 
 ![VS Code 在 LaTeX 文档内显示 g:Dpolyline 的英文说明与调用签名](docs/images/dpolyline-hover.png)
 
@@ -14,7 +14,9 @@
 code --new-window --extensionDevelopmentPath="$PWD" .\tests\fixtures\editor.tex
 ```
 
-如需安装，运行 `npm run package:vsix`，在 VS Code 中选择 **Extensions: Install from VSIX…**，打开生成的 `.vsix` 文件。在 LaTeX 或 TeX 语言模式下打开 `.tex` 文件：
+如需安装，运行 `npm run package:vsix`，在 VS Code 中选择 **Extensions: Install from VSIX…**，打开生成的 `.vsix` 文件。
+
+打开本地 `.tex` 文件，或新建一个文档，不必保存。将语言模式设为 LaTeX 或 TeX，输入：
 
 ```latex
 \usepackage{luadraw}
@@ -24,11 +26,13 @@ g:Dpolyline({0, 1, 2}, "red")
 \end{luadraw*}
 ```
 
-在 `g:` 后补全方法，接受候选后用 Tab 切换必填参数。还可在构造器和已核实的方法选项表里补全字段，查看默认值与枚举。扩展接口未加载时会标明条件，不会自动插入 `require`。在设置里搜索 `luadrawLsp` 可分别关闭六项能力。
+输入 `g:` 查看方法，接受补全后用 Tab 切换必填参数。将鼠标悬停在 `Dpolyline` 上可查看两种调用形式。在支持的选项表里可以补全字段和值，悬停时可查看字段说明和默认值。需要额外加载模块的接口会标明条件。输入 `require("luadraw_` 可以补全模块名，但扩展不会替你插入 `require` 语句。
 
-- Error：Lua 语法错误。
-- Warning：已核实的参数或选项错误、被忽略或无效果的输入。
-- Information：能确定不存在的成员。
+在设置里搜索 `luadrawLsp`，可分别开关补全、悬停和签名帮助。诊断也有三个独立开关；要关闭全部诊断，需同时关闭以下三项：
+
+- `diagnosticsEnabled`：只控制 Lua 语法错误（Error），不是总开关。
+- `memberDiagnostics`：提示能确定不存在的成员（Information）。
+- `callDiagnostics`：对已核实的参数或选项误用给出警告（Warning），包括被忽略或没有效果的输入。
 
 ## 开发
 
