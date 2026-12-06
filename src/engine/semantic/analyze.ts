@@ -87,19 +87,30 @@ type Flow = {
   state: RuntimeState;
   locals: Map<string, Value>;
   names: Map<string, string>;
+  outerLocals?: Flow;
   frame?: Frame;
   uncertainOrder?: boolean;
 };
 
 type CachedSummary = {
   values: readonly Value[];
-  captures: readonly Value[];
-  shapes: readonly (ObjectShape | undefined)[];
+  inputs: readonly Value[];
   loads: Loads;
+  heapReads: ReadonlyMap<string, ObjectShape | undefined>;
   freshShapes: ReadonlyMap<string, ObjectShape>;
 };
 
-type Limits = { remaining: number; failed: boolean; seed: string };
+type Limits = {
+  remaining: number;
+  failed: boolean;
+  seed: string;
+  exits: RuntimeState[];
+  varargs: readonly Value[];
+  parent: Limits | undefined;
+  cacheable: boolean;
+  heapReads: Map<string, ObjectShape | undefined>;
+  freshShapes: Map<string, ObjectShape>;
+};
 type FunctionReads = { locals: readonly string[]; globals: readonly string[] };
 
 function upperBound<T>(
@@ -166,8 +177,39 @@ function affects(span: Span, spans: readonly Span[]): boolean {
   return (spans[i]?.start ?? Infinity) < span.end;
 }
 
+function localValue(flow: Flow, id: string): Value {
+  for (let scope: Flow | undefined = flow; scope; scope = scope.outerLocals) {
+    const value = scope.locals.get(id);
+    if (value !== undefined) return value;
+  }
+  return unknown;
+}
+
+function heapShape(flow: Flow, id: string, limits: Limits | undefined) {
+  for (let scope = limits; scope; scope = scope.parent) {
+    const shape = scope.freshShapes.get(id);
+    if (shape) return shape;
+  }
+  return flow.state.objects.get(id);
+}
+
+function sameHeap(
+  summary: CachedSummary,
+  flow: Flow,
+  caller: Limits | undefined,
+): boolean {
+  for (const [id, shape] of summary.heapReads)
+    if (heapShape(flow, id, caller) !== shape) return false;
+  return true;
+}
+
+function mayBeBuiltinRequire(value: Value): boolean {
+  return value.kind === "union"
+    ? value.values.some(mayBeBuiltinRequire)
+    : isBuiltinRequire(value);
+}
+
 const reads = new WeakMap<LocalFunction, FunctionReads>();
-const summaries = new WeakMap<LocalFunction, CachedSummary>();
 
 export class Analysis {
   readonly uses = new Map<number, Use>();
@@ -175,6 +217,7 @@ export class Analysis {
   readonly invocations: Invocation[] = [];
   readonly #root: Frame;
   readonly #activeFunctions = new Set<string>();
+  readonly #summaries = new WeakMap<LocalFunction, CachedSummary>();
   hasFunctionBodies = false;
   readonly output: RuntimeState;
 
@@ -215,7 +258,7 @@ export class Analysis {
           : node.arguments[0];
       if (
         arg?.type !== "StringLiteral" ||
-        !isBuiltinRequire(this.valueAt("require", range.start))
+        !mayBeBuiltinRequire(this.valueAt("require", range.start))
       )
         continue;
       const request = luaString(arg.raw);
@@ -432,7 +475,7 @@ export class Analysis {
     const id = flow.names.get(name);
     return id === undefined
       ? this.runtime.global(name, flow.state)
-      : (flow.locals.get(id) ?? unknown);
+      : localValue(flow, id);
   }
 
   private escape(flow: Flow, value: Value, offset: number): void {
@@ -462,7 +505,10 @@ export class Analysis {
     offset: number,
     limits: Limits | undefined,
   ): void {
-    if (limits) limits.failed = true;
+    if (limits) {
+      limits.failed = true;
+      return;
+    }
     if (receiver.kind === "object" && key !== undefined) {
       if (receiver.type === "_G" && typeof key === "string") {
         this.globalWrite(flow, key, value, offset);
@@ -492,12 +538,18 @@ export class Analysis {
     } else this.escape(flow, receiver, offset);
   }
 
-  private member(flow: Flow, receiver: Value, name: string | number): Member {
+  private member(
+    flow: Flow,
+    receiver: Value,
+    name: string | number,
+    limits: Limits | undefined,
+  ): Member {
     if (
       receiver.kind === "object" &&
       receiver.type === "_G" &&
       typeof name === "string"
     ) {
+      if (limits) limits.cacheable = false;
       const value = this.runtime.global(name, flow.state);
       return {
         value,
@@ -505,9 +557,12 @@ export class Analysis {
         absent: false,
       };
     }
-    return this.runtime.member(receiver, name, flow.state.loads, (id) =>
-      flow.state.objects.get(id),
-    );
+    return this.runtime.member(receiver, name, flow.state.loads, (id) => {
+      const shape = heapShape(flow, id, limits);
+      if (limits && !limits.freshShapes.has(id))
+        limits.heapReads.set(id, shape);
+      return shape;
+    });
   }
 
   private values(
@@ -573,6 +628,7 @@ export class Analysis {
           ),
         ];
       case "VarargLiteral":
+        if (limits) return limits.varargs;
         value = unknown;
         break;
       case "FunctionDeclaration":
@@ -581,22 +637,15 @@ export class Analysis {
         break;
       case "MemberExpression": {
         const receiver = this.one(node.base, flow, limits);
-        const member = this.member(flow, receiver, node.identifier.name);
-        const resolved = affected ? unknown : member.value;
-        this.mark(
-          flow,
-          node.identifier,
-          resolved,
-          node.identifier.name,
-          affected ? undefined : member,
-        );
-        return [this.mark(flow, node, resolved)];
+        return [this.readMember(node, receiver, flow, affected, limits)];
       }
       case "IndexExpression": {
         const receiver = this.one(node.base, flow, limits);
         const key = shapeKey(this.one(node.index, flow, limits));
         const member =
-          key === undefined ? undefined : this.member(flow, receiver, key);
+          key === undefined
+            ? undefined
+            : this.member(flow, receiver, key, limits);
         value = member?.value ?? unknown;
         if (typeof key === "string" && !affected)
           this.mark(flow, node.index, value, key, member);
@@ -632,12 +681,9 @@ export class Analysis {
           shape: "table",
           ...(limits ? { fresh: true } : {}),
         };
-        this.objectWrite(
-          flow,
-          object,
-          { fields, open: open || affected, literal: node },
-          span.end,
-        );
+        const shape = { fields, open: open || affected, literal: node };
+        if (limits) limits.freshShapes.set(object.id, shape);
+        else this.objectWrite(flow, object, shape, span.end);
         value = object;
         break;
       }
@@ -728,6 +774,25 @@ export class Analysis {
     ];
   }
 
+  private readMember(
+    node: Extract<Expression, { type: "MemberExpression" }>,
+    receiver: Value,
+    flow: Flow,
+    affected: boolean,
+    limits: Limits | undefined,
+  ): Value {
+    const member = this.member(flow, receiver, node.identifier.name, limits);
+    const resolved = affected ? unknown : member.value;
+    this.mark(
+      flow,
+      node.identifier,
+      resolved,
+      node.identifier.name,
+      affected ? undefined : member,
+    );
+    return this.mark(flow, node, resolved);
+  }
+
   private call(
     node: CallNode,
     flow: Flow,
@@ -735,22 +800,26 @@ export class Analysis {
     range: Span,
     affected: boolean,
   ): readonly Value[] {
-    const callee = this.one(node.base, flow, limits);
+    const calleeRange = this.syntax.ranges.get(node.base) ?? range;
+    let base: Value | undefined;
+    let callee: Value;
+    if (node.base.type === "MemberExpression") {
+      base = this.one(node.base.base, flow, limits);
+      callee = this.readMember(
+        node.base,
+        base,
+        flow,
+        affects(calleeRange, this.syntax.uncertain),
+        limits,
+      );
+    } else callee = this.one(node.base, flow, limits);
     if (flow.frame && !affected && node.base.type === "MemberExpression") {
       const range = this.syntax.ranges.get(node.base.identifier);
       const use = range && this.uses.get(range.start);
       if (use) use.called = true;
     }
-    const calleeRange = this.syntax.ranges.get(node.base) ?? range;
     const style =
       node.base.type === "MemberExpression" ? node.base.indexer : ".";
-    const baseRange =
-      node.base.type === "MemberExpression"
-        ? this.syntax.ranges.get(node.base.base)
-        : undefined;
-    const base = baseRange
-      ? this.valuesEnding.get(baseRange.end)?.value
-      : undefined;
     const name =
       node.base.type === "MemberExpression"
         ? node.base.identifier.name
@@ -784,7 +853,7 @@ export class Analysis {
         : node.type === "TableCallExpression"
           ? "table"
           : "string";
-    const unknownTail = nodes.at(-1)?.type === "VarargLiteral";
+    const unknownTail = !limits && nodes.at(-1)?.type === "VarargLiteral";
     const invocation: Invocation = {
       range,
       calleeRange,
@@ -810,19 +879,60 @@ export class Analysis {
     return { value, range, ...(shape ? { shape } : {}) };
   }
 
+  private requireModule(
+    flow: Flow,
+    request: string | undefined,
+    offset: number,
+    possible = false,
+  ): Value {
+    const before = flow.state.loads;
+    const objects = flow.state.objects;
+    const state = possible ? this.runtime.copy(flow.state) : flow.state;
+    const result = this.runtime.load(state, request);
+    if (possible) flow.state = this.runtime.merge([flow.state, state]);
+    this.writeLoads(flow, before, offset);
+    if (flow.frame && objects !== flow.state.objects) {
+      for (const [id, shape] of flow.state.objects) {
+        if (shape !== objects.get(id))
+          record(flow.frame.heap, id, offset, shape);
+      }
+    }
+    return result;
+  }
+
   private invoke(
     call: Invocation,
     flow: Flow,
     limits: Limits | undefined,
   ): readonly Value[] {
-    if (call.callee.kind === "function") {
-      return this.summarize(
-        call.callee.fn,
-        call.expanded.map((arg) => arg.value),
-        call,
-        flow,
-        limits,
+    if (call.callee.kind === "union") {
+      const branches: Flow[] = [];
+      let supported = false;
+      const results = call.callee.values.map((callee) => {
+        const branch = this.fork(flow, undefined, call.range.start);
+        // An opaque alternative has no known load; it does not erase a load
+        // proven on another path. All alternatives share the same work budget.
+        const path = limits && { ...limits };
+        const result = this.invoke({ ...call, callee }, branch, path);
+        if (limits && path) {
+          limits.remaining = path.remaining;
+          limits.cacheable &&= path.cacheable && !path.failed;
+        }
+        branches.push(path?.failed ? flow : branch);
+        supported ||= !path?.failed;
+        return result;
+      });
+      if (limits && (!supported || limits.remaining < 0)) limits.failed = true;
+      this.join(flow, branches, call.range.end);
+      const count = Math.max(...results.map((values) => values.length));
+      return Array.from({ length: count }, (_, i) =>
+        union(results.map((values) => values[i] ?? nil)),
       );
+    }
+    if (call.callee.kind === "function") {
+      const args = call.expanded.map((arg) => arg.value);
+      if (call.style === ":" && call.base) args.unshift(call.base);
+      return this.summarize(call.callee.fn, args, call, flow, limits);
     }
     const apis = call.callee.kind === "api" ? call.callee.candidates : [];
     const args = call.expanded;
@@ -834,30 +944,31 @@ export class Analysis {
       primary.owner === "_G"
     ) {
       if (primary.name === "require") {
+        if (limits) limits.cacheable = false;
         const request = args[0]?.value;
-        const before = flow.state.loads;
-        const objects = flow.state.objects;
+        if (
+          limits &&
+          (request?.kind !== "string" ||
+            request.literal === undefined ||
+            !this.runtime.catalog.requests.has(request.literal))
+        ) {
+          limits.failed = true;
+          return [unknown];
+        }
+        return [
+          this.requireModule(
+            flow,
+            request?.kind === "string" ? request.literal : undefined,
+            offset,
+          ),
+        ];
+      }
+      if (primary.name === "setmetatable" || primary.name === "rawset") {
+        const value = args[0]?.value ?? unknown;
         if (limits) {
           limits.failed = true;
           return [unknown];
         }
-        const result =
-          request?.kind === "string" && request.literal !== undefined
-            ? this.runtime.load(flow.state, request.literal)
-            : unknown;
-        if (result.kind === "unknown") this.runtime.unknownEffects(flow.state);
-        this.writeLoads(flow, before, offset);
-        if (flow.frame && objects !== flow.state.objects) {
-          for (const [id, shape] of flow.state.objects) {
-            if (shape !== objects.get(id))
-              record(flow.frame.heap, id, offset, shape);
-          }
-        }
-        return [result];
-      }
-      if (primary.name === "setmetatable" || primary.name === "rawset") {
-        const value = args[0]?.value ?? unknown;
-        if (limits) limits.failed = true;
         if (primary.name === "rawset")
           this.assignMember(
             flow,
@@ -876,7 +987,7 @@ export class Analysis {
         primary.name === "load"
       ) {
         if (limits) limits.failed = true;
-        if (primary.name === "dofile") {
+        else if (primary.name === "dofile") {
           const before = flow.state.loads;
           this.runtime.externalWrites(flow.state);
           this.writeLoads(flow, before, offset);
@@ -886,9 +997,28 @@ export class Analysis {
     }
     if (!apis.length) {
       if (limits) limits.failed = true;
-      for (const { value } of args) this.escape(flow, value, offset);
-      if (call.base) this.escape(flow, call.base, offset);
+      else {
+        for (const { value } of args) this.escape(flow, value, offset);
+        if (call.base) this.escape(flow, call.base, offset);
+      }
       return [unknown];
+    }
+    const request = primary?.requiresOnCall;
+    if (
+      request !== undefined &&
+      apis.length === 1 &&
+      call.callee.kind === "api" &&
+      call.callee.presence !== "absent"
+    ) {
+      if (limits) limits.cacheable = false;
+      const loader = this.runtime.global("require", flow.state);
+      if (mayBeBuiltinRequire(loader))
+        this.requireModule(
+          flow,
+          request,
+          offset,
+          !apis[0]?.definite || !isBuiltinRequire(loader),
+        );
     }
     const all: Value[][] = [];
     const id = `${limits?.seed ?? this.identity}:call:${call.range.start}`;
@@ -903,7 +1033,7 @@ export class Analysis {
           entry.name === "append"
         ) {
           if (limits) limits.failed = true;
-          this.escape(flow, aliased, offset);
+          else this.escape(flow, aliased, offset);
         }
         all.push([aliased]);
         continue;
@@ -944,6 +1074,7 @@ export class Analysis {
     const id = this.identityOf(node, limits);
     const captures = new Map<string, string>();
     const globals = new Set<string>();
+    if (limits) limits.cacheable = false;
     const nodes: unknown[] = [node.body];
     while (nodes.length) {
       const next = nodes.pop();
@@ -998,111 +1129,154 @@ export class Analysis {
     flow: Flow,
     caller: Limits | undefined,
   ): readonly Value[] {
-    if (this.#activeFunctions.has(fn.id) || this.#activeFunctions.size >= 12)
+    // A wrapper's result also depends on its callees' transitive captures.
+    if (caller) caller.cacheable = false;
+    if (this.#activeFunctions.has(fn.id) || this.#activeFunctions.size >= 12) {
+      if (caller) caller.failed = true;
       return [{ kind: "unknown", reason: "recursion" }];
+    }
+    if (!this.syntax.ranges.has(fn.declaration)) return [unknown];
     const dependencies = reads.get(fn);
     if (!dependencies) return [unknown];
-    const captures = [
-      ...dependencies.locals.map((id) => flow.locals.get(id) ?? unknown),
+    const seed = `summary:${fn.id}`;
+    const inputs = [
+      ...args,
+      ...dependencies.locals.map((id) => localValue(flow, id)),
       ...dependencies.globals.map((name) =>
         this.runtime.global(name, flow.state),
       ),
     ];
-    const shapes = captures.map((value) =>
-      value.kind === "object" ? flow.state.objects.get(value.id) : undefined,
-    );
-    let cached = summaries.get(fn);
+    const cached = this.#summaries.get(fn);
     if (
-      !cached ||
-      cached.loads !== flow.state.loads ||
-      !captures.every((value, i) => {
-        const before = cached?.captures[i];
-        return before !== undefined && equalValue(value, before);
-      }) ||
-      !shapes.every((shape, i) => shape === cached?.shapes[i])
-    ) {
-      const body: Flow = {
-        state: this.runtime.copy(flow.state),
-        locals: new Map(flow.locals),
-        names: new Map(fn.captures),
-      };
-      const limits: Limits = {
-        remaining: Math.min(caller?.remaining ?? 256, 256),
-        failed: false,
-        seed: `summary:${fn.id}`,
-      };
-      this.#activeFunctions.add(fn.id);
-      try {
-        for (const [i, param] of fn.declaration.parameters.entries()) {
-          if (param.type === "Identifier")
-            this.declare(
-              body,
-              param,
-              { kind: "slot", index: i },
-              fn.range.start,
-              limits,
-            );
-        }
-        const paths = this.block(fn.declaration.body, body, limits);
-        const alternatives = paths.returns.slice();
-        if (paths.continues) alternatives.push([]);
-        const count = Math.max(
-          0,
-          ...alternatives.map((result) => result.length),
-        );
-        const values = limits.failed
-          ? [unknown]
-          : Array.from({ length: count }, (_, i) =>
-              union(alternatives.map((result) => result[i] ?? nil)),
-            );
-        cached = {
-          captures,
-          shapes,
-          loads: flow.state.loads,
-          values,
-          freshShapes: new Map(
-            [...body.state.objects].filter(([id]) =>
-              id.startsWith(`${limits.seed}:`),
-            ),
-          ),
-        };
-        summaries.set(fn, cached);
-        if (caller) {
-          caller.remaining = Math.min(caller.remaining, limits.remaining);
-          caller.failed ||= limits.failed;
-        }
-      } finally {
-        this.#activeFunctions.delete(fn.id);
+      cached &&
+      cached.loads === flow.state.loads &&
+      inputs.length === cached.inputs.length &&
+      sameHeap(cached, flow, caller) &&
+      inputs.every((value, i) => {
+        const previous = cached.inputs[i];
+        return previous !== undefined && equalValue(previous, value);
+      })
+    )
+      return this.instantiate(cached, seed, call, flow, caller);
+
+    const body: Flow = {
+      // Borrow the heap: new tables live in freshShapes, and known loaders
+      // replace the runtime maps rather than modifying them in place.
+      state: { ...flow.state },
+      locals: new Map(),
+      outerLocals: flow,
+      names: new Map(fn.captures),
+    };
+    const parameters = fn.declaration.parameters;
+    const identifier = fn.declaration.identifier;
+    const method =
+      identifier?.type === "MemberExpression" && identifier.indexer === ":";
+    const first = method ? 1 : 0;
+    const limits: Limits = {
+      remaining: caller?.remaining ?? 256,
+      failed: false,
+      seed,
+      parent: caller,
+      cacheable: true,
+      heapReads: new Map(),
+      freshShapes: new Map(),
+      exits: [],
+      varargs:
+        parameters.at(-1)?.type === "VarargLiteral"
+          ? args.slice(first + parameters.length - 1)
+          : [],
+    };
+    this.#activeFunctions.add(fn.id);
+    try {
+      if (method) {
+        const id = `${limits.seed}:self`;
+        body.names.set("self", id);
+        body.locals.set(id, args[0] ?? nil);
       }
+      for (const [i, param] of parameters.entries()) {
+        if (param.type === "Identifier")
+          this.declare(
+            body,
+            param,
+            args[first + i] ?? nil,
+            fn.range.start,
+            limits,
+          );
+      }
+      const paths = this.block(fn.declaration.body, body, limits);
+      if (limits.failed) return [unknown];
+      if (paths.continues) {
+        paths.returns.push([]);
+        limits.exits.push(body.state);
+      }
+      const count = Math.max(
+        0,
+        ...paths.returns.map((result) => result.length),
+      );
+      const values = Array.from({ length: count }, (_, i) =>
+        union(paths.returns.map((result) => result[i] ?? nil)),
+      );
+      const summary: CachedSummary = {
+        inputs,
+        values,
+        loads: flow.state.loads,
+        heapReads: limits.heapReads,
+        freshShapes: limits.freshShapes,
+      };
+      if (limits.cacheable) this.#summaries.set(fn, summary);
+      if (limits.exits.some((state) => state.loads !== flow.state.loads))
+        this.publishState(
+          flow,
+          this.runtime.merge(limits.exits),
+          call.range.end,
+        );
+      return this.instantiate(summary, seed, call, flow, caller);
+    } finally {
+      if (caller) {
+        caller.remaining = limits.remaining;
+        caller.failed ||= limits.failed;
+      }
+      this.#activeFunctions.delete(fn.id);
     }
-    const remapped = new Map<string, ObjectValue>();
-    const instantiate = (value: Value): Value => {
-      if (value.kind === "slot") return args[value.index] ?? nil;
-      if (value.kind === "union") return union(value.values.map(instantiate));
-      if (value.kind !== "object" || !value.fresh) return value;
+  }
+
+  private instantiate(
+    summary: CachedSummary,
+    seed: string,
+    call: Invocation,
+    flow: Flow,
+    caller: Limits | undefined,
+  ): readonly Value[] {
+    if (!summary.values.length) return summary.values;
+    let remapped: Map<string, ObjectValue> | undefined;
+    const copy = (value: Value): Value => {
+      if (value.kind === "union") return union(value.values.map(copy));
+      if (
+        value.kind !== "object" ||
+        !value.fresh ||
+        !value.id.startsWith(`${seed}:`)
+      )
+        return value;
+      remapped ??= new Map();
       const earlier = remapped.get(value.id);
       if (earlier) return earlier;
       const object: ObjectValue = {
         ...value,
         id: `${caller?.seed ?? this.identity}:factory:${call.range.start}:${remapped.size}`,
-        ...(caller ? { fresh: true } : { fresh: false }),
+        fresh: caller !== undefined,
       };
       remapped.set(value.id, object);
-      const shape = cached?.freshShapes.get(value.id);
+      const shape = summary.freshShapes.get(value.id);
       if (shape) {
         const fields = new Map<string | number, Value>();
-        for (const [key, field] of shape.fields)
-          fields.set(key, instantiate(field));
-        this.objectWrite(
-          flow,
-          object,
-          { fields, open: shape.open },
-          call.range.end,
-        );
+        for (const [key, field] of shape.fields) fields.set(key, copy(field));
+        const result = { ...shape, fields };
+        if (caller) caller.freshShapes.set(object.id, result);
+        else this.objectWrite(flow, object, result, call.range.end);
       }
       return object;
     };
-    return cached.values.map(instantiate);
+    return summary.values.map(copy);
   }
 
   private fork(
@@ -1114,7 +1288,12 @@ export class Analysis {
     const result: Flow = {
       names: new Map(flow.names),
       locals: isolated ? new Map(flow.locals) : flow.locals,
-      state: isolated ? this.runtime.copy(flow.state) : flow.state,
+      state: !isolated
+        ? flow.state
+        : flow.outerLocals
+          ? { ...flow.state }
+          : this.runtime.copy(flow.state),
+      ...(flow.outerLocals ? { outerLocals: flow.outerLocals } : {}),
       ...(flow.uncertainOrder ? { uncertainOrder: true } : {}),
     };
     if (flow.frame && span) {
@@ -1152,20 +1331,39 @@ export class Analysis {
 
   private join(flow: Flow, branches: readonly Flow[], offset: number): void {
     if (!branches.length) return;
-    const before = flow.state;
-    const combined = this.runtime.merge(branches.map((branch) => branch.state));
     for (const id of flow.names.values()) {
-      const value = union(
-        branches.map((branch) => branch.locals.get(id) ?? unknown),
-      );
+      const value = union(branches.map((branch) => localValue(branch, id)));
       const prior = flow.locals.get(id);
       if (prior === undefined || !equalValue(value, prior))
         this.setLocal(flow, id, value, offset);
     }
-    if (flow.frame) {
+    if (
+      !branches.every(
+        ({ state }) =>
+          state.loads === flow.state.loads &&
+          state.objects === flow.state.objects &&
+          state.globals === flow.state.globals,
+      )
+    )
+      this.publishState(
+        flow,
+        this.runtime.merge(branches.map((branch) => branch.state)),
+        offset,
+      );
+  }
+
+  private publishState(
+    flow: Flow,
+    combined: RuntimeState,
+    offset: number,
+  ): void {
+    const before = flow.state;
+    if (flow.frame && before.globals !== combined.globals) {
       for (const [name, value] of combined.globals)
         if (before.globals.get(name) !== value)
           record(flow.frame.globals, name, offset, value);
+    }
+    if (flow.frame && before.objects !== combined.objects) {
       for (const [id, shape] of combined.objects)
         if (before.objects.get(id) !== shape)
           record(flow.frame.heap, id, offset, shape);
@@ -1213,7 +1411,7 @@ export class Analysis {
               const id = flow.names.get(target.node.name);
               if (id === undefined) {
                 if (limits) limits.failed = true;
-                this.globalWrite(flow, target.node.name, value, span.end);
+                else this.globalWrite(flow, target.node.name, value, span.end);
               } else {
                 if (limits && !id.startsWith(`${limits.seed}:`))
                   limits.failed = true;
@@ -1249,7 +1447,7 @@ export class Analysis {
             const id = flow.names.get(identifier.name);
             if (id === undefined) {
               if (limits) limits.failed = true;
-              this.globalWrite(flow, identifier.name, value, span.end);
+              else this.globalWrite(flow, identifier.name, value, span.end);
             } else this.setLocal(flow, id, value, span.end);
             this.mark(
               flow,
@@ -1278,17 +1476,20 @@ export class Analysis {
           break;
         case "ReturnStatement":
           returns.push(this.values(statement.arguments, flow, limits));
+          limits?.exits.push(flow.state);
           continues = false;
           break;
         case "IfStatement": {
           const branches: Flow[] = [];
           let exhaustive = false;
           let branchContinues = false;
-          for (const clause of statement.clauses) {
+          let unmatched = flow;
+          for (const [i, clause] of statement.clauses.entries()) {
+            if (exhaustive && limits) break;
             const condition =
               clause.type === "ElseClause"
                 ? true
-                : truth(this.one(clause.condition, flow, limits));
+                : truth(this.one(clause.condition, unmatched, limits));
             const clauseSpan = this.syntax.ranges.get(clause);
             const bodyStart =
               this.syntax.ranges.get(clause.body[0] ?? clause)?.start ??
@@ -1296,7 +1497,7 @@ export class Analysis {
               span.start;
             const bodyEnd = clauseSpan?.end ?? span.end;
             const child = this.fork(
-              flow,
+              unmatched,
               { start: bodyStart, end: bodyEnd },
               bodyStart,
             );
@@ -1310,8 +1511,19 @@ export class Analysis {
               }
             }
             exhaustive ||= condition === true;
+            // Later elseif conditions run only along the untaken path.
+            const next = statement.clauses[i + 1];
+            if (
+              unmatched === flow &&
+              condition !== false &&
+              next &&
+              next.type !== "ElseClause"
+            ) {
+              const start = this.syntax.ranges.get(next)?.start ?? bodyEnd;
+              unmatched = this.fork(flow, { start, end: span.end - 1 }, start);
+            }
           }
-          if (!exhaustive) branches.push(flow);
+          if (!exhaustive) branches.push(unmatched);
           this.join(flow, branches, span.end);
           continues &&= !exhaustive || branchContinues;
           break;

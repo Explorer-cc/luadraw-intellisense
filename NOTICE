@@ -1,12 +1,13 @@
-LuaDraw 3.7, copyright 2026 Patrick Fradin, is distributed under the LaTeX
+LuaDraw 3.8, copyright 2026 Patrick Fradin, is distributed under the LaTeX
 Project Public License 1.3c or later. This extension's API catalog is modified
 English interface documentation derived from the original LuaDraw sources and
 manual. It does not replace LuaDraw and is not endorsed by the author. That
-material retains the same license. Evidence points into the unmodified 3.7
+material retains the same license. Evidence points into the unmodified 3.8
 snapshot in the project's catalog/sources directory. No original LuaDraw
 implementation is included in the extension or executed by it.
 
 Upstream: https://github.com/pfradin/luadraw
+Release sources and English manual: https://ctan.org/pkg/luadraw
 License: https://www.latex-project.org/lppl/lppl-1-3c.txt
 
 Lua 5.3 reference material is based on the official manual by Roberto

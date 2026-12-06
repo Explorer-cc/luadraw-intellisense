@@ -567,7 +567,7 @@ export function analyzeTex(text: string): readonly EmbeddedBlock[] {
     let exec = keys
       ? readExec(keys.text, pkg.presetTail ?? pkg.presetHead)
       : "unknown";
-    // LuaDraw 3.7 defines only the non-star delimiters in its exec=false branch.
+    // LuaDraw 3.8 defines only the non-star delimiters in its exec=false branch.
     if (conditional.length || (starred && exec === false)) exec = "unknown";
     blocks.push({
       starred,

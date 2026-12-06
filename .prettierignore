@@ -5,3 +5,5 @@ catalog/baseline.json
 catalog/inventory.json
 src/generated/
 luadraw-src-v3.7/
+luadraw-v3.8-src/
+luadraw-LSP-Ref*/

@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "luadraw_real:luadraw:constant:deg",
+    "summary": "Conversion factor from degrees to radians (pi/180).",
+    "description": "Global convenience constant equal to math.pi/180, e.g. 180*ld.deg equals pi.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 17,
+        "endLine": 17
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_real:luadraw:constant:digits",
+    "summary": "Default number of decimal places used when converting real numbers to strings for export.",
+    "description": "Mutable setting, initially 4, used by ld.strReal and ld.num when no explicit precision is given. Trailing fractional zeros are removed.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 13,
+        "endLine": 13
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 22,
+        "endLine": 39
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1227,
+        "endLine": 1251
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_real:luadraw:constant:epsilon",
+    "summary": "Tolerance below which a real or complex number is considered zero (1e-16).",
+    "description": "Mutable tolerance used by ld.isNul and by geometric predicates that call it; its initial value is 1e-16.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 14,
+        "endLine": 14
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 141,
+        "endLine": 141
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 53,
+        "endLine": 55
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_real:luadraw:constant:mm",
+    "summary": "Conversion factor from millimeters to tenths of a point (value 28).",
+    "description": "Global convenience constant equal to math.floor(7227/254) = 28. Intended for length options expressed in tenths of a point, e.g. g:Linewidth(2*ld.mm) for a 2 mm thickness.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 15,
+        "endLine": 15
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_real:luadraw:constant:pt",
+    "summary": "Conversion factor from points to centimeters (value 254/7227).",
+    "description": "Global convenience constant: multiplying a length in points by ld.pt yields the equivalent length in cm, e.g. 2*ld.pt is 2 pt expressed in cm.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 16,
+        "endLine": 16
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_real:luadraw:constant:rad",
+    "summary": "Conversion factor from radians to degrees (180/pi).",
+    "description": "Global convenience constant equal to 180/math.pi, e.g. math.pi*ld.rad equals 180.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 18,
+        "endLine": 18
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_real:luadraw:constant:siunitx",
+    "summary": "Flag (false by default) making ld.num wrap exported numbers in the siunitx \\num{} macro.",
+    "description": "Mutable flag, initially false. When enabled, ld.num wraps the formatted number in the TeX command \\num{...}; load the siunitx package before compiling those labels.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 35,
+        "endLine": 39
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1227,
+        "endLine": 1251
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "boolean"
+    }
+  },
+  {
+    "id": "luadraw_real:luadraw:function:gcd",
+    "summary": "Greatest common divisor of two integers.",
+    "description": "Greatest common divisor of two integers.",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:gcd:1",
+        "label": "ld.gcd(a, b)",
+        "parameters": [
+          {
+            "name": "a",
+            "description": "First integer; its absolute value is used.",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "b",
+            "description": "Second integer; its absolute value is used.",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "number"
+            },
+            "description": "GCD of |a| and |b| computed by the Euclidean algorithm."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 107,
+        "endLine": 117
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 238,
+        "endLine": 239
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:int",
+    "summary": "Numerically integrates a function over [a,b] (Simpson with two Romberg accelerations).",
+    "description": "Approximates the integral of f from a to b using Simpson’s method with two extrapolation stages.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.int(f, a, b)",
+        "parameters": [
+          {
+            "name": "f",
+            "type": {
+              "kind": "function"
+            },
+            "description": "Integrand: a function of a real variable returning a real or complex value.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "a",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Real lower integration bound.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "required",
+                "effect": "no-effect",
+                "message": "Non-numeric or missing bounds cause ld.int to return no value.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_real.lua",
+                    "startLine": 184,
+                    "endLine": 189
+                  }
+                ]
+              },
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "number"
+                },
+                "effect": "no-effect",
+                "message": "Non-numeric or missing bounds cause ld.int to return no value.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_real.lua",
+                    "startLine": 184,
+                    "endLine": 189
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "b",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Real upper integration bound.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "required",
+                "effect": "no-effect",
+                "message": "Non-numeric or missing bounds cause ld.int to return no value.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_real.lua",
+                    "startLine": 184,
+                    "endLine": 189
+                  }
+                ]
+              },
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "number"
+                },
+                "effect": "no-effect",
+                "message": "Non-numeric or missing bounds cause ld.int to return no value.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_real.lua",
+                    "startLine": 184,
+                    "endLine": 189
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Approximate signed integral, real or complex depending on f, or no value if the computation does not produce an estimate."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The English manual calls the bounds complex in one sentence, but the implementation requires Lua numbers. The callback is evaluated directly and its errors can propagate."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 184,
+        "endLine": 215
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 229,
+        "endLine": 236
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:isInf",
+    "summary": "Tests whether a number is positive or negative infinity.",
+    "description": "Tests whether a number is positive or negative infinity.",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:isInf:1",
+        "label": "ld.isInf(x)",
+        "parameters": [
+          {
+            "name": "x",
+            "description": "Number to test.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "true if the value equals math.huge or -math.huge, false otherwise."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 45,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:isNaN",
+    "summary": "Tests whether a number is NaN.",
+    "description": "Tests whether a number is NaN.",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:isNaN:1",
+        "label": "ld.isNaN(x)",
+        "parameters": [
+          {
+            "name": "x",
+            "description": "Number to test.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "true if the value is not equal to itself (NaN), false otherwise."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 41,
+        "endLine": 43
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:isNul",
+    "summary": "Tests whether a real number is zero to within ld.epsilon.",
+    "description": "Tests whether a real number is zero to within ld.epsilon.",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:isNul:1",
+        "label": "ld.isNul(x)",
+        "parameters": [
+          {
+            "name": "x",
+            "description": "Number to test.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "true when math.abs(reel) < ld.epsilon (1e-16 by default)."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 53,
+        "endLine": 55
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:lcm",
+    "summary": "Least common multiple of two integers.",
+    "description": "Least common multiple of two integers.",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:lcm:1",
+        "label": "ld.lcm(a, b)",
+        "parameters": [
+          {
+            "name": "a",
+            "description": "First integer.",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "b",
+            "description": "Second integer.",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "number"
+            },
+            "description": "|a*b| // ld.gcd(a,b) using integer division."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The integer division is undefined when both inputs are zero."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 119,
+        "endLine": 121
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 241,
+        "endLine": 242
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:linspace",
+    "summary": "Returns evenly distributed numbers between bounds, over one or several consecutive intervals.",
+    "description": "Samples one interval or several adjoining intervals at uniform spacing within each interval. Supply integer counts of at least two for the usual endpoint-inclusive sampling.",
+    "signatures": [
+      {
+        "id": "single",
+        "label": "ld.linspace(a, b[, nbdots])",
+        "parameters": [
+          {
+            "name": "a",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Initial endpoint.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "b",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Endpoint of the first interval.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "nbdots",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Number of samples, counting both endpoints.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "50"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "number"
+              }
+            },
+            "description": "Evenly spaced numbers, normally including both endpoints."
+          }
+        ],
+        "preferred": true
+      },
+      {
+        "id": "multi",
+        "label": "ld.linspace(a1, b1, n1, b2, n2, ...)",
+        "parameters": [
+          {
+            "name": "a1",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Initial endpoint.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "b1",
+            "type": {
+              "kind": "number"
+            },
+            "description": "End of the first interval.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "n1",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Number of samples in the first interval, counting both endpoints.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "b2",
+            "type": {
+              "kind": "number"
+            },
+            "description": "End of the second interval.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "n2",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Number of samples in the second interval, counting both endpoints.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "number"
+              }
+            },
+            "description": "Samples for the adjoining intervals with each shared endpoint included only once."
+          }
+        ],
+        "preferred": false,
+        "repeatGroup": [
+          {
+            "name": "b",
+            "type": {
+              "kind": "number"
+            },
+            "description": "End of the next interval.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "n",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Number of samples in that interval.",
+            "optional": false,
+            "nil": false
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The default count is inserted only for exactly two sequence arguments; avoid nil holes in the multi-interval form."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 78,
+        "endLine": 97
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 152,
+        "endLine": 156
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:nearest",
+    "summary": "Returns the nearest integer, with halves rounded down.",
+    "description": "Returns the nearest integer, with halves rounded down.",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:nearest:1",
+        "label": "ld.nearest(x)",
+        "parameters": [
+          {
+            "name": "x",
+            "description": "Real number.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "number"
+            },
+            "description": "Nearest integer as a number; when x is exactly halfway, the smaller neighbor is returned (2.5 -> 2, -2.5 -> -3)."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 62,
+        "endLine": 65
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:notDef",
+    "summary": "Tests whether a numeric value is missing, NaN, or infinite.",
+    "description": "Used throughout LuaDraw to reject undefined results; note it returns true for nil, so it doubles as an existence check.",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:notDef:1",
+        "label": "ld.notDef(x)",
+        "parameters": [
+          {
+            "name": "x",
+            "description": "Number to test, or nil.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "optional": true,
+            "nil": true
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "true if the argument is nil, NaN, +inf or -inf; false otherwise."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 49,
+        "endLine": 51
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:nth_root",
+    "summary": "Real nth root of a number.",
+    "description": "Real nth root of a number.",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:nth_root:1",
+        "label": "ld.nth_root(n, x)",
+        "parameters": [
+          {
+            "name": "n",
+            "description": "Positive integer root index, greater than one.",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "x",
+            "description": "Real number whose root is taken.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "x^(1/n) for x >= 0; for x < 0 the real root only when n is odd (computed as -(-x)^(1/n)); otherwise nil."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 217,
+        "endLine": 224
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 244,
+        "endLine": 245
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:num",
+    "summary": "Formats a real number for export as an axis/label string, optionally via siunitx.",
+    "description": "Formats a real number for TeX labels using ld.strReal. The optional second argument overrides the global precision.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.num(x[, dgt])",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Real value to format.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "dgt",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Maximum number of decimal places.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "ld.digits"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "string"
+            },
+            "description": "Formatted number without terminal fractional zeros, wrapped in \\num{...} if ld.siunitx is enabled."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 35,
+        "endLine": 39
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 22,
+        "endLine": 33
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1227,
+        "endLine": 1251
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:range",
+    "summary": "Builds the arithmetic progression of numbers from a to b with a given step.",
+    "description": "Builds a number list using Lua’s numeric for-loop. The endpoints and step follow the Lua numeric-for conversion rules.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.range(a, b[, step])",
+        "parameters": [
+          {
+            "name": "a",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Start of the interval.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "b",
+            "type": {
+              "kind": "number"
+            },
+            "description": "End of the interval.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "step",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Step of the numeric for-loop; use a negative step for a descending range.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "1"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "number"
+              }
+            },
+            "description": "Values generated by Lua’s numeric for-loop, including b only if the loop reaches it."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 67,
+        "endLine": 76
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 167,
+        "endLine": 169
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:reverse",
+    "summary": "Returns a reversed copy of a list.",
+    "description": "Copies sequence elements from last to first using the input length. Elements themselves are not cloned.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.reverse(list)",
+        "parameters": [
+          {
+            "name": "list",
+            "type": {
+              "kind": "table"
+            },
+            "description": "Sequence to read in reverse order.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "table"
+            },
+            "description": "New sequence in reverse order. The original is not modified."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 99,
+        "endLine": 105
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-4-Faceted-Solids.tex",
+        "startLine": 515,
+        "endLine": 546
+      }
+    ],
+    "review": "verified",
+    "returnBehavior": {
+      "kind": "fresh"
+    }
+  },
+  {
+    "id": "luadraw_real:luadraw:function:round",
+    "summary": "Rounds a number to a given number of decimal places.",
+    "description": "Half-up rounding implemented via floor(x*m+0.5)/m, so halves round toward +infinity (e.g. round(-2.5) is -2).",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:round:1",
+        "label": "ld.round(num, nbDeci)",
+        "parameters": [
+          {
+            "name": "num",
+            "description": "Number to round.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "nbDeci",
+            "description": "Number of decimal places to keep.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "number"
+            },
+            "description": "math.floor(num*10^nbDeci + 0.5)/10^nbDeci."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 57,
+        "endLine": 60
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:solve",
+    "summary": "Numerically solves f(x) = 0 on an interval using subdivision plus Newton iterations.",
+    "description": "Searches the interval for solutions to f(x) = 0. Bounds may be supplied in either order. The default is Newton iteration using a finite-difference derivative; pass \"bisection\" for a sign-change search.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.solve(f, a, b[, n[, df]])",
+        "parameters": [
+          {
+            "name": "f",
+            "type": {
+              "kind": "function"
+            },
+            "description": "Real-valued function of a real argument.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "a",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Start of the interval.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "b",
+            "type": {
+              "kind": "number"
+            },
+            "description": "End of the interval.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "n",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Number of scan subintervals.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "25"
+          },
+          {
+            "name": "df",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "function"
+                },
+                {
+                  "kind": "string"
+                }
+              ]
+            },
+            "description": "Derivative function for Newton’s method, or the literal \"bisection\" to select bisection. Nil estimates the derivative by finite differences.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "nil"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "number"
+                  }
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "List of approximate roots found, or no value when no roots are recorded."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "This numerical search is not guaranteed to find all roots. In the Newton branch the final endpoint check appends the last candidate rather than b."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 149,
+        "endLine": 182
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 123,
+        "endLine": 147
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 247,
+        "endLine": 334
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_real:luadraw:function:strReal",
+    "summary": "Converts a real number to a string with at most dgt decimal places, trimming terminal zeros.",
+    "description": "Formats with the requested precision (ld.digits by default), strips trailing zero characters and a trailing decimal point, and converts the string \"-0\" to \"0\".",
+    "signatures": [
+      {
+        "id": "luadraw_real:luadraw:function:strReal:1",
+        "label": "ld.strReal(x, dgt)",
+        "parameters": [
+          {
+            "name": "x",
+            "description": "Real number to convert.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "dgt",
+            "description": "Maximum number of decimal places to keep.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "ld.digits"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "string"
+            },
+            "description": "The resulting string."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [
+      "ld.strReal(2.5000) -- \"2.5\"",
+      "ld.strReal(-0.00001) -- \"0\"",
+      "ld.strReal(math.pi, 6) -- \"3.141593\""
+    ],
+    "limitations": [
+      "With precision 0, stripping trailing zeros can also remove digits from the integer part."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 22,
+        "endLine": 33
+      }
+    ],
+    "review": "verified"
+  }
+]

@@ -27,6 +27,7 @@ interface Installation {
   // Only kept when taking a cache hit vs. replaying the loader changes this slot.
   byRequest?: ReadonlyMap<string, { hit: Versions; miss: Versions }>;
 }
+type Slots = ReadonlyMap<string, Installation>;
 
 const uninstalled: Installation = { versions: [null] };
 const sameVersions = (a: Versions, b: Versions): boolean =>
@@ -52,7 +53,8 @@ const sameInstall = (a: Installation, b: Installation): boolean =>
 export interface Loads {
   requests: ReadonlyMap<string, Value>;
   possibleRequests: ReadonlyMap<string, Value>;
-  installed: ReadonlyMap<string, Installation>;
+  // Actual object identity, then member name (including writes to user tables).
+  installed: ReadonlyMap<string, Slots>;
   loaded: ReadonlySet<string>;
   bound: ReadonlyMap<string, Value>;
   external: boolean;
@@ -85,7 +87,46 @@ const builtinMember = (entry: ApiEntry): Value => ({
 });
 const entryOwner = (entry: ApiEntry): string =>
   entry.receivers[0] ?? entry.owner;
-const keyOf = (owner: string, name: string): string => `${owner}.${name}`;
+const installationTarget = (entry: ApiEntry, owner: string): string =>
+  `${owner === "luadraw" || owner === entry.module ? "namespace" : "class"}:${owner}`;
+
+type BoundAccess = Extract<Condition, { kind: "bound" }>["required"];
+function acceptsBinding(
+  value: Value,
+  access: BoundAccess,
+): boolean | undefined {
+  if (!access) return truth(value);
+  switch (value.kind) {
+    case "union": {
+      const first = value.values[0];
+      const result = first && acceptsBinding(first, access);
+      return value.values.every(
+        (part) => acceptsBinding(part, access) === result,
+      )
+        ? result
+        : undefined;
+    }
+    case "unknown":
+      return undefined;
+    case "object":
+      return true;
+    case "string":
+      return access === "index";
+    default:
+      return false;
+  }
+}
+
+function namespaceBinding(
+  name: string,
+  loads: Loads,
+  namespace: ObjectShape | undefined,
+): Value | undefined {
+  return (
+    namespace?.fields.get(name) ??
+    (namespace?.open || loads.external ? unknown : loads.bound.get(name))
+  );
+}
 
 export class Runtime {
   readonly globalEnvironment = namedObject("_G", "namespace");
@@ -147,10 +188,8 @@ export class Runtime {
             [...left.loads.loaded].every((module) =>
               right.loads.loaded.has(module),
             ) &&
-            mapEqual(
-              left.loads.installed,
-              right.loads.installed,
-              sameInstall,
+            mapEqual(left.loads.installed, right.loads.installed, (a, b) =>
+              mapEqual(a, b, sameInstall),
             ))))
     );
   }
@@ -169,12 +208,16 @@ export class Runtime {
     if (pkg) this.runLoader(state, pkg, undefined, threeD);
   }
 
-  load(state: RuntimeState, request: string): Value {
-    const prior = state.loads.requests.get(request);
-    if (prior !== undefined) return prior;
-    const module = this.catalog.requests.get(request);
-    if (!module || state.loads.external) return unknown;
-    return this.runLoader(state, module, request, false);
+  load(state: RuntimeState, request: string | undefined): Value {
+    if (request !== undefined) {
+      const prior = state.loads.requests.get(request);
+      if (prior !== undefined) return prior;
+      const module = this.catalog.requests.get(request);
+      if (module && !state.loads.external)
+        return this.runLoader(state, module, request, false);
+    }
+    this.unknownEffects(state);
+    return unknown;
   }
 
   private runLoader(
@@ -183,67 +226,82 @@ export class Runtime {
     firstRequest: string | undefined,
     threeD: boolean,
   ): Value {
-    const writable = (source: RuntimeState) => ({
-      globals: source.globals,
-      objects: source.objects,
-      loads: {
-        requests: new Map(source.loads.requests),
-        possibleRequests: new Map(source.loads.possibleRequests),
-        installed: new Map(source.loads.installed),
-        loaded: new Set(source.loads.loaded),
-        bound: new Map(source.loads.bound),
-        external: source.loads.external,
-      },
-    });
+    const writable = (source: RuntimeState) => {
+      const installed = new Map(source.loads.installed);
+      const edits = new Map<string, Map<string, Installation>>();
+      return {
+        globals: source.globals,
+        objects: source.objects,
+        loads: {
+          requests: new Map(source.loads.requests),
+          possibleRequests: new Map(source.loads.possibleRequests),
+          installed,
+          loaded: new Set(source.loads.loaded),
+          bound: new Map(source.loads.bound),
+          external: source.loads.external,
+        },
+        setSlot(id: string, name: string, slot: Installation) {
+          let fields = edits.get(id);
+          if (!fields) {
+            fields = new Map(installed.get(id));
+            edits.set(id, fields);
+            installed.set(id, fields);
+          }
+          fields.set(name, slot);
+        },
+      };
+    };
     let frame = writable(state);
     const active = new Set<string>();
+    const failed: RuntimeState[] = [];
 
     const project = (request: string, side: "hit" | "miss"): void => {
-      for (const [key, slot] of frame.loads.installed) {
-        const versions = slot.byRequest?.get(request)?.[side];
-        if (!versions) continue;
-        const byRequest = new Map(slot.byRequest);
-        byRequest.delete(request);
-        // A transitive require can be cached on exactly the same paths.
-        for (const [other, split] of byRequest) {
-          const cached = frame.loads.possibleRequests.get(other);
-          if (cached === undefined) {
-            byRequest.delete(other);
-            continue;
-          }
-          const hit = split.hit.filter((entry) => versions.includes(entry));
-          const miss = split.miss.filter((entry) => versions.includes(entry));
-          if (!hit.length || !miss.length) {
-            frame.loads.possibleRequests.delete(other);
-            if (hit.length) {
-              frame.loads.requests.set(other, cached);
-              const module = this.catalog.requests.get(other);
-              if (module) frame.loads.loaded.add(module.name);
+      for (const [id, fields] of frame.loads.installed) {
+        for (const [name, slot] of fields) {
+          const versions = slot.byRequest?.get(request)?.[side];
+          if (!versions) continue;
+          const byRequest = new Map(slot.byRequest);
+          byRequest.delete(request);
+          // A transitive require can be cached on exactly the same paths.
+          for (const [other, split] of byRequest) {
+            const cached = frame.loads.possibleRequests.get(other);
+            if (cached === undefined) {
+              byRequest.delete(other);
+              continue;
             }
+            const hit = split.hit.filter((entry) => versions.includes(entry));
+            const miss = split.miss.filter((entry) => versions.includes(entry));
+            if (!hit.length || !miss.length) {
+              frame.loads.possibleRequests.delete(other);
+              if (hit.length) {
+                frame.loads.requests.set(other, cached);
+                const module = this.catalog.requests.get(other);
+                if (module) frame.loads.loaded.add(module.name);
+              }
+            }
+            if (!hit.length || !miss.length || sameVersions(hit, miss))
+              byRequest.delete(other);
+            else byRequest.set(other, { hit, miss });
           }
-          if (!hit.length || !miss.length || sameVersions(hit, miss))
-            byRequest.delete(other);
-          else byRequest.set(other, { hit, miss });
+          frame.setSlot(
+            id,
+            name,
+            byRequest.size ? { versions, byRequest } : { versions },
+          );
         }
-        frame.loads.installed.set(
-          key,
-          byRequest.size ? { versions, byRequest } : { versions },
-        );
       }
     };
+
+    const binding = (name: string): Value =>
+      namespaceBinding(name, frame.loads, frame.objects.get(this.luaDraw.id)) ??
+      nil;
 
     function gate(condition: Condition): boolean | undefined {
       switch (condition.kind) {
         case "3d":
           return threeD;
         case "bound":
-          return truth(
-            frame.objects
-              .get("namespace:luadraw")
-              ?.fields.get(condition.name) ??
-              frame.loads.bound.get(condition.name) ??
-              nil,
-          );
+          return acceptsBinding(binding(condition.name), condition.required);
         case "host":
         case "mode":
         case "unknown":
@@ -251,10 +309,65 @@ export class Runtime {
       }
     }
 
+    const install = (id: string, entry: ApiEntry): void => {
+      frame.setSlot(id, entry.name, { versions: [entry] });
+      const shape = frame.objects.get(id);
+      if (shape?.fields.has(entry.name)) {
+        frame.objects = new Map(frame.objects);
+        const fields = new Map(shape.fields);
+        fields.delete(entry.name);
+        frame.objects.set(id, { ...shape, fields });
+      }
+    };
+
+    const installBound = (
+      receiver: Value,
+      entry: ApiEntry,
+      optional: boolean,
+    ): boolean => {
+      if (receiver.kind === "object") {
+        install(receiver.id, entry);
+        return true;
+      }
+      // Only table alternatives can receive a write. An unknown identity
+      // may succeed, but does not establish a write on any particular class.
+      const targets: string[] = [];
+      let unresolved = false;
+      let mayFail = false;
+      const parts = receiver.kind === "union" ? receiver.values : [receiver];
+      for (const part of parts) {
+        if (part.kind === "object") targets.push(part.id);
+        else if (part.kind === "unknown") {
+          unresolved = true;
+          mayFail = true;
+        } else if (truth(part) !== false) mayFail = true;
+      }
+      // Required accesses already forked a failure at the guard. An
+      // optional block can still fail *inside* the block on a truthy scalar.
+      if (optional && mayFail) {
+        failed.push(frame);
+        if (unresolved || targets.length) frame = writable(frame);
+      }
+      const first = targets[0];
+      if (first === undefined) return unresolved;
+      if (targets.length === 1 && !unresolved) install(first, entry);
+      else {
+        const before = frame;
+        const paths: RuntimeState[] = unresolved ? [before] : [];
+        for (const id of targets) {
+          frame = writable(before);
+          install(id, entry);
+          paths.push(frame);
+        }
+        frame = writable(this.merge(paths));
+      }
+      return true;
+    };
+
     const process = (
       module: ModuleRecord,
       request: string | undefined,
-    ): Value => {
+    ): Value | undefined => {
       if (request !== undefined) {
         const previous = frame.loads.requests.get(request);
         if (previous !== undefined) return previous;
@@ -274,29 +387,51 @@ export class Runtime {
         frame.loads.requests.set(request, cached);
         frame.loads.loaded.add(module.name);
         hit = frame;
-        frame = joined;
+        frame = writable(joined);
         project(request, "miss");
         frame.loads.possibleRequests.delete(request);
       }
-      for (const step of module.steps) {
-        const conditions = step.conditions.map(gate);
-        if (conditions.includes(false)) continue;
-        const skipped = conditions.includes(undefined) ? frame : undefined;
+      let completed = true;
+      // The remainder of this invocation is reachable only on paths where
+      // its required bindings existed. Keep failed paths for the next editor
+      // statement, but never run subsequent steps or cache the request there.
+      let assumed: Set<string> | undefined;
+      steps: for (const step of module.steps) {
+        let optional = false;
+        for (const condition of step.conditions) {
+          const required = condition.kind === "bound" && condition.required;
+          if (required && assumed?.has(condition.name)) continue;
+          const applies = gate(condition);
+          if (applies === true) continue;
+          if (required) {
+            failed.push(frame);
+            if (applies === false) {
+              completed = false;
+              break steps;
+            }
+            frame = writable(frame);
+            (assumed ??= new Set()).add(condition.name);
+          } else if (applies === false) continue steps;
+          else optional = true;
+        }
+        const skipped = optional ? frame : undefined;
         if (skipped) frame = writable(skipped);
         if (step.kind === "install") {
           const entry = this.catalog.entries.get(step.entry);
           if (!entry) continue;
           const owner = entryOwner(entry);
-          const key = keyOf(owner, entry.name);
-          frame.loads.installed.set(key, { versions: [entry] });
-          const target = `${owner === "luadraw" || owner === module.name ? "namespace" : "class"}:${owner}`;
-          const shape = frame.objects.get(target);
-          const overwritten = shape?.fields.get(entry.name);
-          if (shape && overwritten !== undefined) {
-            frame.objects = new Map(frame.objects);
-            const fields = new Map(shape.fields);
-            fields.delete(entry.name);
-            frame.objects.set(target, { ...shape, fields });
+          const receiver = step.conditions.find(
+            (c) => c.kind === "bound" && c.name === owner,
+          );
+          if (receiver?.kind !== "bound")
+            install(installationTarget(entry, owner), entry);
+          else if (!installBound(binding(owner), entry, !receiver.required)) {
+            if (skipped) {
+              frame = skipped;
+              continue;
+            }
+            completed = false;
+            break;
           }
         } else {
           const child =
@@ -304,9 +439,22 @@ export class Runtime {
               ? undefined
               : this.catalog.modules.get(step.module);
           const value = child ? process(child, step.request) : unknown;
+          if (value === undefined) {
+            if (skipped) {
+              frame = skipped;
+              continue;
+            }
+            completed = false;
+            break;
+          }
           if (step.bind !== undefined) frame.loads.bound.set(step.bind, value);
         }
         if (skipped) frame = writable(this.merge([skipped, frame]));
+      }
+      if (request !== undefined) active.delete(request);
+      if (!completed) {
+        if (hit) frame = writable(hit);
+        return cached;
       }
       frame.loads.loaded.add(module.name);
       const type = module.returns;
@@ -319,17 +467,17 @@ export class Runtime {
           : type
             ? fromType(type, `module:${module.name}`)
             : { kind: "boolean", literal: true };
-      if (request !== undefined) {
-        frame.loads.requests.set(request, value);
-        active.delete(request);
-      }
+      if (request !== undefined) frame.loads.requests.set(request, value);
       if (hit) frame = writable(this.merge([hit, frame]));
       return value;
     };
     const result = process(from, firstRequest);
-    state.objects = frame.objects;
-    state.loads = frame.loads;
-    return result;
+    const output = failed.length
+      ? this.merge(result === undefined ? failed : [...failed, frame])
+      : frame;
+    state.objects = output.objects;
+    state.loads = output.loads;
+    return failed.length || result === undefined ? unknown : result;
   }
 
   unknownEffects(state: RuntimeState): void {
@@ -368,7 +516,8 @@ export class Runtime {
     for (const id of objects) {
       const shapes = states.flatMap((state) => {
         const shape = state.objects.get(id);
-        return shape ? [shape] : [];
+        // The shared namespace exists even on paths with no user writes.
+        return shape ? [shape] : id === this.luaDraw.id ? [emptyShape] : [];
       });
       const prior = shapes[0];
       if (!prior) continue;
@@ -381,7 +530,22 @@ export class Runtime {
       for (const key of keys)
         fields.set(
           key,
-          union(shapes.map((shape) => shape.fields.get(key) ?? nil)),
+          union(
+            id === this.luaDraw.id && typeof key === "string"
+              ? states.map((state) => {
+                  const bound = namespaceBinding(
+                    key,
+                    state.loads,
+                    state.objects.get(id),
+                  );
+                  if (bound !== undefined) return bound;
+                  if (!state.loads.installed.get(id)?.has(key)) return nil;
+                  return this.member(this.luaDraw, key, state.loads, (owner) =>
+                    state.objects.get(owner),
+                  ).value;
+                })
+              : shapes.map((shape) => shape.fields.get(key) ?? nil),
+          ),
         );
       const literal = shapes.every((shape) => shape.literal === prior.literal)
         ? prior.literal
@@ -429,17 +593,10 @@ export class Runtime {
         union(states.map((state) => state.loads.bound.get(key) ?? nil)),
       );
     }
-    const installed = new Map<string, Installation>();
-    for (const key of new Set(
-      states.flatMap((state) => [...state.loads.installed.keys()]),
-    )) {
-      const slots = states.map(
-        (state) => state.loads.installed.get(key) ?? uninstalled,
-      );
+    const mergeSlot = (slots: readonly Installation[]): Installation => {
       const start = slots[0] ?? uninstalled;
       if (!start.byRequest && slots.every((slot) => sameInstall(slot, start))) {
-        installed.set(key, start);
-        continue;
+        return start;
       }
       const versions = joinVersions(slots.map((slot) => slot.versions));
       const byRequest = new Map<string, { hit: Versions; miss: Versions }>();
@@ -459,10 +616,32 @@ export class Runtime {
         const miss = joinVersions(misses);
         if (!sameVersions(hit, miss)) byRequest.set(request, { hit, miss });
       }
-      installed.set(
-        key,
-        byRequest.size ? { versions, byRequest } : { versions },
-      );
+      return byRequest.size ? { versions, byRequest } : { versions };
+    };
+    const installed = new Map<string, Slots>();
+    for (const id of new Set(
+      states.flatMap((state) => [...state.loads.installed.keys()]),
+    )) {
+      const tables = states.map((state) => state.loads.installed.get(id));
+      const prior = tables[0];
+      if (
+        prior &&
+        !possibleRequests.size &&
+        tables.every((table) => table === prior)
+      ) {
+        installed.set(id, prior);
+        continue;
+      }
+      const fields = new Map<string, Installation>();
+      for (const name of new Set(
+        tables.flatMap((table) => [...(table?.keys() ?? [])]),
+      )) {
+        fields.set(
+          name,
+          mergeSlot(tables.map((table) => table?.get(name) ?? uninstalled)),
+        );
+      }
+      installed.set(id, fields);
     }
     result.loads = {
       requests,
@@ -562,14 +741,17 @@ export class Runtime {
         absent: false,
       };
     const type = value.type;
-    if (!type || typeof name !== "string")
+    if (
+      typeof name !== "string" ||
+      (!type && !loads.installed.get(value.id)?.has(name))
+    )
       return {
         value: custom?.open ? unknown : nil,
         candidates: noCandidates,
         absent: false,
       };
-    const candidates = this.catalog.candidates(type, name);
-    const method =
+    const candidates = type ? this.catalog.candidates(type, name) : [];
+    let method =
       candidates.length > 0 &&
       candidates.every(
         (entry) =>
@@ -580,13 +762,13 @@ export class Runtime {
     let fallback = true;
     let confirmed: readonly ApiEntry[] | undefined;
     let conditional = custom?.open === true || loads.external;
-    for (
-      let owner: string | undefined = type;
-      owner !== undefined;
-      owner = this.catalog.types.get(owner)?.base
-    ) {
-      if (value.shape === "instance" || owner !== type) {
-        const inherited = shape(`class:${owner}`);
+    let parent =
+      value.shape === "instance"
+        ? type
+        : type && this.catalog.types.get(type)?.base;
+    for (let id = value.id; ;) {
+      if (id !== value.id) {
+        const inherited = shape(id);
         const property = inherited?.fields.get(name);
         if (property !== undefined)
           return {
@@ -597,7 +779,8 @@ export class Runtime {
           };
         conditional ||= inherited?.open === true;
       }
-      const installed = loads.installed.get(keyOf(owner, name))?.versions;
+      const installed = loads.installed.get(id)?.get(name)?.versions;
+      if (installed?.some((entry) => entry?.kind === "method")) method = true;
       if (installed && method) {
         for (const entry of installed)
           if (entry && !reachable.includes(entry)) reachable.push(entry);
@@ -611,6 +794,9 @@ export class Runtime {
         }
         conditional = true;
       }
+      if (!parent) break;
+      id = `class:${parent}`;
+      parent = this.catalog.types.get(parent)?.base;
     }
     if (method) {
       let implementations = reachable;
@@ -642,7 +828,7 @@ export class Runtime {
       const member: Member = {
         value: callable,
         candidates: choices,
-        receiver: type,
+        ...(type ? { receiver: type } : {}),
         absent: false,
       };
       if (!conditional) member.targets = reachable;
@@ -660,6 +846,8 @@ export class Runtime {
         member.requiredExtension = module.name;
       return member;
     }
+    if (!type)
+      return { value: unknown, candidates: noCandidates, absent: false };
     const runtime = candidates.filter(
       (entry) => this.catalog.modules.get(entry.module)?.kind === "stdlib",
     );
@@ -671,6 +859,22 @@ export class Runtime {
     const alternatives = candidates.filter((entry) => {
       if (entry.kind === "field" && value.shape === "class") return false;
       if (available.includes(entry)) return false;
+      if (
+        entry.conditions.some(
+          (guard) =>
+            guard.kind === "bound" &&
+            acceptsBinding(
+              namespaceBinding(guard.name, loads, shape(this.luaDraw.id)) ??
+                nil,
+              guard.required,
+            ) === false,
+        ) &&
+        !loads.installed
+          .get(installationTarget(entry, entryOwner(entry)))
+          ?.get(name)
+          ?.versions.includes(entry)
+      )
+        return false;
       if (
         entry.conditions.some(
           (guard) => guard.kind === "mode" || guard.kind === "host",

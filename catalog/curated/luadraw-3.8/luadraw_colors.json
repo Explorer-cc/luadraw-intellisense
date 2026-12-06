@@ -1,0 +1,6364 @@
+[
+  {
+    "id": "luadraw_colors:luadraw:constant:AliceBlue",
+    "summary": "AliceBlue RGB color `{0.9412, 0.9725, 1}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 40,
+        "endLine": 40
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:AntiqueWhite",
+    "summary": "AntiqueWhite RGB color `{0.9804, 0.9216, 0.8431}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 41,
+        "endLine": 41
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Aqua",
+    "summary": "Aqua RGB color `{0.0, 1.0, 1.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification. It has the same components as `luadraw.Cyan` but is a separate Lua table.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 42,
+        "endLine": 42
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 21,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Aquamarine",
+    "summary": "Aquamarine RGB color `{0.498, 1.0, 0.8314}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 43,
+        "endLine": 43
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Azure",
+    "summary": "Azure RGB color `{0.9412, 1.0, 1.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 44,
+        "endLine": 44
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Beige",
+    "summary": "Beige RGB color `{0.9608, 0.9608, 0.8627}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 45,
+        "endLine": 45
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Bisque",
+    "summary": "Bisque RGB color `{1.0, 0.8941, 0.7686}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 46,
+        "endLine": 46
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Black",
+    "summary": "Black RGB color `{0, 0, 0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 18,
+        "endLine": 18
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:BlanchedAlmond",
+    "summary": "BlanchedAlmond RGB color `{1.0, 0.9216, 0.8039}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 47,
+        "endLine": 47
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Blue",
+    "summary": "Blue RGB color `{0, 0, 1}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:BlueViolet",
+    "summary": "BlueViolet RGB color `{0.5412, 0.1686, 0.8863}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 48,
+        "endLine": 48
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Brown",
+    "summary": "Brown RGB color `{0.6471, 0.1647, 0.1647}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 20,
+        "endLine": 20
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 49,
+        "endLine": 49
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:BurlyWood",
+    "summary": "BurlyWood RGB color `{0.8706, 0.7216, 0.5294}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 50,
+        "endLine": 50
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:CadetBlue",
+    "summary": "CadetBlue RGB color `{0.3725, 0.6196, 0.6275}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 51,
+        "endLine": 51
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Chartreuse",
+    "summary": "Chartreuse RGB color `{0.498, 1.0, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 52,
+        "endLine": 52
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Chocolate",
+    "summary": "Chocolate RGB color `{0.8235, 0.4118, 0.1176}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 53,
+        "endLine": 53
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Coral",
+    "summary": "Coral RGB color `{1.0, 0.498, 0.3137}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 54,
+        "endLine": 54
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:CornflowerBlue",
+    "summary": "CornflowerBlue RGB color `{0.3922, 0.5843, 0.9294}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 55,
+        "endLine": 55
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Cornsilk",
+    "summary": "Cornsilk RGB color `{1.0, 0.9725, 0.8627}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 56,
+        "endLine": 56
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Crimson",
+    "summary": "Crimson RGB color `{0.8627, 0.0784, 0.2353}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 57,
+        "endLine": 57
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Cyan",
+    "summary": "Cyan RGB color `{0, 1, 1}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification. It has the same components as `luadraw.Aqua` but is a separate Lua table.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 21,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 42,
+        "endLine": 42
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkBlue",
+    "summary": "DarkBlue RGB color `{0.0, 0.0, 0.5451}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 58,
+        "endLine": 58
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkCyan",
+    "summary": "DarkCyan RGB color `{0.0, 0.5451, 0.5451}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 59,
+        "endLine": 59
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkGoldenrod",
+    "summary": "DarkGoldenrod RGB color `{0.7216, 0.5255, 0.0431}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 60,
+        "endLine": 60
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkGray",
+    "summary": "DarkGray RGB color `{0.6627, 0.6627, 0.6627}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 22,
+        "endLine": 22
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 61,
+        "endLine": 61
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkGreen",
+    "summary": "DarkGreen RGB color `{0.0, 0.3922, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 62,
+        "endLine": 62
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkKhaki",
+    "summary": "DarkKhaki RGB color `{0.7412, 0.7176, 0.4196}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 63,
+        "endLine": 63
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkMagenta",
+    "summary": "DarkMagenta RGB color `{0.5451, 0.0, 0.5451}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 64,
+        "endLine": 64
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkOliveGreen",
+    "summary": "DarkOliveGreen RGB color `{0.3333, 0.4196, 0.1843}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 65,
+        "endLine": 65
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkOrange",
+    "summary": "DarkOrange RGB color `{1.0, 0.549, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 66,
+        "endLine": 66
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkOrchid",
+    "summary": "DarkOrchid RGB color `{0.6, 0.1961, 0.8}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 67,
+        "endLine": 67
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkRed",
+    "summary": "DarkRed RGB color `{0.5451, 0.0, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 68,
+        "endLine": 68
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkSalmon",
+    "summary": "DarkSalmon RGB color `{0.9137, 0.5882, 0.4784}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 69,
+        "endLine": 69
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkSeaGreen",
+    "summary": "DarkSeaGreen RGB color `{0.5608, 0.7373, 0.5608}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 70,
+        "endLine": 70
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkSlateBlue",
+    "summary": "DarkSlateBlue RGB color `{0.2824, 0.2392, 0.5451}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 71,
+        "endLine": 71
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkSlateGray",
+    "summary": "DarkSlateGray RGB color `{0.1843, 0.3098, 0.3098}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 72,
+        "endLine": 72
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkTurquoise",
+    "summary": "DarkTurquoise RGB color `{0.0, 0.8078, 0.8196}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 73,
+        "endLine": 73
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DarkViolet",
+    "summary": "DarkViolet RGB color `{0.5804, 0.0, 0.8275}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 74,
+        "endLine": 74
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DeepPink",
+    "summary": "DeepPink RGB color `{1.0, 0.0784, 0.5765}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 75,
+        "endLine": 75
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DeepSkyBlue",
+    "summary": "DeepSkyBlue RGB color `{0.0, 0.749, 1.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 76,
+        "endLine": 76
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DimGray",
+    "summary": "DimGray RGB color `{0.4118, 0.4118, 0.4118}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 77,
+        "endLine": 77
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:DodgerBlue",
+    "summary": "DodgerBlue RGB color `{0.1176, 0.5647, 1.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 78,
+        "endLine": 78
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:FireBrick",
+    "summary": "FireBrick RGB color `{0.698, 0.1333, 0.1333}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 79,
+        "endLine": 79
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:FloralWhite",
+    "summary": "FloralWhite RGB color `{1.0, 0.9804, 0.9412}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 80,
+        "endLine": 80
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:ForestGreen",
+    "summary": "ForestGreen RGB color `{0.1333, 0.5451, 0.1333}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 81,
+        "endLine": 81
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Fuchsia",
+    "summary": "Fuchsia RGB color `{1.0, 0.0, 1.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification. It has the same components as `luadraw.Magenta` but is a separate Lua table.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 82,
+        "endLine": 82
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 28,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Gainsboro",
+    "summary": "Gainsboro RGB color `{0.8627, 0.8627, 0.8627}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 83,
+        "endLine": 83
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:GhostWhite",
+    "summary": "GhostWhite RGB color `{0.9725, 0.9725, 1.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 84,
+        "endLine": 84
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Gold",
+    "summary": "Gold RGB color `{1.0, 0.8431, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 85,
+        "endLine": 85
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Goldenrod",
+    "summary": "Goldenrod RGB color `{0.8549, 0.6471, 0.1255}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 86,
+        "endLine": 86
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Gray",
+    "summary": "Gray RGB color `{0.502, 0.502, 0.502}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 23,
+        "endLine": 23
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Green",
+    "summary": "Green RGB color `{0, 1, 0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification. It has the same components as `luadraw.Lime` but is a separate Lua table.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 24,
+        "endLine": 24
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 27,
+        "endLine": 27
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 111,
+        "endLine": 111
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:GreenYellow",
+    "summary": "GreenYellow RGB color `{0.6784, 1.0, 0.1843}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 87,
+        "endLine": 87
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Honeydew",
+    "summary": "Honeydew RGB color `{0.9412, 1.0, 0.9412}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 88,
+        "endLine": 88
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:HotPink",
+    "summary": "HotPink RGB color `{1.0, 0.4118, 0.7059}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 89,
+        "endLine": 89
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:IndianRed",
+    "summary": "IndianRed RGB color `{0.8039, 0.3608, 0.3608}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 90,
+        "endLine": 90
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Indigo",
+    "summary": "Indigo RGB color `{0.2941, 0.0, 0.5098}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 91,
+        "endLine": 91
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Ivory",
+    "summary": "Ivory RGB color `{1.0, 1.0, 0.9412}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 92,
+        "endLine": 92
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Khaki",
+    "summary": "Khaki RGB color `{0.9412, 0.902, 0.549}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 93,
+        "endLine": 93
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Lavender",
+    "summary": "Lavender RGB color `{0.902, 0.902, 0.9804}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 94,
+        "endLine": 94
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LavenderBlush",
+    "summary": "LavenderBlush RGB color `{1.0, 0.9412, 0.9608}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 95,
+        "endLine": 95
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LawnGreen",
+    "summary": "LawnGreen RGB color `{0.4863, 0.9882, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 96,
+        "endLine": 96
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LemonChiffon",
+    "summary": "LemonChiffon RGB color `{1.0, 0.9804, 0.8039}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 97,
+        "endLine": 97
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightBlue",
+    "summary": "LightBlue RGB color `{0.6784, 0.8471, 0.902}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 98,
+        "endLine": 98
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightCoral",
+    "summary": "LightCoral RGB color `{0.9412, 0.502, 0.502}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 99,
+        "endLine": 99
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightCyan",
+    "summary": "LightCyan RGB color `{0.8784, 1.0, 1.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 100,
+        "endLine": 100
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightGoldenrodYellow",
+    "summary": "LightGoldenrodYellow RGB color `{0.9804, 0.9804, 0.8235}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 101,
+        "endLine": 101
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightGray",
+    "summary": "LightGray RGB color `{0.8275, 0.8275, 0.8275}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification. It has the same components as `luadraw.LightGrey` but is a separate Lua table.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 25,
+        "endLine": 25
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 102,
+        "endLine": 102
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightGreen",
+    "summary": "LightGreen RGB color `{0.5647, 0.9333, 0.5647}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 103,
+        "endLine": 103
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightGrey",
+    "summary": "LightGrey RGB color `{0.8275, 0.8275, 0.8275}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification. It has the same components as `luadraw.LightGray` but is a separate Lua table.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 25,
+        "endLine": 25
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 102,
+        "endLine": 102
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightPink",
+    "summary": "LightPink RGB color `{1.0, 0.7137, 0.7569}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 104,
+        "endLine": 104
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightSalmon",
+    "summary": "LightSalmon RGB color `{1.0, 0.6275, 0.4784}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 105,
+        "endLine": 105
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightSeaGreen",
+    "summary": "LightSeaGreen RGB color `{0.1255, 0.698, 0.6667}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 106,
+        "endLine": 106
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightSkyBlue",
+    "summary": "LightSkyBlue RGB color `{0.5294, 0.8078, 0.9804}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 107,
+        "endLine": 107
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightSlateGray",
+    "summary": "LightSlateGray RGB color `{0.4667, 0.5333, 0.6}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 108,
+        "endLine": 108
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightSteelBlue",
+    "summary": "LightSteelBlue RGB color `{0.6902, 0.7686, 0.8706}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 109,
+        "endLine": 109
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LightYellow",
+    "summary": "LightYellow RGB color `{1.0, 1.0, 0.8784}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 110,
+        "endLine": 110
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Lime",
+    "summary": "Lime RGB color `{0.0, 1.0, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification. It has the same components as `luadraw.Green` but is a separate Lua table.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 27,
+        "endLine": 27
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 111,
+        "endLine": 111
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 24,
+        "endLine": 24
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:LimeGreen",
+    "summary": "LimeGreen RGB color `{0.1961, 0.8039, 0.1961}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 112,
+        "endLine": 112
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Linen",
+    "summary": "Linen RGB color `{0.9804, 0.9412, 0.902}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 113,
+        "endLine": 113
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Magenta",
+    "summary": "Magenta RGB color `{1, 0, 1}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification. It has the same components as `luadraw.Fuchsia` but is a separate Lua table.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 28,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 82,
+        "endLine": 82
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Maroon",
+    "summary": "Maroon RGB color `{0.502, 0.0, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 114,
+        "endLine": 114
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MediumAquamarine",
+    "summary": "MediumAquamarine RGB color `{0.4, 0.8039, 0.6667}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 115,
+        "endLine": 115
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MediumBlue",
+    "summary": "MediumBlue RGB color `{0.0, 0.0, 0.8039}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 116,
+        "endLine": 116
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MediumOrchid",
+    "summary": "MediumOrchid RGB color `{0.7294, 0.3333, 0.8275}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 117,
+        "endLine": 117
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MediumPurple",
+    "summary": "MediumPurple RGB color `{0.5765, 0.4392, 0.8588}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 118,
+        "endLine": 118
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MediumSeaGreen",
+    "summary": "MediumSeaGreen RGB color `{0.2353, 0.702, 0.4431}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 119,
+        "endLine": 119
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MediumSlateBlue",
+    "summary": "MediumSlateBlue RGB color `{0.4824, 0.4078, 0.9333}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 120,
+        "endLine": 120
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MediumSpringGreen",
+    "summary": "MediumSpringGreen RGB color `{0.0, 0.9804, 0.6039}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 121,
+        "endLine": 121
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MediumTurquoise",
+    "summary": "MediumTurquoise RGB color `{0.2824, 0.8196, 0.8}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 122,
+        "endLine": 122
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MediumVioletRed",
+    "summary": "MediumVioletRed RGB color `{0.7804, 0.0824, 0.5216}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 123,
+        "endLine": 123
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MidnightBlue",
+    "summary": "MidnightBlue RGB color `{0.098, 0.098, 0.4392}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 124,
+        "endLine": 124
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MintCream",
+    "summary": "MintCream RGB color `{0.9608, 1.0, 0.9804}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 125,
+        "endLine": 125
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:MistyRose",
+    "summary": "MistyRose RGB color `{1.0, 0.8941, 0.8824}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 126,
+        "endLine": 126
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Moccasin",
+    "summary": "Moccasin RGB color `{1.0, 0.8941, 0.7098}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 127,
+        "endLine": 127
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:NavajoWhite",
+    "summary": "NavajoWhite RGB color `{1.0, 0.8706, 0.6784}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 128,
+        "endLine": 128
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Navy",
+    "summary": "Navy RGB color `{0.0, 0.0, 0.502}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 129,
+        "endLine": 129
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:OldLace",
+    "summary": "OldLace RGB color `{0.9922, 0.9608, 0.902}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 130,
+        "endLine": 130
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Olive",
+    "summary": "Olive RGB color `{0.502, 0.502, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 29,
+        "endLine": 29
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 131,
+        "endLine": 131
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:OliveDrab",
+    "summary": "OliveDrab RGB color `{0.4196, 0.5569, 0.1373}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 132,
+        "endLine": 132
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Orange",
+    "summary": "Orange RGB color `{1.0, 0.6471, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 30,
+        "endLine": 30
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 133,
+        "endLine": 133
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:OrangeRed",
+    "summary": "OrangeRed RGB color `{1.0, 0.2706, 0.0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 134,
+        "endLine": 134
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Orchid",
+    "summary": "Orchid RGB color `{0.8549, 0.4392, 0.8392}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 135,
+        "endLine": 135
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:PaleGoldenrod",
+    "summary": "PaleGoldenrod RGB color `{0.9333, 0.9098, 0.6667}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 136,
+        "endLine": 136
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:PaleGreen",
+    "summary": "PaleGreen RGB color `{0.5961, 0.9843, 0.5961}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 137,
+        "endLine": 137
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:PaleTurquoise",
+    "summary": "PaleTurquoise RGB color `{0.6863, 0.9333, 0.9333}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 138,
+        "endLine": 138
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:PaleVioletRed",
+    "summary": "PaleVioletRed RGB color `{0.8588, 0.4392, 0.5765}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 139,
+        "endLine": 139
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:PapayaWhip",
+    "summary": "PapayaWhip RGB color `{1.0, 0.9373, 0.8353}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 140,
+        "endLine": 140
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:PeachPuff",
+    "summary": "PeachPuff RGB color `{1.0, 0.8549, 0.7255}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 141,
+        "endLine": 141
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Peru",
+    "summary": "Peru RGB color `{0.8039, 0.5216, 0.2471}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 142,
+        "endLine": 142
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Pink",
+    "summary": "Pink RGB color `{1.0, 0.7529, 0.7961}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 31,
+        "endLine": 31
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 143,
+        "endLine": 143
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Plum",
+    "summary": "Plum RGB color `{0.8667, 0.6275, 0.8667}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 144,
+        "endLine": 144
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:PowderBlue",
+    "summary": "PowderBlue RGB color `{0.6902, 0.8784, 0.902}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 145,
+        "endLine": 145
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Purple",
+    "summary": "Purple RGB color `{0.502, 0.0, 0.502}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 32,
+        "endLine": 32
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 146,
+        "endLine": 146
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Red",
+    "summary": "Red RGB color `{1, 0, 0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 33,
+        "endLine": 33
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:RosyBrown",
+    "summary": "RosyBrown RGB color `{0.7373, 0.5608, 0.5608}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 147,
+        "endLine": 147
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:RoyalBlue",
+    "summary": "RoyalBlue RGB color `{0.2549, 0.4118, 0.8824}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 148,
+        "endLine": 148
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:SaddleBrown",
+    "summary": "SaddleBrown RGB color `{0.5451, 0.2706, 0.0745}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 149,
+        "endLine": 149
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Salmon",
+    "summary": "Salmon RGB color `{0.9804, 0.502, 0.4471}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 150,
+        "endLine": 150
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:SandyBrown",
+    "summary": "SandyBrown RGB color `{0.9569, 0.6431, 0.3765}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 151,
+        "endLine": 151
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:SeaGreen",
+    "summary": "SeaGreen RGB color `{0.1804, 0.5451, 0.3412}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 152,
+        "endLine": 152
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Seashell",
+    "summary": "Seashell RGB color `{1.0, 0.9608, 0.9333}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 153,
+        "endLine": 153
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Sienna",
+    "summary": "Sienna RGB color `{0.6275, 0.3216, 0.1765}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 154,
+        "endLine": 154
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Silver",
+    "summary": "Silver RGB color `{0.7529, 0.7529, 0.7529}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 155,
+        "endLine": 155
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:SkyBlue",
+    "summary": "SkyBlue RGB color `{0.5294, 0.8078, 0.9216}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 156,
+        "endLine": 156
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:SlateBlue",
+    "summary": "SlateBlue RGB color `{0.4157, 0.3529, 0.8039}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 157,
+        "endLine": 157
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:SlateGray",
+    "summary": "SlateGray RGB color `{0.4392, 0.502, 0.5647}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 158,
+        "endLine": 158
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Snow",
+    "summary": "Snow RGB color `{1.0, 0.9804, 0.9804}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 159,
+        "endLine": 159
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:SpringGreen",
+    "summary": "SpringGreen RGB color `{0.0, 1.0, 0.498}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 160,
+        "endLine": 160
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:SteelBlue",
+    "summary": "SteelBlue RGB color `{0.2745, 0.5098, 0.7059}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 161,
+        "endLine": 161
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Tan",
+    "summary": "Tan RGB color `{0.8235, 0.7059, 0.549}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 162,
+        "endLine": 162
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Teal",
+    "summary": "Teal RGB color `{0.0, 0.502, 0.502}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 34,
+        "endLine": 34
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 163,
+        "endLine": 163
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Thistle",
+    "summary": "Thistle RGB color `{0.8471, 0.749, 0.8471}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 164,
+        "endLine": 164
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Tomato",
+    "summary": "Tomato RGB color `{1.0, 0.3882, 0.2784}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 165,
+        "endLine": 165
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Turquoise",
+    "summary": "Turquoise RGB color `{0.251, 0.8784, 0.8157}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 166,
+        "endLine": 166
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Violet",
+    "summary": "Violet RGB color `{0.9333, 0.5098, 0.9333}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 35,
+        "endLine": 35
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 167,
+        "endLine": 167
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Wheat",
+    "summary": "Wheat RGB color `{0.9608, 0.8706, 0.702}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 168,
+        "endLine": 168
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:White",
+    "summary": "White RGB color `{1, 1, 1}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 36,
+        "endLine": 36
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:WhiteSmoke",
+    "summary": "WhiteSmoke RGB color `{0.9608, 0.9608, 0.9608}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 169,
+        "endLine": 169
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:Yellow",
+    "summary": "Yellow RGB color `{1, 1, 0}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 37,
+        "endLine": 37
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:YellowGreen",
+    "summary": "YellowGreen RGB color `{0.6039, 0.8039, 0.1961}`.",
+    "description": "A table of three normalized channels in red, green, and blue order, not a TikZ color-name string. Pass it to `luadraw.rgb` to produce a TikZ color specification.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 170,
+        "endLine": 170
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1689,
+        "endLine": 1706
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "tuple",
+      "items": [
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        },
+        {
+          "kind": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:palAutumn",
+    "summary": "palAutumn palette (8 colors).",
+    "description": "An ordered list of normalized RGB triples. The first color is `{1.0, 0.0, 0.0}`; the last is `{1.0, 1.0, 0.0}`. Red stays at 1 and blue at 0 as green increases from 0 to 1.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 320,
+        "endLine": 329
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1730,
+        "endLine": 1752
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "array",
+      "element": {
+        "kind": "tuple",
+        "items": [
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          }
+        ]
+      },
+      "minLength": 8
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:palGasFlame",
+    "summary": "palGasFlame palette (6 colors).",
+    "description": "An ordered list of normalized RGB triples. The first color is `{0.8784, 1, 1}`; the last is `{0.9412, 0.902, 0.549}`. The sequence runs from pale cyan through blue and warm tones to khaki.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 300,
+        "endLine": 307
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1730,
+        "endLine": 1752
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "array",
+      "element": {
+        "kind": "tuple",
+        "items": [
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          }
+        ]
+      },
+      "minLength": 6
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:palGistGray",
+    "summary": "palGistGray palette (8 colors).",
+    "description": "An ordered list of normalized RGB triples. The first color is `{0.0, 0.0, 0.0}`; the last is `{1.0, 1.0, 1.0}`. The red, green, and blue components are equal at each step, ascending from black to white.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 331,
+        "endLine": 340
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1730,
+        "endLine": 1752
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "array",
+      "element": {
+        "kind": "tuple",
+        "items": [
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          }
+        ]
+      },
+      "minLength": 8
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:palRainbow",
+    "summary": "palRainbow palette (8 colors).",
+    "description": "An ordered list of normalized RGB triples. The first color is `{0.5, 0.0, 1.0}`; the last is `{1.0, 0.0, 0.0}`. These literal triples are distinct from the shared named colors in `luadraw.rainbow`.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 309,
+        "endLine": 318
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 298,
+        "endLine": 298
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1730,
+        "endLine": 1752
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "array",
+      "element": {
+        "kind": "tuple",
+        "items": [
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          }
+        ]
+      },
+      "minLength": 8
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:constant:rainbow",
+    "summary": "Rainbow palette of 7 named RGB colors.",
+    "description": "The order is `luadraw.Purple`, `luadraw.Indigo`, `luadraw.Blue`, `luadraw.Green`, `luadraw.Yellow`, `luadraw.Orange`, `luadraw.Red`. The palette holds the named RGB tables themselves, not copies, so editing a component through one reference affects the other.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 298,
+        "endLine": 298
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 146,
+        "endLine": 146
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 91,
+        "endLine": 91
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 24,
+        "endLine": 24
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 37,
+        "endLine": 37
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 133,
+        "endLine": 133
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 33,
+        "endLine": 33
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1730,
+        "endLine": 1752
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "array",
+      "element": {
+        "kind": "tuple",
+        "items": [
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          },
+          {
+            "kind": "number"
+          }
+        ]
+      },
+      "minLength": 7
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:function:color2rgb",
+    "summary": "Converts an xcolor name or expression to RGB components.",
+    "description": "Asks xcolor to resolve the string in the running TeX document and caches the result by its input string.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.color2rgb(str)",
+        "parameters": [
+          {
+            "name": "str",
+            "type": {
+              "kind": "string"
+            },
+            "description": "An xcolor name or expression, such as \"blue!30\".",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    }
+                  ]
+                },
+                {
+                  "kind": "tuple",
+                  "items": []
+                }
+              ]
+            },
+            "description": "An {r,g,b} triple in the unit interval, or {} when no TeX result was supplied."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": ["local rgb = luadraw.color2rgb(\"blue!30\")"],
+    "limitations": [
+      "Requires LuaTeX and xcolor; a cached name is not reconverted if its definition changes.",
+      "If TeX supplies no RGB result, the function returns an empty table."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 175,
+        "endLine": 200
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1712,
+        "endLine": 1713
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_colors:luadraw:function:getpalette",
+    "summary": "Samples evenly spaced colors from an RGB palette.",
+    "description": "For an integer count of at least two, samples the positions `0`, `1/(nb-1)`, …, `1` using `luadraw.palette`. The result includes both endpoints, can have a different length than the input palette, and consists of TikZ strings unless table output is requested.",
+    "signatures": [
+      {
+        "id": "luadraw_colors:luadraw:function:getpalette:sample",
+        "label": "luadraw.getpalette(colors, nb[, tbl])",
+        "parameters": [
+          {
+            "name": "colors",
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              }
+            },
+            "description": "An ordered, nonempty palette of RGB tables.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "nb",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Number of colors to sample. Use an integer of at least two for endpoint-inclusive sampling.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "tbl",
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "A truthy value requests RGB tables; omit it or pass false for TikZ color strings.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "false"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "string"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "description": "A new list containing only TikZ RGB strings or only RGB tables, according to tbl. In table mode the endpoint entries reference the input color tables."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [
+      "local colors = luadraw.getpalette(luadraw.palGasFlame, 12, true)"
+    ],
+    "limitations": [
+      "A count of one is not handled specially: the position formula divides by zero. Use luadraw.palette directly to sample a single color."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 283,
+        "endLine": 295
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 262,
+        "endLine": 281
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1721,
+        "endLine": 1723
+      }
+    ],
+    "review": "verified",
+    "returnBehavior": {
+      "kind": "fresh"
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:function:hsb",
+    "summary": "Converts hue, saturation, and brightness to RGB.",
+    "description": "Converts HSB to RGB channel values. Returns a TikZ color specification by default, or a new RGB table when the final argument is truthy.",
+    "signatures": [
+      {
+        "id": "luadraw_colors:luadraw:function:hsb:convert",
+        "label": "luadraw.hsb(h, s, b[, table])",
+        "parameters": [
+          {
+            "name": "h",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Hue in degrees. Use 0 ≤ h < 360.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "s",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Saturation in [0, 1].",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "b",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Brightness in [0, 1].",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "table",
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "A truthy value requests RGB tables; omit it or pass false for TikZ color strings.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "false"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    }
+                  ]
+                }
+              ]
+            },
+            "description": "A TikZ RGB string by default, or a new RGB triple if the final argument is truthy."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": ["local color = luadraw.hsb(120, 1, 1, true) -- {0, 1, 0}"],
+    "limitations": [
+      "The implementation does not correctly wrap hue at 360 degrees: it wraps the sector but not the fractional term. Use 0 rather than 360 for the same hue."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 212,
+        "endLine": 231
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1715,
+        "endLine": 1715
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_colors:luadraw:function:mixcolor",
+    "summary": "Computes a weighted average of RGB colors.",
+    "description": "Accepts alternating `{r, g, b}` tables and weights. It sums the weighted components and divides by the sum of the weights, then returns both a TikZ RGB string and the corresponding RGB table.",
+    "signatures": [
+      {
+        "id": "luadraw_colors:luadraw:function:mixcolor:weighted",
+        "label": "luadraw.mixcolor(color1, proportion1[, color, proportion ...])",
+        "parameters": [
+          {
+            "name": "color1",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "allowExtra": true
+            },
+            "description": "First RGB color to mix.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "proportion1",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Weight of the first color.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "string"
+            },
+            "description": "A TikZ RGB color specification suitable for a color or fill value, not a color name."
+          },
+          {
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ]
+            },
+            "description": "A new table containing the weighted red, green, and blue values."
+          }
+        ],
+        "preferred": true,
+        "repeatGroup": [
+          {
+            "name": "color",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "allowExtra": true
+            },
+            "description": "Another RGB color, followed by its weight.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "proportion",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Weight of the preceding color.",
+            "optional": false,
+            "nil": false
+          }
+        ]
+      }
+    ],
+    "examples": [
+      "local spec, rgb = luadraw.mixcolor(luadraw.Red, 1, luadraw.Blue, 1) -- rgb = {0.5, 0, 0.5}"
+    ],
+    "limitations": [
+      "Supply complete color/weight pairs with a nonzero total weight. The code has no guard for division by zero, and a nil argument stops traversal of the argument list."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 233,
+        "endLine": 247
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1717,
+        "endLine": 1717
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 202,
+        "endLine": 210
+      },
+      {
+        "sourceId": "lua53-manual",
+        "file": "lua53-manual.html",
+        "startLine": 7353,
+        "endLine": 7365
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_colors:luadraw:function:mixpalette",
+    "summary": "Blends every color in a palette with one RGB color.",
+    "description": "Preserves the order and blends each input color with the target RGB color. The input color has weight `percent`; the target has weight `100 - percent`. For example, 100 keeps the original color values, and 0 gives the target value at every position.",
+    "signatures": [
+      {
+        "id": "luadraw_colors:luadraw:function:mixpalette:blend",
+        "label": "luadraw.mixpalette(pal, percent[, color])",
+        "parameters": [
+          {
+            "name": "pal",
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              }
+            },
+            "description": "Input list of RGB colors.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "percent",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Weight of each original color, normally from 0 to 100.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "color",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "allowExtra": true
+            },
+            "description": "RGB color to mix in. If nil or omitted, the implementation uses the global White.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "global White"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            },
+            "description": "A new palette of newly computed RGB triples."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [
+      "local pastel = luadraw.mixpalette(luadraw.palRainbow, 55, luadraw.White)"
+    ],
+    "limitations": [
+      "The fallback is the unqualified global White, not luadraw.White. Unless the caller has defined such a global RGB table, pass the target color explicitly."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 249,
+        "endLine": 260
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 36,
+        "endLine": 36
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 233,
+        "endLine": 247
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1719,
+        "endLine": 1719
+      },
+      {
+        "sourceId": "lua53-manual",
+        "file": "lua53-manual.html",
+        "startLine": 7353,
+        "endLine": 7365
+      }
+    ],
+    "review": "verified",
+    "returnBehavior": {
+      "kind": "fresh"
+    }
+  },
+  {
+    "id": "luadraw_colors:luadraw:function:palette",
+    "summary": "Interpolates a color at a normalized palette position.",
+    "description": "Clamps the position to [0, 1], then linearly interpolates the neighboring colors. With table output enabled, an endpoint returns the original first or last color table; an interpolated position normally yields a new triple.",
+    "signatures": [
+      {
+        "id": "luadraw_colors:luadraw:function:palette:interpolate",
+        "label": "luadraw.palette(colors, pos[, tbl])",
+        "parameters": [
+          {
+            "name": "colors",
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              }
+            },
+            "description": "An ordered, nonempty palette of RGB tables.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "pos",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Normalized position: 0 selects the first color and 1 selects the last.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "tbl",
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "A truthy value requests RGB tables; omit it or pass false for TikZ color strings.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "false"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "number"
+                    }
+                  ]
+                }
+              ]
+            },
+            "description": "A TikZ RGB string by default or the selected or interpolated RGB table if tbl is truthy."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [
+      "local middle = luadraw.palette(luadraw.palAutumn, 0.5, true)"
+    ],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 262,
+        "endLine": 281
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 233,
+        "endLine": 247
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1721,
+        "endLine": 1721
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_colors:luadraw:function:rgb",
+    "summary": "Formats RGB channels as a TikZ color specification.",
+    "description": "Accepts three channels or one RGB table and produces a string of the form `{rgb,1:red,r;green,g;blue,b}`. It formats each channel with `luadraw.strReal`; it does not clamp the channels or look up a color name.",
+    "signatures": [
+      {
+        "id": "luadraw_colors:luadraw:function:rgb:channels",
+        "label": "luadraw.rgb(r, g, b)",
+        "parameters": [
+          {
+            "name": "r",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Red component, normally in [0, 1].",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "g",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Green component, normally in [0, 1].",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "b",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Blue component, normally in [0, 1].",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "string"
+            },
+            "description": "A TikZ RGB color specification suitable for a color or fill value, not a color name."
+          }
+        ],
+        "preferred": true
+      },
+      {
+        "id": "luadraw_colors:luadraw:function:rgb:table",
+        "label": "luadraw.rgb(color)",
+        "parameters": [
+          {
+            "name": "color",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                }
+              ],
+              "allowExtra": true
+            },
+            "description": "A table whose first three values are the red, green, and blue components, normally in [0, 1].",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "string"
+            },
+            "description": "A TikZ RGB color specification suitable for a color or fill value, not a color name."
+          }
+        ],
+        "preferred": false
+      }
+    ],
+    "examples": ["g:Linecolor(luadraw.rgb(luadraw.AliceBlue))"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_colors.lua",
+        "startLine": 202,
+        "endLine": 210
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+        "startLine": 1700,
+        "endLine": 1710
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 22,
+        "endLine": 33
+      }
+    ],
+    "review": "verified"
+  }
+]

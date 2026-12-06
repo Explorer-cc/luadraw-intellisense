@@ -1,0 +1,1237 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_compile_tex:graph:method:Compiled_tex2path3d",
+      "summary": "Converts compiled outlines to 3D polylines or, where the styled conversion works, to 3D paths.",
+      "description": "Places compiled outlines on a plane defined by anchor and dir. The polyline branch supplies plain 3D points; the default branch is intended to preserve stroke styles and fill instructions. This is LuaDraw API behavior during document processing; the editor does not execute LuaDraw, TeX, or external commands.",
+      "signatures": [
+        {
+          "id": "luadraw_compile_tex:graph:method:Compiled_tex2path3d:1",
+          "label": "graph:Compiled_tex2path3d(L, options)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Compiled 2D geometry.",
+              "optional": false,
+              "nil": true
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Supply explicit anchor and dir, and polyline=true for the working conversion branch.",
+              "optional": false,
+              "nil": false,
+              "optionSet": "compile_tex.Compiled_tex2path3d"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "table"
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "With polyline=true, a list of 3D polylines. The path branch is intended to return {path, bb}. No result if L is nil and the plane options are valid."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        "g:Compiled_tex2path3d(L, {anchor=pt3d.Origin, dir={pt3d.vecJ, pt3d.vecK}, polyline=true})"
+      ],
+      "limitations": [
+        "Use a 3D graph for the 3D path workflow, despite this method being installed on the base graph class. Pass anchor and dir explicitly; the default names are unqualified globals.",
+        "The default path branch parses a whole slash-separated style as a number and uses unqualified pt and mm; in the standard environment it fails on a nonempty path list. The polyline branch avoids that code.",
+        "The documented color option is not read; Dcompiled_tex3d applies color separately."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 389,
+          "endLine": 456
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 107,
+          "endLine": 169
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 371,
+          "endLine": 386
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_compile_tex:graph:method:Dcompiled_tex",
+      "summary": "Draws a compiled TeX result in the 2D plane, anchored at a point.",
+      "description": "Draws a compiled TeX outline around an anchor; the outline can be rotated, scaled, filled, or drawn hollow. This is LuaDraw API behavior during document processing; the editor does not execute LuaDraw, TeX, or external commands.",
+      "signatures": [
+        {
+          "id": "luadraw_compile_tex:graph:method:Dcompiled_tex:1",
+          "label": "graph:Dcompiled_tex(L, anchor, options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Compiled TeX geometry.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "anchor",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Real anchor coordinate; use the second argument to select the working argument order.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "compile_tex.Dcompiled_tex"
+            }
+          ],
+          "returns": []
+        },
+        {
+          "id": "luadraw_compile_tex:graph:method:Dcompiled_tex:2",
+          "label": "graph:Dcompiled_tex(anchor, L, options?)",
+          "preferred": false,
+          "parameters": [
+            {
+              "name": "anchor",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Anchor point in the documented anchor-first form.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "L",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Compiled TeX geometry.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "compile_tex.Dcompiled_tex"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": ["g:Dcompiled_tex(L, 0, {scale=2, hollow=true})"],
+      "limitations": [
+        "The implementation calls an unqualified isComplex when the second argument is not a number. Without a user-supplied binding, use (L, realAnchor, options); the anchor-first form and complex anchors fail.",
+        "A recognized non-center position calls an unqualified composematrix and fails without a user-supplied binding."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 276,
+          "endLine": 365
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 63,
+          "endLine": 104
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_compile_tex:graph:method:Dcompiled_tex3d",
+      "summary": "Draws in 3D a compiled TeX result previously converted by g:Compiled_tex2path3d.",
+      "description": "Draws styled 3D paths with fills or strokes. An optional bounding-box path is drawn after the outlines. This is LuaDraw API behavior during document processing; the editor does not execute LuaDraw, TeX, or external commands.",
+      "signatures": [
+        {
+          "id": "luadraw_compile_tex:graph:method:Dcompiled_tex3d:1",
+          "label": "graph:Dcompiled_tex3d(L?, options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Styled {path, bb} geometry; not the plain polyline conversion result.",
+              "optional": true,
+              "nil": true
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "compile_tex.Dcompiled_tex3d"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Requires a 3D graph even though the method is installed on the base graph class. This method removes the leading style and trailing paint instruction from each path in the supplied table.",
+        "The default styled conversion has a runtime defect documented on Compiled_tex2path3d."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 458,
+          "endLine": 499
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 107,
+          "endLine": 169
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 389,
+          "endLine": 456
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_compile_tex:luadraw:function:compile_tex",
+      "summary": "During LuaDraw document processing, converts a TeX fragment to flattened EPS geometry using external tools.",
+      "description": "When run by LuaDraw, writes a temporary TeX document, invokes pdflatex, pdf2ps, and pstoedit, then reads the cached flattened EPS. This is LuaDraw API behavior during document processing; the editor does not execute LuaDraw, TeX, or external commands.",
+      "signatures": [
+        {
+          "id": "luadraw_compile_tex:luadraw:function:compile_tex:1",
+          "label": "luadraw.compile_tex(text, out?, conv_stroke?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TeX fragment used as the document body.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "out",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Output basename without a path or extension; the EPS is moved to luadraw.cachedir.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"tex2FlatPs\""
+            },
+            {
+              "name": "conv_stroke",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Turn stroked paths into filled strips.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "table"
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Centered EPS geometry {path, bb} in centimeters. Each path begins with a slash-separated width/cap/join style and ends with a paint or clip instruction. Produces no value when the EPS cannot be opened."
+            }
+          ]
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "The runtime conversion requires the tools to be installed and the TeX host to permit external commands. Without a newly generated file, reading a pre-existing cached EPS can still succeed.",
+        "The upstream manual reports Linux testing only. The runtime uses tex2FlatPs.* temporary filenames in the working directory."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 36,
+          "endLine": 61
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 39,
+          "endLine": 59
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 120,
+          "endLine": 231
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 1,
+          "endLine": 10
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_compile_tex:luadraw:function:compile_tex_default",
+      "summary": "Replaces the configuration used by luadraw.compile_tex when building and converting TeX fragments.",
+      "description": "Configures the external tool commands and TeX preamble used by compile_tex. Every omitted field is reset to its built-in default. This is LuaDraw API behavior during document processing; the editor does not execute LuaDraw, TeX, or external commands.",
+      "signatures": [
+        {
+          "id": "luadraw_compile_tex:luadraw:function:compile_tex_default:1",
+          "label": "luadraw.compile_tex_default(param?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "param",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "compile_tex.defaults"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 27,
+          "endLine": 34
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 1,
+          "endLine": 22
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_compile_tex:luadraw:function:compiled_tex2polyline",
+      "summary": "Converts a compile_tex result into plain 2D polylines (list of lists of complex numbers).",
+      "description": "Converts a compiled TeX result into plain polylines by evaluating the paths and subdividing long segments. Stroke styles and fill instructions are discarded. The input is not modified. This is LuaDraw API behavior during document processing; the editor does not execute LuaDraw, TeX, or external commands.",
+      "signatures": [
+        {
+          "id": "luadraw_compile_tex:luadraw:function:compiled_tex2polyline:1",
+          "label": "luadraw.compiled_tex2polyline(L?, scale?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Geometry returned by compile_tex or read_compiled_tex.",
+              "optional": true,
+              "nil": true
+            },
+            {
+              "name": "scale",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ],
+                    "allowExtra": true
+                  }
+                ]
+              },
+              "description": "Uniform scale or {scaleX, scaleY}.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "1"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "List of 2D polylines, or no result when L is nil."
+            }
+          ]
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 252,
+          "endLine": 274
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 80,
+          "endLine": 104
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 233,
+          "endLine": 250
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_compile_tex:luadraw:function:read_compiled_tex",
+      "summary": "Parses a flattened-PostScript EPS file (as produced by luadraw.compile_tex) into a drawable list of paths.",
+      "description": "Reads the flattened EPS produced by compile_tex, translates its path coordinates around the bounding-box center, and converts them to centimeters. This is LuaDraw API behavior during document processing; the editor does not execute LuaDraw, TeX, or external commands.",
+      "signatures": [
+        {
+          "id": "luadraw_compile_tex:luadraw:function:read_compiled_tex:1",
+          "label": "luadraw.read_compiled_tex(file?, conv_stroke?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "file",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Full filename of the flattened EPS.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "luadraw.cachedir .. \"tex2FlatPs.eps\""
+            },
+            {
+              "name": "conv_stroke",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Convert stroked paths into filled strips.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "table"
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Centered EPS geometry {path, bb} in centimeters. Each path begins with a slash-separated width/cap/join style and ends with a paint or clip instruction. Produces no value when the EPS cannot be opened."
+            }
+          ]
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "A degenerate single-point stroke with conv_stroke enabled can hit an undefined circleb helper.",
+        "Stroke-strip conversion can leave the global epsilon reduced: the strip helper attempts to restore it through the misspelled luadraw.epsion."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 120,
+          "endLine": 231
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 39,
+          "endLine": 59
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 63,
+          "endLine": 102
+        }
+      ],
+      "review": "verified"
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "compile_tex.Compiled_tex2path3d",
+      "fields": [
+        {
+          "name": "scale",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              }
+            ]
+          },
+          "description": "Uniform scale or {scaleX, scaleY}.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 389,
+              "endLine": 456
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 107,
+              "endLine": 169
+            }
+          ]
+        },
+        {
+          "name": "pos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Position relative to the anchor. An unrecognized string uses the center position.",
+          "optional": true,
+          "defaultText": "\"center\"",
+          "suggestedValues": [
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 389,
+              "endLine": 456
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 107,
+              "endLine": 169
+            }
+          ]
+        },
+        {
+          "name": "anchor",
+          "type": {
+            "kind": "ref",
+            "name": "pt3d"
+          },
+          "description": "Point on the output plane. Supply explicitly; the implementation uses an unqualified Origin for the default.",
+          "optional": true,
+          "defaultText": "Origin",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 389,
+              "endLine": 456
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 107,
+              "endLine": 169
+            }
+          ]
+        },
+        {
+          "name": "dir",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              {
+                "kind": "ref",
+                "name": "pt3d"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Writing-plane basis. Supply explicitly; the implementation uses unqualified vecJ and vecK for the default.",
+          "optional": true,
+          "defaultText": "{vecJ,vecK}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 389,
+              "endLine": 456
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 107,
+              "endLine": 169
+            }
+          ]
+        },
+        {
+          "name": "polyline",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Use true to return plain 3D polylines without stroke widths and fill instructions.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 389,
+              "endLine": 456
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 107,
+              "endLine": 169
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 389,
+          "endLine": 456
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 107,
+          "endLine": 169
+        }
+      ]
+    },
+    {
+      "id": "compile_tex.Dcompiled_tex",
+      "fields": [
+        {
+          "name": "color",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Stroke or fill color.",
+          "optional": true,
+          "defaultText": "current line color",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 276,
+              "endLine": 365
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 63,
+              "endLine": 104
+            }
+          ]
+        },
+        {
+          "name": "hollow",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Draw fill contours instead of filling the shapes.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 276,
+              "endLine": 365
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 63,
+              "endLine": 104
+            }
+          ]
+        },
+        {
+          "name": "drawbox",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Draw the outline bounding box.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 276,
+              "endLine": 365
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 63,
+              "endLine": 104
+            }
+          ]
+        },
+        {
+          "name": "draw_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ options passed to drawing commands.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 276,
+              "endLine": 365
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 63,
+              "endLine": 104
+            }
+          ]
+        },
+        {
+          "name": "scale",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "allowExtra": true
+              }
+            ]
+          },
+          "description": "Uniform scale or {scaleX, scaleY}.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 276,
+              "endLine": 365
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 63,
+              "endLine": 104
+            }
+          ]
+        },
+        {
+          "name": "pos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Position relative to the anchor. An unrecognized string uses the center position.",
+          "optional": true,
+          "defaultText": "\"center\"",
+          "suggestedValues": [
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 276,
+              "endLine": 365
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 63,
+              "endLine": 104
+            }
+          ]
+        },
+        {
+          "name": "dir",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Two direction vectors for the writing basis; they are normalized independently.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 276,
+              "endLine": 365
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 63,
+              "endLine": 104
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 276,
+          "endLine": 365
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 63,
+          "endLine": 104
+        }
+      ]
+    },
+    {
+      "id": "compile_tex.Dcompiled_tex3d",
+      "fields": [
+        {
+          "name": "color",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Stroke or fill color.",
+          "optional": true,
+          "defaultText": "current line color",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 458,
+              "endLine": 499
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 122,
+              "endLine": 129
+            }
+          ]
+        },
+        {
+          "name": "hollow",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Draw fill contours instead of filling the shapes.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 458,
+              "endLine": 499
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 122,
+              "endLine": 129
+            }
+          ]
+        },
+        {
+          "name": "drawbox",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Draw the outline bounding box.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 458,
+              "endLine": 499
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 122,
+              "endLine": 129
+            }
+          ]
+        },
+        {
+          "name": "draw_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ options passed to drawing commands.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 458,
+              "endLine": 499
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 122,
+              "endLine": 129
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 458,
+          "endLine": 499
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 122,
+          "endLine": 129
+        }
+      ]
+    },
+    {
+      "id": "compile_tex.defaults",
+      "fields": [
+        {
+          "name": "pdflatexcmd",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Command used to compile the fragment into PDF.",
+          "optional": true,
+          "defaultText": "\"pdflatex\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 21,
+              "endLine": 34
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 12,
+              "endLine": 22
+            }
+          ]
+        },
+        {
+          "name": "pstoeditcmd",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Command used to flatten PostScript into EPS.",
+          "optional": true,
+          "defaultText": "\"pstoedit\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 21,
+              "endLine": 34
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 12,
+              "endLine": 22
+            }
+          ]
+        },
+        {
+          "name": "pdf2pscmd",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Command used to convert PDF to PostScript.",
+          "optional": true,
+          "defaultText": "\"pdf2ps\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 21,
+              "endLine": 34
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 12,
+              "endLine": 22
+            }
+          ]
+        },
+        {
+          "name": "preamble",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TeX document class and preamble text.",
+          "optional": true,
+          "defaultText": "\"\\\\documentclass[12pt]{article}\\n\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 21,
+              "endLine": 34
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 12,
+              "endLine": 22
+            }
+          ]
+        },
+        {
+          "name": "usepackage",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TeX package declarations to write after the preamble.",
+          "optional": true,
+          "defaultText": "\"\\\\usepackage{amsmath,amssymb}\\n\\\\usepackage{fourier}\\n\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_compile_tex.lua",
+              "startLine": 21,
+              "endLine": 34
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+              "startLine": 12,
+              "endLine": 22
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_compile_tex.lua",
+          "startLine": 21,
+          "endLine": 34
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-compile-tex.tex",
+          "startLine": 12,
+          "endLine": 22
+        }
+      ]
+    }
+  ]
+}

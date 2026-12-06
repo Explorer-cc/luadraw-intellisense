@@ -1,0 +1,5892 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_log_axes:graph:method:Beginlogview",
+      "summary": "Enters a semi-logarithmic or log-log view: saves the current coordinate system, installs a log-scaled system (one decade = one unit), draws the log axes/grid, and enables the Dlog* drawing methods.",
+      "description": "Saves the current attributes, configures a semi-logarithmic or log-log coordinate system, and draws its axes. Each logarithmic coordinate advances by one unit per factor of ten. Pair it with Endlogview after drawing.",
+      "signatures": [
+        {
+          "id": "luadraw_log_axes:graph:method:Beginlogview:1",
+          "label": "graph:Beginlogview(type, x1, x2, y1, y2, options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "type",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Which axes use base-10 logarithms.",
+              "optional": false,
+              "nil": false,
+              "constraints": [
+                {
+                  "kind": "allowed",
+                  "effect": "no-effect",
+                  "message": "An unknown log view type prints a warning and does not draw axes.",
+                  "evidence": [
+                    {
+                      "sourceId": "luadraw-3.8",
+                      "file": "files/extensions/luadraw_log_axes.lua",
+                      "startLine": 27,
+                      "endLine": 71
+                    },
+                    {
+                      "sourceId": "luadraw-3.8",
+                      "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+                      "startLine": 13,
+                      "endLine": 21
+                    }
+                  ],
+                  "values": ["logx", "logy", "logxy"]
+                }
+              ]
+            },
+            {
+              "name": "x1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Start of the x interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "x2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "End of the x interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y1",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Start of the y interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y2",
+              "type": {
+                "kind": "number"
+              },
+              "description": "End of the y interval.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "log_axes.Beginlogview"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [
+        "g:Beginlogview(\"logx\", 1, 100, -0.2, 2.2, {nbsubdiv={3,1}, ystep=0.2, legend={\"The line $(AB)$...\", \"$y=\\\\log_{10}(x)$\"}})",
+        "g:Beginlogview(\"logxy\", 9, 100, 7e2, 1e6, {viewport={-10,-0.25,-5,4.5}, yexponent=2, xaddloglabels={100}})"
+      ],
+      "limitations": [
+        "Logarithmic axis bounds must be positive. State is stored in the extension, not independently per graph; do not interleave log views.",
+        "The options table is modified by Dlogaxes."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 27,
+          "endLine": 71
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 1,
+          "endLine": 99
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 218,
+          "endLine": 356
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_log_axes:graph:method:Dlogaxe",
+      "summary": "Draws a single logarithmic axis (\"logx\" or \"logy\") of the current log view, with decade labels, optional extra labels, exponent scaling, ticks and the log grid.",
+      "description": "Draws one logarithmic axis of the active log view, with tick labels, subdivisions, optional extra labels, and a scaled exponent legend.",
+      "signatures": [
+        {
+          "id": "luadraw_log_axes:graph:method:Dlogaxe:1",
+          "label": "graph:Dlogaxe(type, options)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "type",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Use \"logx\" or \"logy\" for a logarithmic axis initialized by Beginlogview.",
+              "optional": false,
+              "nil": false,
+              "constraints": [
+                {
+                  "kind": "allowed",
+                  "effect": "error",
+                  "message": "Type must select the x or y logarithmic axis.",
+                  "evidence": [
+                    {
+                      "sourceId": "luadraw-3.8",
+                      "file": "files/extensions/luadraw_log_axes.lua",
+                      "startLine": 96,
+                      "endLine": 216
+                    },
+                    {
+                      "sourceId": "luadraw-3.8",
+                      "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+                      "startLine": 13,
+                      "endLine": 99
+                    }
+                  ],
+                  "values": ["logx", "logy"]
+                }
+              ]
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Single-axis settings. Supply a table even when no settings need to be changed.",
+              "optional": false,
+              "nil": false,
+              "optionSet": "log_axes.Dlogaxe"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Use after Beginlogview; this method reads module-level ranges and grid settings.",
+        "When exponent is nonzero, legend must be provided because the implementation appends text to it."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 96,
+          "endLine": 216
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 13,
+          "endLine": 99
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_log_axes:graph:method:Dlogaxes",
+      "summary": "Draws the full axis frame of the current log view: the logarithmic axis/axes via Dlogaxe, the linear axis and optional linear grid for semi-log views.",
+      "description": "Redraws the current logarithmic axis or axes and, in a semi-logarithmic view, the linear axis and its grid. Beginlogview calls this automatically.",
+      "signatures": [
+        {
+          "id": "luadraw_log_axes:graph:method:Dlogaxes:1",
+          "label": "graph:Dlogaxes(options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Options table; see field documentation.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "log_axes.Dlogaxes"
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Requires a previously initialized log view. The options table is modified for the downstream axis and grid calls."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 218,
+          "endLine": 356
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 13,
+          "endLine": 99
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 27,
+          "endLine": 71
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 96,
+          "endLine": 216
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_log_axes:graph:method:Dlogdots",
+      "summary": "Draws a scatter plot (dots) on the active log grid: coordinates converted automatically, optionally clipped to the view box.",
+      "description": "Converts points to the log grid, discards samples outside the configured clip rectangle if clipping is enabled, and draws dots with the supplied marker options.",
+      "signatures": [
+        {
+          "id": "luadraw_log_axes:graph:method:Dlogdots:1",
+          "label": "graph:Dlogdots(L, mark_options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "Point, list of points, or list of point lists. Use a list even for one point when clipping is enabled.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "mark_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Extra TikZ marker options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": ["g:Dlogdots({A, B})"],
+      "limitations": [
+        "Nonpositive logarithmic coordinates are dropped. The default clipping helper expects a list and drops a single unwrapped point."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 415,
+          "endLine": 424
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 101,
+          "endLine": 111
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 359,
+          "endLine": 409
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_transformations.lua",
+          "startLine": 19,
+          "endLine": 47
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_lines.lua",
+          "startLine": 1009,
+          "endLine": 1032
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_log_axes:graph:method:Dloglabel",
+      "summary": "Places labels on the active log grid: accepts the same variadic (text, anchor, options) triplets as Dlabel and converts each anchor to grid coordinates with ld.Zlog.",
+      "description": "Converts label anchors from input data coordinates to the active log grid and passes the label groups to Dlabel.",
+      "signatures": [
+        {
+          "id": "luadraw_log_axes:graph:method:Dloglabel:1",
+          "label": "graph:Dloglabel(text, anchor, options, ...)",
+          "preferred": true,
+          "parameters": [],
+          "returns": [],
+          "repeatGroup": [
+            {
+              "name": "text",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TeX label text.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "anchor",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Point in the input data coordinates.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Label settings; pass {} to keep the defaults.",
+              "optional": false,
+              "nil": false,
+              "optionSet": "log_axes.Dloglabel"
+            }
+          ]
+        }
+      ],
+      "examples": [
+        "g:Dloglabel(\"$A$\", A, {pos=\"SE\"}, \"$B$\", B, {pos=\"NW\"})"
+      ],
+      "limitations": [
+        "Always supply a table in each options position. A nonpositive logarithmic coordinate converts to nil and can disrupt the forwarded argument groups. A trailing incomplete group is ignored."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 436,
+          "endLine": 448
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 117,
+          "endLine": 142
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 359,
+          "endLine": 370
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph.lua",
+          "startLine": 1412,
+          "endLine": 1481
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_log_axes:graph:method:Dlogline",
+      "summary": "Draws the straight line through two data points on the active log grid (coordinate conversion automatic), clipped to the view box when clipping is enabled.",
+      "description": "Draws the straight line through two converted points on the logarithmic grid. With clipping enabled it draws the segment inside the log clip box.",
+      "signatures": [
+        {
+          "id": "luadraw_log_axes:graph:method:Dlogline:1",
+          "label": "graph:Dlogline(A, B, draw_options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "First point in the input data coordinates.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Second point in the input data coordinates.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Extra TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Use only points with positive logarithmic coordinates. An invalid point converts to nil, which can raise an error when the line is clipped."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 426,
+          "endLine": 434
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 101,
+          "endLine": 111
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 359,
+          "endLine": 409
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_log_axes:graph:method:Dlogpolyline",
+      "summary": "Draws a polygonal line on the active log grid: coordinates are converted from data values via the log mapping, and the line is clipped to the view box when clipping is enabled.",
+      "description": "Converts data coordinates to log-grid coordinates and draws one or more polylines. Nonpositive logarithmic samples are removed from the converted point lists.",
+      "signatures": [
+        {
+          "id": "luadraw_log_axes:graph:method:Dlogpolyline:1",
+          "label": "graph:Dlogpolyline(L, close?, draw_options?)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "Polyline or list of polylines.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "close",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Close each component.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Extra TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": []
+        },
+        {
+          "id": "luadraw_log_axes:graph:method:Dlogpolyline:2",
+          "label": "graph:Dlogpolyline(L, draw_options)",
+          "preferred": false,
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "Polyline or list of polylines.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Extra TikZ drawing options; this shorthand does not preserve the log clip rectangle with the standard Dpolyline.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": []
+        }
+      ],
+      "examples": ["g:Dlogpolyline(L, false, \"blue\")"],
+      "limitations": [
+        "A nonpositive sample is removed rather than creating a break. Use the explicit boolean argument to keep the passed log clip rectangle with standard Dpolyline. A prior view’s clip rectangle can persist after Beginlogview(..., {clip=false})."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 411,
+          "endLine": 413
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 101,
+          "endLine": 111
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 359,
+          "endLine": 409
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_transformations.lua",
+          "startLine": 19,
+          "endLine": 47
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph.lua",
+          "startLine": 588,
+          "endLine": 619
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 27,
+          "endLine": 71
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 117,
+          "endLine": 142
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_log_axes:graph:method:Endlogview",
+      "summary": "Leaves the logarithmic view entered by Beginlogview, restoring the saved coordinate system, 2D window and drawing attributes.",
+      "description": "Restores the graph window, matrix, and drawing attributes saved by Beginlogview, and closes its drawing scope.",
+      "signatures": [
+        {
+          "id": "luadraw_log_axes:graph:method:Endlogview:1",
+          "label": "graph:Endlogview()",
+          "preferred": true,
+          "parameters": [],
+          "returns": []
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "This restores graph attributes, not the extension’s shared log conversion state."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 73,
+          "endLine": 75
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 113,
+          "endLine": 115
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph.lua",
+          "startLine": 106,
+          "endLine": 118
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 17,
+          "endLine": 24
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_log_axes:luadraw:function:Zlog",
+      "summary": "Converts a complex number (or real) to its affix in the active log grid: logarithmic coordinates become log10(v) - log10(axis minimum), linear ones are kept.",
+      "description": "Converts a point’s coordinates into the active logarithmic grid. A logarithmic coordinate v becomes log10(v) minus the log10 of the corresponding lower bound; linear coordinates are unchanged.",
+      "signatures": [
+        {
+          "id": "luadraw_log_axes:luadraw:function:Zlog:1",
+          "label": "luadraw.Zlog(z)",
+          "preferred": true,
+          "parameters": [
+            {
+              "name": "z",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Point in the input data coordinates.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Converted complex point, or no result for nonpositive logarithmic coordinates."
+            }
+          ]
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Use after setting the logarithmic axes with Beginlogview."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 359,
+          "endLine": 370
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 101,
+          "endLine": 111
+        }
+      ],
+      "review": "verified"
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "log_axes.Beginlogview",
+      "fields": [
+        {
+          "name": "viewport",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Display rectangle in the graph window, distinct from the data bounds.",
+          "optional": true,
+          "defaultText": "current 2D viewport",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "clip",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Request clipping of log drawing operations to the data bounds.",
+          "optional": true,
+          "defaultText": "true",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "defaultloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Default decade label multipliers when no axis-specific labels or short-range step supply them.",
+          "optional": true,
+          "defaultText": "{2,3,5,10}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "grid",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "boolean"
+                  },
+                  {
+                    "kind": "boolean"
+                  }
+                ],
+                "allowExtra": true
+              }
+            ]
+          },
+          "description": "Enable the vertical and horizontal grid separately. A single true enables both. Use {false,false} to disable both: bare false is replaced by the default.",
+          "optional": true,
+          "defaultText": "{true,true}",
+          "ignoredValues": [false],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "ignored",
+              "effect": "ignored",
+              "message": "A bare false grid value is replaced with {true,true}; use {false,false} to disable both grids.",
+              "evidence": [
+                {
+                  "sourceId": "luadraw-3.8",
+                  "file": "files/extensions/luadraw_log_axes.lua",
+                  "startLine": 218,
+                  "endLine": 224
+                }
+              ],
+              "values": [false]
+            }
+          ]
+        },
+        {
+          "name": "unit",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick value increment for the linear axis. An empty string uses its step, or 1 with nonempty labeltext.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "nbsubdiv",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Counts of minor subdivisions between major ticks.",
+          "optional": true,
+          "defaultText": "3 for a logarithmic axis; 0 for a linear axis",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "tickpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Fraction of the tick length on one side of each axis.",
+          "optional": true,
+          "defaultText": "{0.5,0.5}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xyticks",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick lengths for the two axes.",
+          "optional": true,
+          "defaultText": "{0.2,0.2}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xylabelsep",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Separations between axes and tick labels.",
+          "optional": true,
+          "defaultText": "{luadraw.defaultxylabelsep, luadraw.defaultxylabelsep}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "originloc",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "ref",
+                "name": "cpx"
+              }
+            ]
+          },
+          "description": "Origin point of the linear-axis ticks.",
+          "optional": true,
+          "defaultText": "lower-left grid corner",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "originnum",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Reference tick value passed to the linear axis.",
+          "optional": true,
+          "defaultText": "linear coordinate of the origin",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legend",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Legend texts for the two axes.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legendpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Relative legend positions along the two axes.",
+          "optional": true,
+          "defaultText": "{0.5,0.5}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legendsep",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Legend offsets from the axes.",
+          "optional": true,
+          "defaultText": "{-0.5,-1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legendangle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Legend rotation in degrees, or auto for the corresponding axis.",
+          "optional": true,
+          "defaultText": "{0,90}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legendstyle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Positioning styles for axis legends.",
+          "optional": true,
+          "defaultText": "{\"S\",\"N\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Sides for tick labels; use none to suppress labels on an axis.",
+          "optional": true,
+          "defaultText": "{\"bottom\",\"left\"}; {\"bottom\",\"top\"} for logxy",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelstyle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick-label positioning styles for the two axes.",
+          "optional": true,
+          "defaultText": "{\"S\",\"W\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelangle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick-label rotations in degrees.",
+          "optional": true,
+          "defaultText": "{0,0}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelcolor",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick-label colors; an empty string uses the default.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelden",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Linear-axis tick-label denominator.",
+          "optional": true,
+          "defaultText": "{1,1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labeltext",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Text added to the numerator of a linear-axis tick label.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xynode_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Shared TikZ node options for tick labels.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xnode_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ node options for x tick labels; also forwarded to the linear y labels in logx mode.",
+          "optional": true,
+          "defaultText": "xynode_options",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "ynode_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ node options for logarithmic y tick labels.",
+          "optional": true,
+          "defaultText": "xynode_options",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "use_siunitx",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "boolean"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Enable siunitx formatting per axis.",
+          "optional": true,
+          "defaultText": "{luadraw.siunitx, luadraw.siunitx}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "mylabels",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Custom linear-axis labels, alternating positions in tick steps and label text.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "gridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Primary grid line style.",
+          "optional": true,
+          "defaultText": "\"solid\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "gridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Primary grid line color.",
+          "optional": true,
+          "defaultText": "\"gray\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "gridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Primary grid width in tenths of a point.",
+          "optional": true,
+          "defaultText": "4",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "subgridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Secondary grid line style.",
+          "optional": true,
+          "defaultText": "\"solid\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "subgridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Secondary grid line color.",
+          "optional": true,
+          "defaultText": "\"lightgray\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "subgridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Secondary grid width in tenths of a point.",
+          "optional": true,
+          "defaultText": "2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xstep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick step on the x axis.",
+          "optional": true,
+          "defaultText": "1 on a linear axis; automatic on a logarithmic axis",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xdecadeloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Major tick values in the first x-axis decade; subsequent decades repeat the pattern.",
+          "optional": true,
+          "defaultText": "automatic",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xexponent",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Scale x-axis labels by 10 to the negative exponent and annotate its legend.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xaddloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Additional x-axis logarithmic tick values.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "ystep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick step on the y axis.",
+          "optional": true,
+          "defaultText": "1 on a linear axis; automatic on a logarithmic axis",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "ydecadeloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Major tick values in the first y-axis decade; subsequent decades repeat the pattern.",
+          "optional": true,
+          "defaultText": "automatic",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "yexponent",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Scale y-axis labels by 10 to the negative exponent and annotate its legend.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "yaddloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Additional y-axis logarithmic tick values.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        }
+      ],
+      "closed": false,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 27,
+          "endLine": 71
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 96,
+          "endLine": 216
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 218,
+          "endLine": 356
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 13,
+          "endLine": 99
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 370,
+          "endLine": 518
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 695,
+          "endLine": 785
+        }
+      ]
+    },
+    {
+      "id": "log_axes.Dlogaxe",
+      "fields": [
+        {
+          "name": "step",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Spacing from the minimum used to compute logarithmic subdivisions.",
+          "optional": true,
+          "defaultText": "automatic",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "nbsubdiv",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Number of minor subdivisions per major interval.",
+          "optional": true,
+          "defaultText": "3",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "decadeloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Main labels in the first decade.",
+          "optional": true,
+          "defaultText": "from the step or default decade multipliers",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "addloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Additional labeled tick values.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "tickpos",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Fraction of the tick on one side of the axis.",
+          "optional": true,
+          "defaultText": "0.5",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "xyticks",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick length.",
+          "optional": true,
+          "defaultText": "0.2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "xylabelsep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Gap between tick labels and the axis.",
+          "optional": true,
+          "defaultText": "downstream axis default",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "exponent",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Divide tick labels by 10 to this power and annotate the legend.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "legend",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Legend text; supply it (even empty) if exponent is nonzero.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "legendpos",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Legend position along the axis.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "legendstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Legend positioning style.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "legendsep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Legend offset from the axis.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "legendangle",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Legend angle in degrees or auto.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "labelpos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Side of the axis for labels.",
+          "optional": true,
+          "defaultText": "\"bottom\" for logx, \"top\" for logy",
+          "suggestedValues": ["bottom", "top", "left", "right", "none"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "labelstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Positioning style for tick labels.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "labelangle",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick-label rotation in degrees.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "labelcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Tick-label color.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "node_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ options passed to tick label nodes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        },
+        {
+          "name": "use_siunitx",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Use siunitx formatting for numeric labels.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 96,
+          "endLine": 216
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 13,
+          "endLine": 99
+        }
+      ]
+    },
+    {
+      "id": "log_axes.Dlogaxes",
+      "fields": [
+        {
+          "name": "grid",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "boolean"
+                  },
+                  {
+                    "kind": "boolean"
+                  }
+                ],
+                "allowExtra": true
+              }
+            ]
+          },
+          "description": "Enable the vertical and horizontal grid separately. A single true enables both. Use {false,false} to disable both: bare false is replaced by the default.",
+          "optional": true,
+          "defaultText": "{true,true}",
+          "ignoredValues": [false],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ],
+          "constraints": [
+            {
+              "kind": "ignored",
+              "effect": "ignored",
+              "message": "A bare false grid value is replaced with {true,true}; use {false,false} to disable both grids.",
+              "evidence": [
+                {
+                  "sourceId": "luadraw-3.8",
+                  "file": "files/extensions/luadraw_log_axes.lua",
+                  "startLine": 218,
+                  "endLine": 224
+                }
+              ],
+              "values": [false]
+            }
+          ]
+        },
+        {
+          "name": "unit",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick value increment for the linear axis. An empty string uses its step, or 1 with nonempty labeltext.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "nbsubdiv",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Counts of minor subdivisions between major ticks.",
+          "optional": true,
+          "defaultText": "3 for a logarithmic axis; 0 for a linear axis",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "tickpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Fraction of the tick length on one side of each axis.",
+          "optional": true,
+          "defaultText": "{0.5,0.5}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xyticks",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick lengths for the two axes.",
+          "optional": true,
+          "defaultText": "{0.2,0.2}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xylabelsep",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Separations between axes and tick labels.",
+          "optional": true,
+          "defaultText": "{luadraw.defaultxylabelsep, luadraw.defaultxylabelsep}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "originloc",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "ref",
+                "name": "cpx"
+              }
+            ]
+          },
+          "description": "Origin point of the linear-axis ticks.",
+          "optional": true,
+          "defaultText": "lower-left grid corner",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "originnum",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Reference tick value passed to the linear axis.",
+          "optional": true,
+          "defaultText": "linear coordinate of the origin",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legend",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Legend texts for the two axes.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legendpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Relative legend positions along the two axes.",
+          "optional": true,
+          "defaultText": "{0.5,0.5}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legendsep",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Legend offsets from the axes.",
+          "optional": true,
+          "defaultText": "{-0.5,-1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legendangle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Legend rotation in degrees, or auto for the corresponding axis.",
+          "optional": true,
+          "defaultText": "{0,90}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "legendstyle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Positioning styles for axis legends.",
+          "optional": true,
+          "defaultText": "{\"S\",\"N\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Sides for tick labels; use none to suppress labels on an axis.",
+          "optional": true,
+          "defaultText": "{\"bottom\",\"left\"}; {\"bottom\",\"top\"} for logxy",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelstyle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick-label positioning styles for the two axes.",
+          "optional": true,
+          "defaultText": "{\"S\",\"W\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelangle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick-label rotations in degrees.",
+          "optional": true,
+          "defaultText": "{0,0}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelcolor",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Tick-label colors; an empty string uses the default.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labelden",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Linear-axis tick-label denominator.",
+          "optional": true,
+          "defaultText": "{1,1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "labeltext",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Text added to the numerator of a linear-axis tick label.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xynode_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Shared TikZ node options for tick labels.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xnode_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ node options for x tick labels; also forwarded to the linear y labels in logx mode.",
+          "optional": true,
+          "defaultText": "xynode_options",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "ynode_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ node options for logarithmic y tick labels.",
+          "optional": true,
+          "defaultText": "xynode_options",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "use_siunitx",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "boolean"
+              }
+            ],
+            "allowExtra": true
+          },
+          "description": "Enable siunitx formatting per axis.",
+          "optional": true,
+          "defaultText": "{luadraw.siunitx, luadraw.siunitx}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "mylabels",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Custom linear-axis labels, alternating positions in tick steps and label text.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "gridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Primary grid line style.",
+          "optional": true,
+          "defaultText": "\"solid\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "gridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Primary grid line color.",
+          "optional": true,
+          "defaultText": "\"gray\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "gridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Primary grid width in tenths of a point.",
+          "optional": true,
+          "defaultText": "4",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "subgridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Secondary grid line style.",
+          "optional": true,
+          "defaultText": "\"solid\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "subgridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Secondary grid line color.",
+          "optional": true,
+          "defaultText": "\"lightgray\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "subgridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Secondary grid width in tenths of a point.",
+          "optional": true,
+          "defaultText": "2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xstep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick step on the x axis.",
+          "optional": true,
+          "defaultText": "1 on a linear axis; automatic on a logarithmic axis",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xdecadeloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Major tick values in the first x-axis decade; subsequent decades repeat the pattern.",
+          "optional": true,
+          "defaultText": "automatic",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xexponent",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Scale x-axis labels by 10 to the negative exponent and annotate its legend.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "xaddloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Additional x-axis logarithmic tick values.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "ystep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick step on the y axis.",
+          "optional": true,
+          "defaultText": "1 on a linear axis; automatic on a logarithmic axis",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "ydecadeloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Major tick values in the first y-axis decade; subsequent decades repeat the pattern.",
+          "optional": true,
+          "defaultText": "automatic",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "yexponent",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Scale y-axis labels by 10 to the negative exponent and annotate its legend.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        },
+        {
+          "name": "yaddloglabels",
+          "type": {
+            "kind": "array",
+            "element": {
+              "kind": "number"
+            }
+          },
+          "description": "Additional y-axis logarithmic tick values.",
+          "optional": true,
+          "defaultText": "nil",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 27,
+              "endLine": 71
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 96,
+              "endLine": 216
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 218,
+              "endLine": 356
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 13,
+              "endLine": 99
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            }
+          ]
+        }
+      ],
+      "closed": false,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 27,
+          "endLine": 71
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 96,
+          "endLine": 216
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 218,
+          "endLine": 356
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 13,
+          "endLine": 99
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 370,
+          "endLine": 518
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 695,
+          "endLine": 785
+        }
+      ]
+    },
+    {
+      "id": "log_axes.Dloglabel",
+      "fields": [
+        {
+          "name": "pos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Label placement relative to the anchor.",
+          "optional": true,
+          "defaultText": "current or preceding label placement",
+          "suggestedValues": [
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 436,
+              "endLine": 448
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 359,
+              "endLine": 370
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph.lua",
+              "startLine": 1412,
+              "endLine": 1481
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 117,
+              "endLine": 142
+            }
+          ]
+        },
+        {
+          "name": "dist",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Distance in centimeters from the anchor.",
+          "optional": true,
+          "defaultText": "0 or preceding label distance",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 436,
+              "endLine": 448
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 359,
+              "endLine": 370
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph.lua",
+              "startLine": 1412,
+              "endLine": 1481
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 117,
+              "endLine": 142
+            }
+          ]
+        },
+        {
+          "name": "dir",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ],
+                "optionalTail": 2,
+                "allowExtra": true
+              }
+            ]
+          },
+          "description": "Writing direction, or basis directions and optional displacement.",
+          "optional": true,
+          "defaultText": "current or preceding label direction",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 436,
+              "endLine": 448
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 359,
+              "endLine": 370
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph.lua",
+              "startLine": 1412,
+              "endLine": 1481
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 117,
+              "endLine": 142
+            }
+          ]
+        },
+        {
+          "name": "node_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ node options.",
+          "optional": true,
+          "defaultText": "empty or preceding label options",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 436,
+              "endLine": 448
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_log_axes.lua",
+              "startLine": 359,
+              "endLine": 370
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph.lua",
+              "startLine": 1412,
+              "endLine": 1481
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+              "startLine": 117,
+              "endLine": 142
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 436,
+          "endLine": 448
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_log_axes.lua",
+          "startLine": 359,
+          "endLine": 370
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph.lua",
+          "startLine": 1412,
+          "endLine": 1481
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
+          "startLine": 117,
+          "endLine": 142
+        }
+      ]
+    }
+  ]
+}

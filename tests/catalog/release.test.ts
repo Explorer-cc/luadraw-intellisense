@@ -1,18 +1,22 @@
 import {
   cpSync,
+  existsSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { unzipSync } from "fflate";
 import { describe, expect, it } from "vitest";
 import {
   generateCatalog,
   generateInventory,
   validateCatalog,
 } from "../../tools/catalog/pipeline";
+import { pinSources, Sources } from "../../tools/catalog/sources";
 
 const generated = "src/generated/api-catalog.json";
 const review = "catalog/curated/runtime-lualibs-2.76.json";
@@ -51,9 +55,43 @@ describe("offline catalogue release", () => {
     });
   });
 
+  it("pins the official source bytes but writes nothing for a mixed-version manual", () => {
+    const root = mkdtempSync(join(tmpdir(), "luadraw-pin-"));
+    try {
+      const upstream = join(root, "upstream");
+      const output = join(root, "catalog", "sources");
+      const archive = "luadraw-3.8-input.zip";
+      const bytes = readFileSync(join("catalog/sources", archive));
+      for (const [name, content] of Object.entries(unzipSync(bytes))) {
+        const file = join(upstream, name);
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, content);
+      }
+      mkdirSync(output, { recursive: true });
+      for (const name of ["lua53-manual.html", "lualibs-2.76.zip"])
+        cpSync(join("catalog/sources", name), join(output, name));
+
+      const manual = join(upstream, "doc/src/luadraw-doc-en.tex");
+      const original = readFileSync(manual);
+      writeFileSync(manual, "% LuaDraw 3.7 manual\n");
+      expect(() => pinSources(root, upstream)).toThrow(/sha256/i);
+      expect(existsSync(join(output, archive))).toBe(false);
+      expect(existsSync(join(root, "catalog/baseline.json"))).toBe(false);
+
+      writeFileSync(manual, original);
+      pinSources(root, upstream);
+      expect(readFileSync(join(output, archive)).equals(bytes)).toBe(true);
+      expect(readFileSync(join(root, "catalog/baseline.json"), "utf8")).toBe(
+        readFileSync("catalog/baseline.json", "utf8"),
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("rejects archive drift before extracting declarations", () => {
     isolated((root) => {
-      const archive = join(root, "catalog/sources/luadraw-3.7-input.zip");
+      const archive = join(root, "catalog/sources/luadraw-3.8-input.zip");
       const bytes = readFileSync(archive);
       const first = bytes[0];
       if (first === undefined) throw new Error("Empty test archive");
@@ -61,6 +99,18 @@ describe("offline catalogue release", () => {
       writeFileSync(archive, bytes);
       expect(() => generateInventory(root)).toThrow(/SHA-256 mismatch/);
     });
+  });
+
+  it("rejects evidence that points only to blank manual lines", () => {
+    const sources = new Sources(".");
+    expect(() =>
+      sources.verify({
+        sourceId: "luadraw-3.8",
+        file: "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        startLine: 6,
+        endLine: 6,
+      }),
+    ).toThrow(/Blank source evidence/);
   });
 
   it("rejects duplicate and pending records instead of shadowing or omitting them", () => {

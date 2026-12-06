@@ -1,0 +1,1950 @@
+[
+  {
+    "id": "luadraw_mol:CPK:field:Ag",
+    "summary": "Silver atom preset: lightgray, scale 1.35.",
+    "description": "Using \"Ag\" as the color argument to mol.addAtom selects \"lightgray\" and a radius of 1.35 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 59,
+        "endLine": 59
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Al",
+    "summary": "Aluminium atom preset: gray!70, scale 1.25.",
+    "description": "Using \"Al\" as the color argument to mol.addAtom selects \"gray!70\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 50,
+        "endLine": 50
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Ar",
+    "summary": "Argon atom preset: cyan!70, scale 1.10.",
+    "description": "Using \"Ar\" as the color argument to mol.addAtom selects \"cyan!70\" and a radius of 1.10 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 37,
+        "endLine": 37
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:As",
+    "summary": "Arsenic atom preset: violet!80!brown, scale 1.25.",
+    "description": "Using \"As\" as the color argument to mol.addAtom selects \"violet!80!brown\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 29,
+        "endLine": 29
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Au",
+    "summary": "Gold atom preset: yellow!80!brown, scale 1.35.",
+    "description": "Using \"Au\" as the color argument to mol.addAtom selects \"yellow!80!brown\" and a radius of 1.35 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 60,
+        "endLine": 60
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:B",
+    "summary": "Boron atom preset: pink!80!orange, scale 0.90.",
+    "description": "Using \"B\" as the color argument to mol.addAtom selects \"pink!80!orange\" and a radius of 0.90 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 20,
+        "endLine": 20
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Ba",
+    "summary": "Barium atom preset: green!50!black, scale 1.60.",
+    "description": "Using \"Ba\" as the color argument to mol.addAtom selects \"green!50!black\" and a radius of 1.60 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 47,
+        "endLine": 47
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Br",
+    "summary": "Bromine atom preset: brown, scale 1.25.",
+    "description": "Using \"Br\" as the color argument to mol.addAtom selects \"brown\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 31,
+        "endLine": 31
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:C",
+    "summary": "Carbon atom preset: darkgray, scale 1.00.",
+    "description": "Using \"C\" as the color argument to mol.addAtom selects \"darkgray\" and a radius of 1.00 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 21,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Ca",
+    "summary": "Calcium atom preset: green!70!gray, scale 1.45.",
+    "description": "Using \"Ca\" as the color argument to mol.addAtom selects \"green!70!gray\" and a radius of 1.45 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 46,
+        "endLine": 46
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Cl",
+    "summary": "Chlorine atom preset: green, scale 1.15.",
+    "description": "Using \"Cl\" as the color argument to mol.addAtom selects \"green\" and a radius of 1.15 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 28,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Co",
+    "summary": "Cobalt atom preset: blue!70!pink, scale 1.25.",
+    "description": "Using \"Co\" as the color argument to mol.addAtom selects \"blue!70!pink\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 55,
+        "endLine": 55
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Cr",
+    "summary": "Chromium atom preset: gray!60!blue, scale 1.25.",
+    "description": "Using \"Cr\" as the color argument to mol.addAtom selects \"gray!60!blue\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 52,
+        "endLine": 52
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Cu",
+    "summary": "Copper atom preset: brown!80!orange, scale 1.25.",
+    "description": "Using \"Cu\" as the color argument to mol.addAtom selects \"brown!80!orange\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 57,
+        "endLine": 57
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:F",
+    "summary": "Fluorine atom preset: green!70, scale 0.85.",
+    "description": "Using \"F\" as the color argument to mol.addAtom selects \"green!70\" and a radius of 0.85 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 24,
+        "endLine": 24
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Fe",
+    "summary": "Iron atom preset: orange!70!black, scale 1.30.",
+    "description": "Using \"Fe\" as the color argument to mol.addAtom selects \"orange!70!black\" and a radius of 1.30 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 54,
+        "endLine": 54
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:H",
+    "summary": "Hydrogen atom preset: white, scale 0.60.",
+    "description": "Using \"H\" as the color argument to mol.addAtom selects \"white\" and a radius of 0.60 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:He",
+    "summary": "Helium atom preset: cyan!30, scale 0.70.",
+    "description": "Using \"He\" as the color argument to mol.addAtom selects \"cyan!30\" and a radius of 0.70 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 35,
+        "endLine": 35
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Hg",
+    "summary": "Mercury atom preset: gray!60, scale 1.40.",
+    "description": "Using \"Hg\" as the color argument to mol.addAtom selects \"gray!60\" and a radius of 1.40 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 61,
+        "endLine": 61
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:I",
+    "summary": "Iodine atom preset: purple, scale 1.40.",
+    "description": "Using \"I\" as the color argument to mol.addAtom selects \"purple\" and a radius of 1.40 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 32,
+        "endLine": 32
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:K",
+    "summary": "Potassium atom preset: violet!80!blue, scale 1.55.",
+    "description": "Using \"K\" as the color argument to mol.addAtom selects \"violet!80!blue\" and a radius of 1.55 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 44,
+        "endLine": 44
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Kr",
+    "summary": "Krypton atom preset: cyan!80!blue, scale 1.25.",
+    "description": "Using \"Kr\" as the color argument to mol.addAtom selects \"cyan!80!blue\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 38,
+        "endLine": 38
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Li",
+    "summary": "Lithium atom preset: violet!70, scale 1.25.",
+    "description": "Using \"Li\" as the color argument to mol.addAtom selects \"violet!70\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 42,
+        "endLine": 42
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Mg",
+    "summary": "Magnesium atom preset: green!60!black, scale 1.25.",
+    "description": "Using \"Mg\" as the color argument to mol.addAtom selects \"green!60!black\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 45,
+        "endLine": 45
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Mn",
+    "summary": "Manganese atom preset: purple!70!gray, scale 1.25.",
+    "description": "Using \"Mn\" as the color argument to mol.addAtom selects \"purple!70!gray\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 53,
+        "endLine": 53
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:N",
+    "summary": "Nitrogen atom preset: blue, scale 0.95.",
+    "description": "Using \"N\" as the color argument to mol.addAtom selects \"blue\" and a radius of 0.95 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 22,
+        "endLine": 22
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Na",
+    "summary": "Sodium atom preset: violet, scale 1.35.",
+    "description": "Using \"Na\" as the color argument to mol.addAtom selects \"violet\" and a radius of 1.35 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 43,
+        "endLine": 43
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Ne",
+    "summary": "Neon atom preset: cyan!50, scale 0.85.",
+    "description": "Using \"Ne\" as the color argument to mol.addAtom selects \"cyan!50\" and a radius of 0.85 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 36,
+        "endLine": 36
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Ni",
+    "summary": "Nickel atom preset: green!60!gray, scale 1.25.",
+    "description": "Using \"Ni\" as the color argument to mol.addAtom selects \"green!60!gray\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 56,
+        "endLine": 56
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:O",
+    "summary": "Oxygen atom preset: red, scale 0.92.",
+    "description": "Using \"O\" as the color argument to mol.addAtom selects \"red\" and a radius of 0.92 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 23,
+        "endLine": 23
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:P",
+    "summary": "Phosphorus atom preset: orange, scale 1.15.",
+    "description": "Using \"P\" as the color argument to mol.addAtom selects \"orange\" and a radius of 1.15 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 26,
+        "endLine": 26
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Pb",
+    "summary": "Lead atom preset: darkgray!80!black, scale 1.45.",
+    "description": "Using \"Pb\" as the color argument to mol.addAtom selects \"darkgray!80!black\" and a radius of 1.45 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 62,
+        "endLine": 62
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:S",
+    "summary": "Sulfur atom preset: yellow!90!orange, scale 1.20.",
+    "description": "Using \"S\" as the color argument to mol.addAtom selects \"yellow!90!orange\" and a radius of 1.20 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 27,
+        "endLine": 27
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Se",
+    "summary": "Selenium atom preset: orange!80!yellow, scale 1.25.",
+    "description": "Using \"Se\" as the color argument to mol.addAtom selects \"orange!80!yellow\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 30,
+        "endLine": 30
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Si",
+    "summary": "Silicon atom preset: yellow!60!brown, scale 1.25.",
+    "description": "Using \"Si\" as the color argument to mol.addAtom selects \"yellow!60!brown\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 25,
+        "endLine": 25
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Ti",
+    "summary": "Titanium atom preset: gray!80, scale 1.30.",
+    "description": "Using \"Ti\" as the color argument to mol.addAtom selects \"gray!80\" and a radius of 1.30 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 51,
+        "endLine": 51
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Xe",
+    "summary": "Xenon atom preset: cyan!60!blue, scale 1.40.",
+    "description": "Using \"Xe\" as the color argument to mol.addAtom selects \"cyan!60!blue\" and a radius of 1.40 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 39,
+        "endLine": 39
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPK:field:Zn",
+    "summary": "Zinc atom preset: gray!70!blue, scale 1.25.",
+    "description": "Using \"Zn\" as the color argument to mol.addAtom selects \"gray!70!blue\" and a radius of 1.25 × mol.R, unless a radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 58,
+        "endLine": 58
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPKElement"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPKElement:field:color",
+    "summary": "Default xcolor expression for this element.",
+    "description": "mol.addAtom stores this color on new atoms when called with the entry’s element symbol.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 49,
+        "endLine": 53
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "string"
+    }
+  },
+  {
+    "id": "luadraw_mol:CPKElement:field:scale",
+    "summary": "Atom radius as a fraction of the reference radius.",
+    "description": "mol.addAtom multiplies mol.R by this value unless an explicit atom radius is supplied.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 49,
+        "endLine": 53
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_mol:graph3d:method:Dmol",
+    "summary": "Draw a ball-and-stick molecule with TikZ.",
+    "description": "Sort the object list in place by observer distance, then draw shaded spheres for atoms and outlined shaded cylinders for bonds. Depending on the view, small seams can be visible at sphere–cylinder joints.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:Dmol(Mol)",
+        "parameters": [
+          {
+            "name": "Mol",
+            "type": {
+              "kind": "ref",
+              "name": "mol"
+            },
+            "description": "Molecule created by g:newMol.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [],
+        "preferred": true
+      }
+    ],
+    "examples": ["g:Dmol(mol)"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 189,
+        "endLine": 230
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 44,
+        "endLine": 44
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_mol:graph3d:method:Dmol_pov",
+    "summary": "Render a ball-and-stick molecule with POV-Ray.",
+    "description": "Load luadraw_povray when called, start a scene with the supplied Pov_new settings, add spheres and cylinders, execute the renderer and display its raster image.",
+    "requiresOnCall": "luadraw_povray",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:Dmol_pov(Mol, options)",
+        "parameters": [
+          {
+            "name": "Mol",
+            "type": {
+              "kind": "ref",
+              "name": "mol"
+            },
+            "description": "Molecule created by g:newMol.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "options",
+            "type": {
+              "kind": "table"
+            },
+            "description": "Scene settings forwarded to g:Pov_new.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "{}",
+            "optionSet": "luadraw_povray.settings"
+          }
+        ],
+        "returns": [],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Requires working POV-Ray, shell-escape permission, and orthographic projection."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 232,
+        "endLine": 246
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 46,
+        "endLine": 46
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_mol:graph3d:method:newMol",
+    "summary": "Create an empty ball-and-stick molecule.",
+    "description": "Return a fresh table containing the atom and bond radii, an object list, and two functions bound to that list. Call mol.addAtom and mol.addBond with a dot, not a colon. Drawing the molecule is a separate graph operation. Enable the LuaDraw package option [3d] before requiring luadraw_mol: the extension accesses ld.pt3d and installs methods on ld.graph3d at load time.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:newMol(R1, r1)",
+        "parameters": [
+          {
+            "name": "R1",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Reference atom radius (carbon in the CPK convention).",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "r1",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Default radius for a single bond.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "ref",
+              "name": "mol"
+            },
+            "description": "New molecule to populate and pass to g:Dmol or g:Dmol_pov."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": ["local mol = g:newMol(0.65, 0.18)"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 65,
+        "endLine": 187
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 7,
+        "endLine": 24
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 12,
+        "endLine": 14
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 65,
+        "endLine": 65
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw.sty",
+        "startLine": 187,
+        "endLine": 191
+      }
+    ],
+    "review": "verified",
+    "returnBehavior": {
+      "kind": "fresh"
+    }
+  },
+  {
+    "id": "luadraw_mol:luadraw:constant:CPK",
+    "summary": "Look up atom colors and relative radii by element symbol.",
+    "description": "The 38 predefined entries hold an xcolor string and a scale relative to the molecule’s reference radius (carbon = 1). The table is mutable: replace an entry or add a new symbol before adding atoms. Enable the LuaDraw package option [3d] before requiring luadraw_mol: the extension accesses ld.pt3d and installs methods on ld.graph3d at load time.",
+    "signatures": [],
+    "examples": ["ld.CPK[\"U\"] = {color = \"green!50!black\", scale = 1.50}"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 17,
+        "endLine": 63
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 49,
+        "endLine": 53
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 12,
+        "endLine": 14
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 65,
+        "endLine": 65
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw.sty",
+        "startLine": 187,
+        "endLine": 191
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "CPK"
+    }
+  },
+  {
+    "id": "luadraw_mol:mol:field:R",
+    "summary": "Reference radius for subsequently added atoms.",
+    "description": "Initialized from R1. A CPK entry scales this radius; atoms added with a literal color use it unscaled unless given an explicit radius.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 67,
+        "endLine": 67
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 8,
+        "endLine": 12
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 77
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_mol:mol:field:objects",
+    "summary": "Drawing records accumulated for atoms and bonds.",
+    "description": "addAtom and addBond append sphere and cylinder records; g:Dmol sorts this list in place by observer distance. Use the molecule functions to populate it rather than building records by hand.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 68,
+        "endLine": 68
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 75,
+        "endLine": 78
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 151,
+        "endLine": 180
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 219,
+        "endLine": 229
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "array",
+      "element": {
+        "kind": "union",
+        "types": [
+          {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "boolean"
+              }
+            ]
+          },
+          {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "luadraw_mol:mol:field:r",
+    "summary": "Default radius for subsequently added bonds.",
+    "description": "Initialized from r1. An explicit radius in mol.addBond takes precedence. Multiple bonds use narrower strands derived from that radius.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 67,
+        "endLine": 67
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 28,
+        "endLine": 32
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 91,
+        "endLine": 94
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 113,
+        "endLine": 138
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_mol:mol:function:addAtom",
+    "summary": "Add atoms at one or more positions.",
+    "description": "Append one sphere at each supplied center. A CPK symbol supplies both its color and its relative radius. A literal xcolor expression uses the unscaled reference radius; an explicit r overrides either choice.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "mol.addAtom(list, color, r)",
+        "parameters": [
+          {
+            "name": "list",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                }
+              ]
+            },
+            "description": "Atom center or list of centers.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "color",
+            "type": {
+              "kind": "string"
+            },
+            "description": "Case-sensitive CPK symbol or literal xcolor expression.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "r",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Explicit atom radius.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "mol.R × CPK scale, or mol.R"
+          }
+        ],
+        "returns": [],
+        "preferred": true
+      }
+    ],
+    "examples": ["mol.addAtom({C1, C2}, \"C\")"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 70,
+        "endLine": 79
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 15,
+        "endLine": 21
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_mol:mol:function:addBond",
+    "summary": "Connect atom positions with single, double, or triple bonds.",
+    "description": "Add one bond per endpoint pair. Add the atoms first: their positions determine trimming and their colors determine the two halves of an uncolored bond. If a matching atom is absent, the endpoint uses gray and the reference atom radius.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "mol.addBond(list, color, r, n, v, style)",
+        "parameters": [
+          {
+            "name": "list",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  ]
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "description": "Pair of distinct 3D endpoints, or list of such pairs.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "color",
+            "type": {
+              "kind": "string"
+            },
+            "description": "Optional uniform xcolor expression; omit to inherit endpoint colors.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "endpoint colors"
+          },
+          {
+            "name": "r",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Base bond radius before adjusting for multiplicity.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "mol.r"
+          },
+          {
+            "name": "n",
+            "type": {
+              "kind": "union",
+              "types": [{ "kind": "number" }, { "kind": "boolean" }]
+            },
+            "description": "Bond multiplicity: 1, 2, or 3. A false or nil value selects a single bond.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "1",
+            "constraints": [
+              {
+                "kind": "allowed",
+                "values": [1, 2, 3, false],
+                "effect": "error",
+                "message": "Use multiplicity 1, 2, or 3, or pass false or nil for a single bond.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/extensions/luadraw_mol.lua",
+                    "startLine": 93,
+                    "endLine": 143
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "v",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Normal to the plane of a double bond; also orients the offsets of a triple bond.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "automatic"
+          },
+          {
+            "name": "style",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "boolean"
+                },
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "number"
+                }
+              ]
+            },
+            "description": "Use true or \"dashed\" for five dashes, or \"dotted\" for five beads. Use \"dashed:N\", \"dotted:N\", or a numeric dash count to set the number of pieces.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "continuous"
+          }
+        ],
+        "returns": [],
+        "preferred": true
+      }
+    ],
+    "examples": ["mol.addBond({C1, C2}, nil, nil, 2)"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_mol.lua",
+        "startLine": 81,
+        "endLine": 184
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+        "startLine": 24,
+        "endLine": 42
+      }
+    ],
+    "review": "verified"
+  }
+]

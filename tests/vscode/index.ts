@@ -4,6 +4,7 @@ import { cpus } from "node:os";
 import path from "node:path";
 import * as vscode from "vscode";
 import {
+  extensionCallContracts,
   interaction,
   missingExtension,
   navigation,
@@ -88,6 +89,10 @@ export async function run(): Promise<void> {
     await runCase(
       "missing extension error and definition exclusion",
       missingExtension,
+    );
+    await runCase(
+      "molecule calls and variadic output signatures",
+      extensionCallContracts,
     );
     await runCase("two-document debouncing and close/reopen", lifecycle);
     await runCase("out-of-environment and .lua exclusion", unsupported);

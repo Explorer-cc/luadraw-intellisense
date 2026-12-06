@@ -2,9 +2,11 @@
 
 [English](README.md) · 简体中文
 
-为 Windows 桌面 VS Code 提供 LuaDraw 3.7 补全、英文悬停、签名帮助、静态诊断和方法定义跳转。只分析当前文档里的 `luadraw` 和 `luadraw*` 环境，不执行 Lua 或 TeX，不扫描工作区，也不修改加载语句。
+为 Windows 桌面 VS Code 提供 LuaDraw 3.8 补全、英文悬停、签名帮助、静态诊断和方法定义跳转。只分析当前文档里的 `luadraw` 和 `luadraw*` 环境，不执行 Lua 或 TeX，不扫描工作区，也不修改加载语句。
 
 ![VS Code 在 LaTeX 文档内显示 g:Dpolyline 的英文说明与调用签名](docs/images/dpolyline-hover.png)
+
+3.8 接口目录新增双曲几何模块 `luadraw_hyperbolicg` 和球棍分子模型模块 `luadraw_mol`。加载 `require "luadraw_hyperbolicg"` 后，可以在图对象上调用 `g:Dhg_line(A, B)`。绘制分子时，先用 `\usepackage[3d]{luadraw}` 启用三维支持，再加载 `luadraw_mol`，即可在三维图对象上调用 `g:newMol(R, r)`。
 
 ## 使用
 
@@ -30,6 +32,8 @@ g:Dpolyline({0, 1, 2}, "red")
 
 在 `Dpolyline` 上按 **F12** 或 **Ctrl+单击**，可跳到本机 LuaDraw 源码里的方法声明。`require "luadraw_decorations"` 之前跳到核心方法，加载之后跳到扩展方法；如果加载取决于未知条件，VS Code 会列出两个可能的定义。跳转需要受信任的工作区、`PATH` 中的 `kpsewhich`，以及本地 `.lua` 文件中对应的声明。悬停等其他功能不受这些条件限制。
 
+`kpsewhich` 程序和 Lua 源文件都必须位于所有已打开的工作区文件夹之外。如果 TeX 文档已保存，还会排除文档所在目录及其子目录。即使在终端用 `kpsewhich` 找到了文件，插件也不会跳到这些目录中。
+
 在设置里搜索 `luadrawLsp`，可分别开关补全、悬停和签名帮助。诊断也有三个独立开关；要关闭全部诊断，需同时关闭以下三项：
 
 - `diagnosticsEnabled`：只控制 Lua 语法错误（Error），不是总开关。
@@ -44,4 +48,4 @@ g:Dpolyline({0, 1, 2}, "red")
 
 ## 许可证
 
-本项目原创扩展代码采用 [MIT 许可证](LICENSE)。源自 LuaDraw 3.7 源码和手册的接口资料采用 LPPL 1.3c 或更高版本。其他第三方材料遵循各自的许可证，详见 [NOTICE](NOTICE)。
+本项目原创扩展代码采用 [MIT 许可证](LICENSE)。源自 LuaDraw 3.8 源码和手册的接口资料采用 LPPL 1.3c 或更高版本。其他第三方材料遵循各自的许可证，详见 [NOTICE](NOTICE)。

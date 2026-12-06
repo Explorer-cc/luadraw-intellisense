@@ -1,10 +1,10 @@
 {
-  "archive": "luadraw-3.7-input.zip",
-  "sha256": "4f3464e216425aac60e17b7193c20036dffb154a74daf66423627de4ec184c65",
+  "archive": "luadraw-3.8-input.zip",
+  "sha256": "15e616324a5f0e655f1a9f8a694406d9e74f1a18daa399ef97f945ca98431f6a",
   "files": [
     {
       "path": "README.md",
-      "sha256": "955b117cbb9754c089702a64d93910a15d173bc5652f0ef48ff4e5141b14b6a9"
+      "sha256": "9e084a1d846c6d035e43b99b8af2a6f4e90e9e82efafc78ca75a573b76a86f20"
     },
     {
       "path": "doc/src/body-en/luadraw-doc-en-Appendices.tex",
@@ -28,15 +28,23 @@
     },
     {
       "path": "doc/src/body-en/luadraw-doc-en-Ext-fields.tex",
-      "sha256": "f6004c2cbe511b9b081f59367122ede3dad898b11ba384b302af7fd998417635"
+      "sha256": "dbeaf7fb0a64868ad26f20890bec0d7042774b642f6fdb94ce4279f15d4eff88"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+      "sha256": "830386bdbc3dd59c21ee2cf8404624db40f800bc1fc2ca9e4c9bbe7f3952c5bc"
     },
     {
       "path": "doc/src/body-en/luadraw-doc-en-Ext-linprog.tex",
-      "sha256": "0b4ce935ca67fc6521fdb9bb5e5159dcb520ef5e517acf1a33a91ab3b3eb790f"
+      "sha256": "6b65529023835d361b7bf18d38ecba67ca4032155a7ec90417d2245654ea5b35"
     },
     {
       "path": "doc/src/body-en/luadraw-doc-en-Ext-log-axes.tex",
       "sha256": "a1608cb8321213746199fecb610f3d9188e9da9dcdcad1214d3d89275a223937"
+    },
+    {
+      "path": "doc/src/body-en/luadraw-doc-en-Ext-mol.tex",
+      "sha256": "856d7119601927ac5c3cfecb8c5ea1facddde34a50959ce6e603e83391979250"
     },
     {
       "path": "doc/src/body-en/luadraw-doc-en-Ext-palettes.tex",
@@ -60,15 +68,15 @@
     },
     {
       "path": "doc/src/body-en/luadraw-doc-en-Ext-spherical.tex",
-      "sha256": "6168b04eacf9817118cac0c831d43f1ff59791815469b1b9b8a1a1298a0a62bc"
+      "sha256": "97203c6b820140cb5e8e2c31ba2a8a7ecff5a3a94f6108922036b99b22090112"
     },
     {
       "path": "doc/src/body-en/luadraw-doc-en-Extensions.tex",
-      "sha256": "d668457b0d6ecc062cca513aefa7b6dbcbc2df111b1b634c3b3d82fa0f7164be"
+      "sha256": "8d89a96b386085d0fe006bdfad719100520f9aa40944d8a98fffdd00e15fecff"
     },
     {
       "path": "doc/src/body-en/luadraw-doc-en-History.tex",
-      "sha256": "f438f7cb3d5a59020649274f9251566852bc32cfdc494bde406be61d4a6669d9"
+      "sha256": "47abfa851e5752d3bf967d72f9e5a47df0ed9a983c290d3f3079d327636a3182"
     },
     {
       "path": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
@@ -76,7 +84,7 @@
     },
     {
       "path": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
-      "sha256": "a6dac033fbdf4ebbe41f86633c995306e03a435949ff2f999293f58803eb27cb"
+      "sha256": "38e3666f7bf6805ea7f8204ae98f7fde953b85a1906f5e14f9d2aa99c5cfa89b"
     },
     {
       "path": "doc/src/body-en/luadraw-doc2d-en-section-3-Geometric-Constructions.tex",
@@ -96,7 +104,7 @@
     },
     {
       "path": "doc/src/body-en/luadraw-doc2d-en-section-7-Adding-Your-Own-Methods.tex",
-      "sha256": "5e03a4c0771e78bf34ec6e42c374b38a32ea687976a33ecbe42a9a78705f7342"
+      "sha256": "555e6707d898a8b4e2aa2353d248c66ff8db8ec6c7ba8f312e0f65c88a956b50"
     },
     {
       "path": "doc/src/body-en/luadraw-doc2d-en.tex",
@@ -112,15 +120,15 @@
     },
     {
       "path": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
-      "sha256": "3ad0ae2ad5a6804d0735016c866903e8f6a3abc7cf7726549f71093991c77a24"
+      "sha256": "bc3c9bc26e53e686fdfc9496326704bbf1c62f233acdb67b173617e3ab10f1fa"
     },
     {
       "path": "doc/src/body-en/luadraw-doc3d-en-section-4-Faceted-Solids.tex",
-      "sha256": "19e715ec337f0d07262f0ab9336b23794135d4752033688a81ab241d324b69dc"
+      "sha256": "59bb813bd4773f5d32e360036b9e3d13e39ac461daf91b07988a74f62e5bf0e1"
     },
     {
       "path": "doc/src/body-en/luadraw-doc3d-en-section-5-Dscene3d-Method.tex",
-      "sha256": "ef23f9bb1951b3d09273214fe4b3e07be50ef204a3df71e93485f2d5d46487a1"
+      "sha256": "0169861402dd294b06f5c7232b08a6ff87cb67e791bc773c825607de48e685e8"
     },
     {
       "path": "doc/src/body-en/luadraw-doc3d-en-section-6-Geometric-Constructions.tex",
@@ -140,149 +148,159 @@
     },
     {
       "path": "doc/src/luadraw-doc-en.tex",
-      "sha256": "825b4ce63bbb1335ae95aecc2ac84c7dbbf5eb08a3231395cfe791d0274d5664"
+      "sha256": "9ecb076a5c8deb9928bf35da9e40187eb454978b8eb91d6ee91465508f3219de"
     },
     {
       "path": "files/extensions/luadraw_coils_chains.lua",
-      "sha256": "9d4c145040b0319423d6978181528805590214067227719bbf4d7cf94ee5de84"
+      "sha256": "9afe2a09c5c93c69bcc3bd1d1d40475fd39fda170a34b76e82aeee40c4e5a911"
     },
     {
       "path": "files/extensions/luadraw_compile_tex.lua",
-      "sha256": "b7bf994b044102df71905b36fd79c7a22db084e6b9203aa5369014af9714c3d8"
+      "sha256": "b39ffc9685b65b13d088ff26028634f9e7706e35a5e4067a906b1bc1de5d37ed"
     },
     {
       "path": "files/extensions/luadraw_cvx_polyhedra_nets.lua",
-      "sha256": "fa5543ca53320f97cf40070ad4b1469195bab8d20408814022710f93020a907a"
+      "sha256": "613f2f842f749031720df86b5faf908d70849841164de6dc62bccbcc939f4bc4"
     },
     {
       "path": "files/extensions/luadraw_decorations.lua",
-      "sha256": "846e395b13ee4f5a2c8d06d84e8234b82c76311377e040a7607c45c0c7e6736f"
+      "sha256": "286fbf18d7911f854fa6e9ae73f2b5a160d81abccaeaff923c1e7a50fffa5264"
     },
     {
       "path": "files/extensions/luadraw_fields.lua",
-      "sha256": "7a3ecd3349a2dfc026281bac4fc251274c9c3f0600eed69e720fb0ae04c210c4"
+      "sha256": "9a4f23a8a1f0c35dea737541f7e1e7ffdcee0492a76a53bd69aa07813f79462e"
+    },
+    {
+      "path": "files/extensions/luadraw_hyperbolicg.lua",
+      "sha256": "45260587bb410ef8b051022f0496b6b3c5e017325513aba99b4b1bb59f64c32d"
     },
     {
       "path": "files/extensions/luadraw_linprog.lua",
-      "sha256": "e3661f8d6dab4f8fa13e10fe89857fd378b13666f85fe47ab905627d69ff6496"
+      "sha256": "152596900aed3024f244e67a2ea305c56ee9441a7f75d255a9b8f0566978f9bd"
     },
     {
       "path": "files/extensions/luadraw_log_axes.lua",
-      "sha256": "88b9c6a547dcd87df4e514f8097a047faace95ccd1a2dff4548c97cfe3ad3a0a"
+      "sha256": "5d3a1e30a6bcefe9e81689c53ec91319e202fad25e071c847731ec640eb5d994"
+    },
+    {
+      "path": "files/extensions/luadraw_mol.lua",
+      "sha256": "45b41f17daeea8da3d628943151fea346eaab493905618f07b1235bed0ad9e22"
     },
     {
       "path": "files/extensions/luadraw_palettes.lua",
-      "sha256": "6af7f87d6389a11ac719391a3eb40c9f2c0931212d4af325e3f690e482fde2af"
+      "sha256": "de49ce181c9c83b778813bca564d451761d67d9fafbfa70e88b7319e7205031b"
     },
     {
       "path": "files/extensions/luadraw_pdfliteral.lua",
-      "sha256": "eda7d3783f38ee3c6e440ede75045bb9e444287259bf08333d591d92e9b3c7cd"
+      "sha256": "1cbf75457b7acb48cb9bd9278500228e9d81ffc54bcdb3342f8a534d2d410a3a"
     },
     {
       "path": "files/extensions/luadraw_polyhedrons.lua",
-      "sha256": "66fad3ee7e4dd55e6cd1e30e45c986d90b52426837a63885f8442b21c78562eb"
+      "sha256": "c686518e655bd211f223459026911141e6e127fb2794e7b3b2e4ad55bda48696"
     },
     {
       "path": "files/extensions/luadraw_povray.lua",
-      "sha256": "1347f933a848d1507f7a5e09ef4812932f87ae81c26b4f1312c4e7fd92a47177"
+      "sha256": "cfaaa9beb2c7c1b86ee7b021f907a8debd7aa93e53d6585f0527e5e0b3545a3c"
     },
     {
       "path": "files/extensions/luadraw_shadedforms.lua",
-      "sha256": "e540e4f5754453242c5cef0c339f3a8e4082815b3b1110a29be31a3fa9681469"
+      "sha256": "15775438f9f34608d1dd36e6a3f792442625080ecde5f1b749fc10d500414823"
     },
     {
       "path": "files/extensions/luadraw_spherical.lua",
-      "sha256": "0be33ec63b64dc4c1cf251dd1d44e4220cad39c64aa1381046c234581f4b53ad"
+      "sha256": "57b9cea980a0e2d7a06b8c5d0b8b8f17ad9d1259c6186b21e5a440ca70692559"
     },
     {
       "path": "files/luadraw.sty",
-      "sha256": "8b89a764a25e396fa7ff6cfa9a6bf69a33fe0d511466a811b0ef96c891ebbafb"
+      "sha256": "18558f2753d2109ed17a10d3c9bce8bf066a6cad4d955cc4a1327d2f785e3eda"
     },
     {
       "path": "files/luadraw_base.lua",
-      "sha256": "a72e498e5d7d1737f7fea963e43bc952fb27572b853975f456f4e81068052477"
+      "sha256": "c41a65859392bad53c723f3f48b3508144ee09b6c239c34bba8cf1ad75e26600"
     },
     {
       "path": "files/luadraw_build3d.lua",
-      "sha256": "6e91e5cffe82615dae2e8134d71ca830430122814d2980a6306e9aaba9681d27"
+      "sha256": "a1f30dc270e3f60b2e246da938ff2f16a2d1571804fb57a847becdc761f4ffd8"
     },
     {
       "path": "files/luadraw_calc.lua",
-      "sha256": "f30f9ccab9a90f850678511a4a92c93d00426a3d02fa00396eec08678ba66d02"
+      "sha256": "9448e90dd613c0c5fe4eb23a44f58ac51eda85722bc71af359d681f9259f3951"
     },
     {
       "path": "files/luadraw_central_perspective.lua",
-      "sha256": "938bcb45187f14946cfac3eff1a44be83ca09efec7334f1056a7cc4731252ba8"
+      "sha256": "f8c18d8804050ad22fbd728d7424c3ecdbbfeb7ced37e6cd0a82571501443d74"
     },
     {
       "path": "files/luadraw_colors.lua",
-      "sha256": "93d536b25e1a53da09adf3c6406a32dd6a1c1cfe388f3d370592783886ec7181"
+      "sha256": "0a6eeb276004122555a9292b68e41a4288d2a0c1869f20cd5bd0158c7dda64d6"
     },
     {
       "path": "files/luadraw_complex.lua",
-      "sha256": "7142194aaa73b8854eeb67d31161c6a9195e5fb80cda59fea639b667492542a1"
+      "sha256": "0b1bd145341b4116846747038a29b377cd5f01417e134405b21a6ab54b435991"
     },
     {
       "path": "files/luadraw_curves.lua",
-      "sha256": "175ba366cf7026b2cbb495e041a49ba0e4045d033fe3e090bd5c5600b80890a2"
+      "sha256": "6442838e7e3843693cc046334e41f2b5835da3d1c304faf60239dc8df3ebb4af"
     },
     {
       "path": "files/luadraw_frustum_and_co.lua",
-      "sha256": "c4f4ae2c05aca17408594572674b90b6d477a0042bb24ff676a8b6c435f26b51"
+      "sha256": "523d9b67b4df03ee36dd5d1a3aa0a969bfda8205df744be4bb7b36605a44ac16"
     },
     {
       "path": "files/luadraw_graph.lua",
-      "sha256": "cfab594525e6267243dede0f3e1db89c5ee518d525306aa671cb095f8354bb5d"
+      "sha256": "c924b709b6811dbb09664807bf533c09f8cb24fa69f95208cb10c12e2f8ad530"
     },
     {
       "path": "files/luadraw_graph2d.lua",
-      "sha256": "d5f04027995a8d9b5f54b14b293dee8bb563ae59b072c2ad342eefd3dc5852cb"
+      "sha256": "a2955299785f5776e996ddd67f2b8072db0aa8fa82f9e7bf8912c260911c8087"
     },
     {
       "path": "files/luadraw_graph3d.lua",
-      "sha256": "bd7520f8a45fe32a4ca720500429a56c26781d5118c993ea85ac79b8185d4940"
+      "sha256": "ac5a7ae310a3ec791c5862df10c2ed4176b73418e3a13a932dfdb64128be6285"
     },
     {
       "path": "files/luadraw_lines.lua",
-      "sha256": "e44d54ab698e55282fdbe5cfe15546e359a977fa5bb285f87aab0f22ad24088b"
+      "sha256": "6d07b35de4ae5e38d41cac1e0e400ae24a4d30206afe3d4b66299a3147f21f26"
     },
     {
       "path": "files/luadraw_lines3d.lua",
-      "sha256": "e1a1c0a6123306ca4fa602af4d7d5790ef0c60e851021477aac6bd430d78192a"
+      "sha256": "44d96a30afa741f4f770ca90909a3b92fd19f8ca7553f7af5e682bd8a0f8f86f"
     },
     {
       "path": "files/luadraw_matrix.lua",
-      "sha256": "71ffe035483769c744fe44c37d63d3fdc7419885bcfce8e936c6aa67312ef469"
+      "sha256": "0de52f5e7afb43a06582ae5547169eb9a738e662b720536d356f5dccadea93df"
     },
     {
       "path": "files/luadraw_matrix3d.lua",
-      "sha256": "c91984ff868c68e5b412f4841f48d866d217211e417d24720653b6b26e09ed05"
+      "sha256": "56e6d458c1e62ac4ebe52d1bc0ef01d24976dd59eaf31241e9946b25b3e5ba56"
     },
     {
       "path": "files/luadraw_point3d.lua",
-      "sha256": "f2320332d9ec8a643cc1efcff623e5701a65e2fc23ab7cc34180fa7544dbb4ef"
+      "sha256": "2f1467c7c98031729c14f4b8a67399ca82bd1eccde493c2b93f3931f531a4ca2"
     },
     {
       "path": "files/luadraw_real.lua",
-      "sha256": "2d6a1263059bff33702665f977ba82b5d7ad6c528d12ccff5b3728f92d5ffc34"
+      "sha256": "721240020053c4cc65af430a0207c5ec4001dfe40652c12ae3060b8d445bbfa7"
     },
     {
       "path": "files/luadraw_scene3d.lua",
-      "sha256": "57e18cb381ceba26216152aef71c25f24d7dfd07aab30022e5edbbaaa22f1287"
+      "sha256": "392dfd3937cef0614303baa6834849e54a3249be70c24066197cbba36717bce1"
     },
     {
       "path": "files/luadraw_transformations.lua",
-      "sha256": "4fb01488d92b11c1d847efc962d445add0bb607bd8cf6a72d717402ea990e3af"
+      "sha256": "dd990a026a7e9640050fc1693275eb313aea7d438fd85bd392d58fc3f9534a5b"
     },
     {
       "path": "files/luadraw_transformations3d.lua",
-      "sha256": "46177c889f0ece72a38e7b1af950339f560ce6b959ffb1f82ebd18ec570230e5"
+      "sha256": "9abe0a3eaf266958bdafa965162d78bb4258452f0031819e668ec8f31d0e2a1c"
     }
   ],
   "schemaVersion": 1,
-  "luadrawVersion": "3.7",
+  "luadrawVersion": "3.8",
   "luaVersion": "5.3",
-  "sourceKind": "user-supplied-snapshot",
+  "sourceKind": "ctan-release",
+  "upstream": "https://ctan.org/pkg/luadraw",
+  "upstreamCommit": "6920d7b138e02defb5a42f14e76dad48c1380299",
   "auxiliarySources": [
     {
       "sourceId": "lua53-manual",

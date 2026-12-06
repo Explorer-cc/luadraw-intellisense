@@ -5,7 +5,7 @@ const line = z.int().positive();
 const identifier = z.string().regex(/^[A-Za-z_][A-Za-z_0-9]*$/);
 const sourceRef = z
   .strictObject({
-    sourceId: z.enum(["luadraw-3.7", "lua53-manual", "lualibs-2.76"]),
+    sourceId: z.enum(["luadraw-3.8", "lua53-manual", "lualibs-2.76"]),
     file: text,
     startLine: line,
     endLine: line,
@@ -120,6 +120,7 @@ const signature = z.strictObject({
   returns: z.array(returnValue),
   preferred: z.boolean(),
   repeatGroup: z.array(parameter).min(1).optional(),
+  trailingParameter: parameter.optional(),
 });
 const optionField = z.strictObject({
   name: text,
@@ -143,7 +144,12 @@ const optionSet = z.strictObject({
 });
 const condition = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("3d") }),
-  z.strictObject({ kind: z.literal("bound"), name: text }),
+  z.strictObject({
+    kind: z.literal("bound"),
+    name: text,
+    // A failing access stops the loader; an ordinary `if` only skips a write.
+    required: z.enum(["index", "assign"]).optional(),
+  }),
   z.strictObject({ kind: z.literal("host"), name: text }),
   z.strictObject({ kind: z.literal("mode"), name: text }),
   z.strictObject({ kind: z.literal("unknown"), description: text }),
@@ -156,6 +162,7 @@ const entry = z.strictObject({
   kind: entryKind,
   name: text,
   style: z.enum([".", ":"]).optional(),
+  dotOnly: z.literal(true).optional(),
   receivers: z.array(text),
   conditions: z.array(condition),
   valueType: typeExpr.optional(),
@@ -168,6 +175,7 @@ const entry = z.strictObject({
       z.strictObject({ kind: z.literal("fresh") }),
     ])
     .optional(),
+  requiresOnCall: text.optional(),
   summary: text,
   description: text,
   signatures: z.array(signature),
@@ -218,7 +226,7 @@ const typeRecord = z.strictObject({
 });
 const catalog = z.strictObject({
   schemaVersion: z.literal(1),
-  luadrawVersion: z.literal("3.7"),
+  luadrawVersion: z.literal("3.8"),
   luaVersion: z.literal("5.3"),
   baselineHash: z.string().regex(/^[0-9a-f]{64}$/),
   modules: z.array(moduleRecord).min(1),
@@ -247,6 +255,7 @@ export type StructuralEntry = Pick<
   | "kind"
   | "name"
   | "style"
+  | "dotOnly"
   | "receivers"
   | "conditions"
   | "source"
@@ -291,7 +300,7 @@ export function parseCatalog(input: unknown): Catalog {
   const types = index(result.types, (value) => value.id, "$.types");
   const options = index(result.optionSets, (value) => value.id, "$.optionSets");
   index(result.internalMembers, (value) => value.id, "$.internalMembers");
-  index(
+  const requests = index(
     result.modules.flatMap((module) => module.requestNames),
     (name) => name,
     "$.modules.requestNames",
@@ -326,6 +335,11 @@ export function parseCatalog(input: unknown): Catalog {
     });
   }
 
+  function checkParameter(parameter: Parameter, path: string): void {
+    checkContract(parameter, path);
+    ref(options, parameter.optionSet, `${path}.optionSet`);
+  }
+
   result.entries.forEach((entry, i) => {
     const path = `$.entries[${i}]`;
     if (
@@ -334,6 +348,7 @@ export function parseCatalog(input: unknown): Catalog {
       fail(`${path}.id`, "must match module:owner:kind:name");
     }
     ref(modules, entry.module, `${path}.module`);
+    ref(requests, entry.requiresOnCall, `${path}.requiresOnCall`);
     checkType(entry.valueType, `${path}.valueType`);
     entry.receivers.forEach((receiver) =>
       ref(types, receiver, `${path}.receivers`),
@@ -345,11 +360,15 @@ export function parseCatalog(input: unknown): Catalog {
         ["parameters", signature.parameters],
         ["repeatGroup", signature.repeatGroup ?? []],
       ] as const) {
-        args.forEach((parameter, k) => {
-          const parameterPath = `${signaturePath}.${group}[${k}]`;
-          checkContract(parameter, parameterPath);
-          ref(options, parameter.optionSet, `${parameterPath}.optionSet`);
-        });
+        args.forEach((parameter, k) =>
+          checkParameter(parameter, `${signaturePath}.${group}[${k}]`),
+        );
+      }
+      if (signature.trailingParameter) {
+        const path = `${signaturePath}.trailingParameter`;
+        if ((signature.repeatGroup?.length ?? 0) < 2)
+          fail(path, "requires a repeat group of at least two parameters");
+        checkParameter(signature.trailingParameter, path);
       }
       signature.returns.forEach((value, k) =>
         checkType(value.type, `${signaturePath}.returns[${k}].type`),

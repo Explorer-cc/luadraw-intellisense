@@ -1,0 +1,884 @@
+[
+  {
+    "id": "luadraw_matrix3d:luadraw:class:pt3d",
+    "summary": "The pt3d class table, exposed as luadraw.pt3d when the 3D modules are loaded.",
+    "description": "The point class table returned by luadraw_point3d and exposed as luadraw.pt3d by luadraw_matrix3d.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 13,
+        "endLine": 13
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_point3d.lua",
+        "startLine": 20,
+        "endLine": 21
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-2-The-pt3d-Class.tex",
+        "startLine": 5,
+        "endLine": 5
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:constant:ID3d",
+    "summary": "The 3D identity matrix.",
+    "description": "Constant equal to {pt3d.Origin, pt3d.vecI, pt3d.vecJ, pt3d.vecK}: the matrix of the identity affine map. Use it as the neutral element of ld.composematrix3d or to reset a graph matrix by hand; ld.isID3d tests a matrix against it.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 20,
+        "endLine": 20
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 74,
+        "endLine": 76
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "table"
+    }
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:applyLmatrix3d",
+    "summary": "Applies the linear part of a 3D matrix to a single point.",
+    "description": "Use for direction vectors and normals; for lists use ld.mLtransform3d.",
+    "signatures": [
+      {
+        "id": "luadraw_matrix3d:luadraw:function:applyLmatrix3d:1",
+        "label": "luadraw.applyLmatrix3d(A, M)",
+        "parameters": [
+          {
+            "name": "A",
+            "description": "vector to transform",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "M",
+            "description": "3D matrix: table of four pt3d {f(O), Lf(vecI), Lf(vecJ), Lf(vecK)} where f is the affine map and Lf its linear part",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "A.x*M[2] + A.y*M[3] + A.z*M[4] for a 3D point A. Other values are returned unchanged."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 30,
+        "endLine": 36
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 78,
+        "endLine": 84
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:applymatrix3d",
+    "summary": "Applies a 3D matrix to a single point.",
+    "description": "Point-level building block used by ld.mtransform3d; for lists prefer ld.mtransform3d.",
+    "signatures": [
+      {
+        "id": "luadraw_matrix3d:luadraw:function:applymatrix3d:1",
+        "label": "luadraw.applymatrix3d(A, M)",
+        "parameters": [
+          {
+            "name": "A",
+            "description": "point to transform",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "M",
+            "description": "3D matrix: table of four pt3d {f(O), Lf(vecI), Lf(vecJ), Lf(vecK)} where f is the affine map and Lf its linear part",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "M[1] + A.x*M[2] + A.y*M[3] + A.z*M[4] for a 3D point A. Other values are returned unchanged."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 22,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 78,
+        "endLine": 84
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:composematrix3d",
+    "summary": "Product of two 3D matrices.",
+    "description": "Composes the two affine maps, applying M2 before M1.",
+    "signatures": [
+      {
+        "id": "luadraw_matrix3d:luadraw:function:composematrix3d:1",
+        "label": "luadraw.composematrix3d(M1, M2)",
+        "parameters": [
+          {
+            "name": "M1",
+            "description": "left 3D matrix (four pt3d)",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "M2",
+            "description": "right 3D matrix (four pt3d)",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "table"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "A four-entry matrix. If either argument is not a table with length four, no value is returned."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": ["Matrix components are not fully validated."],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 95,
+        "endLine": 102
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 86,
+        "endLine": 87
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:getmatrix3d",
+    "summary": "Compute the affine map from one tetrahedron to another.",
+    "description": "Finds the 3D affine map that sends each vertex of the source tetrahedron to the corresponding vertex of the target tetrahedron.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.getmatrix3d(from, to)",
+        "parameters": [
+          {
+            "name": "from",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "Four ordered, non-coplanar source vertices.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "to",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "Four ordered target vertices; the target may be degenerate.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "tuple",
+                  "items": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Affine matrix {f(Origin), Lf(vecI), Lf(vecJ), Lf(vecK)}, or nil if the source tetrahedron is singular."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 95,
+        "endLine": 102
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 112,
+        "endLine": 131
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 71,
+        "endLine": 93
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:invmatrix3d",
+    "summary": "Inverse of a 3D matrix.",
+    "description": "Computes the inverse affine map using the cross products of the columns of its linear part.",
+    "signatures": [
+      {
+        "id": "luadraw_matrix3d:luadraw:function:invmatrix3d:1",
+        "label": "luadraw.invmatrix3d(M)",
+        "parameters": [
+          {
+            "name": "M",
+            "description": "3D matrix (four pt3d)",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "table"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "A four-entry inverse matrix. A matrix with the wrong length or a determinant treated as zero by pt3d.det produces no result."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": ["Individual matrix components are not fully validated."],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 111,
+        "endLine": 122
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 92,
+        "endLine": 93
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:isID3d",
+    "summary": "Tests whether a table is the 3D identity matrix.",
+    "description": "Compares the first four entries with the origin and the three Cartesian unit vectors.",
+    "signatures": [
+      {
+        "id": "luadraw_matrix3d:luadraw:function:isID3d:1",
+        "label": "luadraw.isID3d(m)",
+        "parameters": [
+          {
+            "name": "m",
+            "description": "candidate 3D matrix (four pt3d)",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "boolean — true when m equals {pt3d.Origin, pt3d.vecI, pt3d.vecJ, pt3d.vecK} component-wise"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 133,
+        "endLine": 135
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 74,
+        "endLine": 76
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:mLtransform3d",
+    "review": "verified",
+    "summary": "Applies the linear part of a 3D matrix to a point or polyline.",
+    "description": "Applies only the linear part, omitting translation. It has no polyhedron branch; a polyhedron with no sequence elements yields an empty table. A general affine map does not preserve perpendicularity, so use planetransform for a plane normal.",
+    "signatures": [
+      {
+        "id": "luadraw_matrix3d:luadraw:function:mLtransform3d#1",
+        "label": "luadraw.mLtransform3d(L, M)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "3D point, list of 3D points or list of lists of 3D points",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "M",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "3D matrix: table of four pt3d {f(O), Lf(vecI), Lf(vecJ), Lf(vecK)} where f is the affine map and Lf its linear part",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed point, list, or nested list; no result if L is not a table or M does not have four elements."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 71,
+        "endLine": 93
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 99,
+        "endLine": 104
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 30,
+        "endLine": 36
+      }
+    ]
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:matrix3dof",
+    "summary": "Matrix of an affine function.",
+    "description": "Samples the function at the four canonical points; f must be affine for the result to be a faithful matrix (no verification).",
+    "signatures": [
+      {
+        "id": "luadraw_matrix3d:luadraw:function:matrix3dof:1",
+        "label": "luadraw.matrix3dof(f)",
+        "parameters": [
+          {
+            "name": "f",
+            "description": "affine map of R^3: called as f(pt3d) it must return a pt3d (f(vecI)-f(O) etc. are computed with the pt3d operators)",
+            "type": {
+              "kind": "function"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "table"
+            },
+            "description": "table — the 3D matrix {f(O), f(vecI)-f(O), f(vecJ)-f(O), f(vecK)-f(O)}"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 104,
+        "endLine": 109
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 95,
+        "endLine": 97
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:mtransform3d",
+    "review": "verified",
+    "summary": "Applies a 3D matrix to a point, polyline or polyhedron.",
+    "description": "Leaves the input unchanged. For polyhedra it transforms vertices and copies facets with table.copy; it does not carry over normals or other fields.",
+    "signatures": [
+      {
+        "id": "luadraw_matrix3d:luadraw:function:mtransform3d#1",
+        "label": "luadraw.mtransform3d(L, M)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "table"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "3D point, polyhedron, list of 3D points (facet) or list of lists of 3D points",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "M",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "3D matrix: table of four pt3d {f(O), Lf(vecI), Lf(vecJ), Lf(vecK)} where f is the affine map and Lf its linear part",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "table"
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed point, list, nested list, or polyhedron; no result if L is not a table or M does not have four elements."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 38,
+        "endLine": 69
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 99,
+        "endLine": 104
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 22,
+        "endLine": 28
+      }
+    ]
+  },
+  {
+    "id": "luadraw_matrix3d:luadraw:function:planetransform",
+    "review": "verified",
+    "summary": "Image of a plane under a 3D matrix.",
+    "description": "Builds an orthonormal frame of P with ld.orthoframe, transforms its anchor affinely and its basis vectors linearly, and returns the cross product as the new normal.",
+    "signatures": [
+      {
+        "id": "luadraw_matrix3d:luadraw:function:planetransform#1",
+        "label": "luadraw.planetransform(P, M)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "P",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "plane {A, n}: a 3D point A in the plane and a non-zero normal vector n",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "M",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "3D matrix: table of four pt3d {f(O), Lf(vecI), Lf(vecJ), Lf(vecK)} where f is the affine map and Lf its linear part",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "Plane {A, n} with the transformed anchor and the cross product of the transformed basis vectors as normal. The normal may be non-unit or zero."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_matrix3d.lua",
+        "startLine": 137,
+        "endLine": 143
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 106,
+        "endLine": 108
+      }
+    ]
+  }
+]

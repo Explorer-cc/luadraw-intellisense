@@ -35,7 +35,7 @@ export function extractInventory(sources: Sources): Inventory {
   );
   return {
     schemaVersion: 1,
-    luadrawVersion: "3.7",
+    luadrawVersion: "3.8",
     luaVersion: "5.3",
     baselineHash: sources.baselineHash,
     modules: [...luadraw.modules, ...runtime.modules].sort((a, b) =>
@@ -160,6 +160,7 @@ function checkEvidence(catalog: Catalog, sources: Sources): void {
       for (const param of [
         ...signature.parameters,
         ...(signature.repeatGroup ?? []),
+        ...(signature.trailingParameter ? [signature.trailingParameter] : []),
       ]) {
         if (param.optionSet) usedOptions.add(param.optionSet);
         param.constraints?.forEach((rule) => check(rule.evidence));

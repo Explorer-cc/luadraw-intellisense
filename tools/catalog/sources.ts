@@ -14,8 +14,10 @@ import type { SourceRef } from "../../catalog/schema";
 const hash = z.string().regex(/^[0-9a-f]{64}$/);
 const fileRecord = z.strictObject({ path: z.string().min(1), sha256: hash });
 const snapshot = z.strictObject({
-  archive: z.literal("luadraw-3.7-input.zip"),
-  sha256: hash,
+  archive: z.literal("luadraw-3.8-input.zip"),
+  sha256: z.literal(
+    "15e616324a5f0e655f1a9f8a694406d9e74f1a18daa399ef97f945ca98431f6a",
+  ),
   files: z.array(fileRecord).min(1),
 });
 const auxiliary = z.strictObject({
@@ -29,15 +31,17 @@ const auxiliary = z.strictObject({
 });
 const baselineSchema = snapshot.extend({
   schemaVersion: z.literal(1),
-  luadrawVersion: z.literal("3.7"),
+  luadrawVersion: z.literal("3.8"),
   luaVersion: z.literal("5.3"),
-  sourceKind: z.literal("user-supplied-snapshot"),
+  sourceKind: z.literal("ctan-release"),
+  upstream: z.literal("https://ctan.org/pkg/luadraw"),
+  upstreamCommit: z.literal("6920d7b138e02defb5a42f14e76dad48c1380299"),
   auxiliarySources: z.array(auxiliary).length(2),
 });
 type FileRecord = z.infer<typeof fileRecord>;
 type Auxiliary = z.infer<typeof auxiliary>;
 
-const luaDrawSourceId = "luadraw-3.7";
+const luaDrawSourceId = "luadraw-3.8";
 const auxiliaryInputs = [
   {
     sourceId: "lua53-manual",
@@ -128,16 +132,16 @@ function verifyVersion(
   };
   if (sourceId === luaDrawSourceId) {
     if (
-      !/Package Version: \*\*3\.7\*\*/.test(text("README.md")) ||
-      !/\\ProvidesPackage\{luadraw\}\[2026\/11\/05 version 3\.7,/.test(
+      !/Package Version: \*\*3\.8\*\*/.test(text("README.md")) ||
+      !/\\ProvidesPackage\{luadraw\}\[2026\/12\/06 version 3\.8,/.test(
         text("files/luadraw.sty"),
       ) ||
       !files.has("doc/src/luadraw-doc-en.tex") ||
       [...files.keys()].filter(
         (path) => path.startsWith("files/") && path.endsWith(".lua"),
-      ).length !== 33
+      ).length !== 35
     )
-      throw new Error("LuaDraw archive does not identify the fixed 3.7 input");
+      throw new Error("LuaDraw archive does not identify the fixed 3.8 input");
   } else if (sourceId === "lua53-manual") {
     if (!text("lua53-manual.html").includes("Lua 5.3 Reference Manual")) {
       throw new Error("Auxiliary manual is not Lua 5.3");
@@ -175,7 +179,7 @@ export function pinSources(root: string, upstream: string): void {
     verifyVersion(input.sourceId, contents);
     return { ...input, sha256: sha256(bytes), files: describe(contents) };
   });
-  const archive = "luadraw-3.7-input.zip";
+  const archive = "luadraw-3.8-input.zip";
   // ZIP encodes DOS local time; specify local components to keep bytes independent of TZ.
   const bytes = zipSync(Object.fromEntries(files), {
     level: 9,
@@ -183,9 +187,11 @@ export function pinSources(root: string, upstream: string): void {
   });
   const baseline = baselineSchema.parse({
     schemaVersion: 1,
-    luadrawVersion: "3.7",
+    luadrawVersion: "3.8",
     luaVersion: "5.3",
-    sourceKind: "user-supplied-snapshot",
+    sourceKind: "ctan-release",
+    upstream: "https://ctan.org/pkg/luadraw",
+    upstreamCommit: "6920d7b138e02defb5a42f14e76dad48c1380299",
     archive,
     sha256: sha256(bytes),
     files: describe(files),
@@ -201,7 +207,7 @@ export function pinSources(root: string, upstream: string): void {
 export class Sources {
   readonly baselineHash: string;
   readonly #files = new Map<SourceRef["sourceId"], Map<string, Uint8Array>>();
-  readonly #lines = new Map<string, number>();
+  readonly #lines = new Map<string, string[]>();
 
   constructor(root: string) {
     const bytes = readFileSync(join(root, "catalog", "baseline.json"));
@@ -269,20 +275,25 @@ export class Sources {
 
   verify(ref: SourceRef): void {
     const key = `${ref.sourceId}:${ref.file}`;
-    let lineCount = this.#lines.get(key);
-    if (lineCount === undefined) {
-      const text = this.text(ref.sourceId, ref.file);
-      lineCount = text.split(/\r\n|\r|\n/).length;
-      this.#lines.set(key, lineCount);
+    let lines = this.#lines.get(key);
+    if (!lines) {
+      lines = this.text(ref.sourceId, ref.file).split(/\r\n|\r|\n/);
+      this.#lines.set(key, lines);
     }
     if (
       ref.startLine < 1 ||
       ref.endLine < ref.startLine ||
-      ref.endLine > lineCount
+      ref.endLine > lines.length
     ) {
       throw new Error(
-        `Invalid source evidence ${key}:${ref.startLine}-${ref.endLine}; file has ${lineCount} lines`,
+        `Invalid source evidence ${key}:${ref.startLine}-${ref.endLine}; file has ${lines.length} lines`,
       );
     }
+    for (let i = ref.startLine - 1; i < ref.endLine; i++) {
+      if (/\S/.test(lines[i] ?? "")) return;
+    }
+    throw new Error(
+      `Blank source evidence ${key}:${ref.startLine}-${ref.endLine}`,
+    );
   }
 }

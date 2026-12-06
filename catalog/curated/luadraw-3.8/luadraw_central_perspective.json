@@ -1,0 +1,1324 @@
+[
+  {
+    "id": "luadraw_central_perspective:graph3d:method:Cosine_incidence",
+    "summary": "Measure the alignment of a vector with the camera direction.",
+    "description": "Takes the dot product of n with the unit vector from A to the camera. A unit n gives the cosine of the angle of incidence.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:Cosine_incidence(n, A)",
+        "parameters": [
+          {
+            "name": "n",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Incident vector, usually a unit surface normal.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "A",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Point from which to measure the direction to the camera.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "number"
+            },
+            "description": "The dot product; a cosine only if n is a unit vector."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": ["A at the camera gives no nonzero viewing direction."],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 119,
+        "endLine": 122
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+        "startLine": 284,
+        "endLine": 365
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:graph3d:method:Isvisible",
+    "summary": "Test whether a facet faces the camera.",
+    "description": "Constructs the ordered normal from the facet’s first three vertices and tests whether it points toward the camera as seen from the facet barycenter.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:Isvisible(facet)",
+        "parameters": [
+          {
+            "name": "facet",
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "ref",
+                "name": "pt3d"
+              },
+              "minLength": 3
+            },
+            "description": "Coplanar vertices; the first three should be non-collinear.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "True for a strictly positive camera-facing dot product; false for an edge-on or back-facing facet."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "This is an orientation test, not a test for occlusion by other facets."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 68,
+        "endLine": 73
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 119,
+        "endLine": 122
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-4-Faceted-Solids.tex",
+        "startLine": 750,
+        "endLine": 757
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:graph3d:method:Observer_distance",
+    "summary": "Return the negative distance to the central camera.",
+    "description": "Computes the Euclidean distance from A to the camera and negates it. Increasing values correspond to points nearer the observer.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:Observer_distance(A)",
+        "parameters": [
+          {
+            "name": "A",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Spatial point before any projection.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "number"
+            },
+            "description": "Negative camera distance, or zero at the camera."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 124,
+        "endLine": 127
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+        "startLine": 284,
+        "endLine": 365
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-4-Faceted-Solids.tex",
+        "startLine": 750,
+        "endLine": 757
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:graph3d:method:Proj3d",
+    "summary": "Project spatial geometry onto the central screen.",
+    "description": "Applies the graph’s 3D affine matrix and axis scales, then projects from the camera onto the plane through the target. The target is the origin of screen coordinates.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:Proj3d(L)",
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "string"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        },
+                        {
+                          "kind": "string"
+                        },
+                        {
+                          "kind": "number"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "description": "A 3D point, point list, nested point lists, or polyhedron. In paths beginning with a 3D point, non-point command tokens pass through unchanged.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        },
+                        {
+                          "kind": "number"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Complex screen coordinates in the corresponding point or list form. A polyhedron retains its facet indices with projected vertices. Returns nil for an unprojectable single point or a list with no projectable entries."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Central projection is not affine. Points on or numerically too close to the plane through the camera parallel to the screen are omitted. If some polyhedron vertices are omitted, the unchanged facet indices may no longer be usable."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 75,
+        "endLine": 93
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+        "startLine": 1,
+        "endLine": 9
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+        "startLine": 284,
+        "endLine": 365
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 47
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:graph3d:method:Proj3dV",
+    "summary": "Project vectors at a specified spatial anchor.",
+    "description": "Computes Proj3d(A + v) minus Proj3d(A) for each vector. Central projection is not affine, so the projected displacement depends on A.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:Proj3dV(L, [A])",
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      {
+                        "kind": "string"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        },
+                        {
+                          "kind": "string"
+                        },
+                        {
+                          "kind": "number"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "description": "A 3D vector, vector list, nested vector lists, or a polyhedron whose vertices are interpreted as vectors. Non-point tokens in valid point lists pass through unchanged.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "A",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Anchor of the vectors.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "the current target"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        },
+                        {
+                          "kind": "number"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Complex screen displacements in the corresponding vector or list form. A polyhedron retains its facet indices; an empty vector list returns nil."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Both the anchor and each endpoint must have a defined central projection; an undefined projection can cause the subtraction to fail."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 95,
+        "endLine": 105
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 75,
+        "endLine": 93
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+        "startLine": 1,
+        "endLine": 9
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 47
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+        "startLine": 284,
+        "endLine": 365
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:graph3d:method:Screenpos",
+    "summary": "Convert screen coordinates to a spatial point on the screen.",
+    "description": "Places z on the plane through the current target using the central screen basis. This is a screen-to-space operation, not an inverse of the graph’s own affine transform and axis scaling.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:Screenpos(z, [d])",
+        "parameters": [
+          {
+            "name": "z",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Complex screen coordinate; a real number is accepted on the horizontal axis.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Present in the method signature but unused by the central implementation.",
+            "optional": true,
+            "nil": true
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Point on the central screen plane."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The central implementation ignores d even when it is nonzero.",
+      "In 3.8, close_central writes ScreenPos with a capital P rather than restoring Screenpos, so the previous central mapping can persist after a mode change."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 107,
+        "endLine": 117
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 222,
+        "endLine": 232
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 58,
+        "endLine": 65
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+        "startLine": 284,
+        "endLine": 365
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:graph3d:method:arc3db",
+    "summary": "Build a camera-aware path for a circular arc.",
+    "description": "Uses the relationship of the arc plane to the camera and screen to choose a circular Bézier path, a screen-derived elliptic Bézier approximation lifted back to the arc plane, or a sampled polyline.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:arc3db(B, A, C, r, sens, [normal])",
+        "parameters": [
+          {
+            "name": "B",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Point specifying the start ray from the center.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "A",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Center of the arc.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "C",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Point specifying the end ray from the center.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "r",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Circle radius.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "sens",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Use 1 for the forward orientation of the plane, or -1 for the reverse orientation.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "normal",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Nonzero plane normal. If omitted, use the cross product of the two endpoint rays.",
+            "optional": true,
+            "nil": true
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            },
+            "description": "A 3D path consisting of points and path command strings."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Select central perspective before using this helper; the method is installed when the mode is activated.",
+      "A nearly degenerate projected ellipse falls back to a polyline and leaves the graph’s 3D matrix reset to identity."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 129,
+        "endLine": 174
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+        "startLine": 39,
+        "endLine": 46
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+        "startLine": 85,
+        "endLine": 97
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_graph3d.lua",
+        "startLine": 580,
+        "endLine": 592
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:graph3d:method:circle3db",
+    "summary": "Build a camera-aware path for a circle.",
+    "description": "Selects a starting radius in the plane of the circle and delegates to the central circular arc helper with coincident start and end and a forward orientation.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:circle3db(O, r, n)",
+        "parameters": [
+          {
+            "name": "O",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Circle center.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "r",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Circle radius.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "n",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Nonzero normal of the circle plane.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            },
+            "description": "A 3D path consisting of points and path command strings."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Select central perspective before using this helper; the method is installed when the mode is activated.",
+      "A nearly degenerate projected ellipse falls back to a polyline and leaves the graph’s 3D matrix reset to identity."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 176,
+        "endLine": 186
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 129,
+        "endLine": 174
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+        "startLine": 48,
+        "endLine": 58
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:graph3d:method:ellipse3db",
+    "summary": "Build a camera-aware path for an ellipse.",
+    "description": "Constructs a central-mode circle and applies an affine stretch along the second ellipse axis about the center.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:ellipse3db(center, r1, r2, dir1, normal)",
+        "parameters": [
+          {
+            "name": "center",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Ellipse center.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "r1",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Radius along dir1; it must be nonzero.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "r2",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Radius along the second axis.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "dir1",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Direction of the first ellipse axis, perpendicular to the normal.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "normal",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Nonzero plane normal, perpendicular to dir1.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            },
+            "description": "A 3D path consisting of points and path command strings."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Select central perspective before using this helper; the method is installed when the mode is activated.",
+      "A nearly degenerate projected ellipse falls back to a polyline and leaves the graph’s 3D matrix reset to identity."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 188,
+        "endLine": 200
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 129,
+        "endLine": 186
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+        "startLine": 72,
+        "endLine": 82
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:graph3d:method:ellipticarc3db",
+    "summary": "Build a camera-aware path for an elliptic arc.",
+    "description": "Constructs a central-mode circular arc from the input rays, then scales the result along the second axis by r2/r1.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "g:ellipticarc3db(B, A, C, r1, r2, sign, dir1, [normal])",
+        "parameters": [
+          {
+            "name": "B",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Point specifying the start ray from the center.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "A",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Center of the arc.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "C",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Point specifying the end ray from the center.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "r1",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Radius along dir1; it must be nonzero.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "r2",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Radius along the second axis.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "sign",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Use 1 for the forward orientation of the plane, or -1 for the reverse orientation.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "dir1",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Direction of the first ellipse axis, perpendicular to the normal.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "normal",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Nonzero plane normal. If omitted, use the cross product of the two endpoint rays.",
+            "optional": true,
+            "nil": true
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "array",
+              "element": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            },
+            "description": "A 3D path consisting of points and path command strings."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Select central perspective before using this helper; the method is installed when the mode is activated.",
+      "A nearly degenerate projected ellipse falls back to a polyline and leaves the graph’s 3D matrix reset to identity.",
+      "The supplied endpoints define rays for the circular precursor before the affine stretch."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 202,
+        "endLine": 214
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 129,
+        "endLine": 174
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
+        "startLine": 60,
+        "endLine": 70
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:luadraw:constant:camera",
+    "summary": "Current central projection camera.",
+    "description": "The 3D eye point from which projection rays originate.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [
+      "Treat as read-only. The value is assigned when central perspective is activated and does not by itself indicate that the mode is still active."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 216,
+        "endLine": 216
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 36,
+        "endLine": 65
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+        "startLine": 284,
+        "endLine": 365
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "pt3d"
+    }
+  },
+  {
+    "id": "luadraw_central_perspective:luadraw:constant:target",
+    "summary": "Current central projection target.",
+    "description": "The 3D point on the screen plane taken as screen-coordinate origin.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [
+      "Treat as read-only. The value is assigned when central perspective is activated and does not by itself indicate that the mode is still active."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 217,
+        "endLine": 217
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 36,
+        "endLine": 65
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+        "startLine": 284,
+        "endLine": 365
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "pt3d"
+    }
+  },
+  {
+    "id": "luadraw_central_perspective:luadraw:function:central_perspective",
+    "summary": "Install central projection with a camera and target.",
+    "description": "Selects a projection plane through the target perpendicular to the camera direction. Installs central projection methods on graph3d and publishes the camera and target in the LuaDraw namespace. LuaDraw normally calls this function while processing a central viewdir.",
+    "signatures": [
+      {
+        "id": "angles",
+        "label": "luadraw.central_perspective([theta, phi, d, look])",
+        "parameters": [
+          {
+            "name": "theta",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Azimuth in degrees.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "30"
+          },
+          {
+            "name": "phi",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Inclination in degrees.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "60"
+          },
+          {
+            "name": "d",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Distance to the target; its absolute value is used.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "15"
+          },
+          {
+            "name": "look",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Point through which the projection plane passes.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "Origin"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "string"
+                }
+              ]
+            },
+            "description": "The selected azimuth, inclination, and the string central."
+          }
+        ],
+        "preferred": true
+      },
+      {
+        "id": "camera",
+        "label": "luadraw.central_perspective(camera [, look])",
+        "parameters": [
+          {
+            "name": "camera",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Spatial camera position.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "look",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "Projection target.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "Origin"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "string"
+                }
+              ]
+            },
+            "description": "The selected azimuth, inclination, and the string central."
+          }
+        ],
+        "preferred": false
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Projection is undefined at points whose projection ray is parallel to the screen. Use viewdir or Setviewdir to update the receiving graph settings."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 38,
+        "endLine": 65
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 68,
+        "endLine": 126
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 216,
+        "endLine": 220
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+        "startLine": 285,
+        "endLine": 362
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_central_perspective:luadraw:function:close_central",
+    "summary": "Restore projection methods saved before central projection.",
+    "description": "Reassigns saved Proj3d, Proj3dV, Cosine_incidence, Isvisible, and Observer_distance methods on the shared graph3d class. The graph3d projection selector calls it on a mode change.",
+    "signatures": [
+      {
+        "id": "restore",
+        "label": "luadraw.close_central()",
+        "parameters": [],
+        "returns": [],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "LuaDraw 3.8 writes the saved Screenpos implementation to ScreenPos, so Screenpos is not restored. The central arc, circle and ellipse helpers also remain installed."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 27,
+        "endLine": 32
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_central_perspective.lua",
+        "startLine": 222,
+        "endLine": 234
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_graph3d.lua",
+        "startLine": 77,
+        "endLine": 95
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-1-Introduction.tex",
+        "startLine": 285,
+        "endLine": 362
+      }
+    ],
+    "review": "verified"
+  }
+]

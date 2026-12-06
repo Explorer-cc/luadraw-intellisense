@@ -117,11 +117,13 @@ export async function navigation(): Promise<void> {
         "g:Dpolyline({}) -- either",
         'require "luadraw_decorations"',
         "g:Dpolyline({}) -- extension",
+        'require "luadraw_hyperbolicg"',
+        "g:Dhg_line(A,B)",
       ].join("\n"),
     ),
   });
   const editor = await vscode.window.showTextDocument(document);
-  async function targets(text: string) {
+  async function targets(text: string, methodName = "Dpolyline") {
     const result = await vscode.commands.executeCommand<
       (vscode.Location | vscode.LocationLink)[]
     >(
@@ -139,7 +141,10 @@ export async function navigation(): Promise<void> {
         assert.equal(uri.scheme, "file");
         const source = await vscode.workspace.openTextDocument(uri);
         const line = source.lineAt(range.start.line).text;
-        assert.match(line.slice(range.start.character), /^Dpolyline\s*\(/);
+        assert.equal(
+          line.slice(range.start.character).match(/^\w+(?=\s*\()/)?.[0],
+          methodName,
+        );
         assert.match(
           line.slice(0, range.start.character),
           /\bfunction\s+[\w.]+:$/,
@@ -157,6 +162,9 @@ export async function navigation(): Promise<void> {
     core,
   ]);
   assert.deepEqual(await targets("g:Dpolyline({}) -- extension"), [extension]);
+  assert.deepEqual(await targets("g:Dhg_line", "Dhg_line"), [
+    "luadraw_hyperbolicg.lua",
+  ]);
 
   move(editor, position(document, "g:Dpolyline({}) -- core", 3));
   await vscode.commands.executeCommand("editor.action.revealDefinition");
@@ -225,6 +233,53 @@ export async function missingExtension(): Promise<void> {
   );
 }
 
+export async function extensionCallContracts(): Promise<void> {
+  const document = await vscode.workspace.openTextDocument({
+    language: "latex",
+    content: [
+      "\\usepackage[3d]{luadraw}",
+      "\\begin{luadraw*}{}",
+      'require "luadraw_mol"',
+      'require "luadraw_linprog"',
+      "local g = luadraw.graph3d:new{}",
+      "local m = g:newMol(0.3, 0.1)",
+      "local function render() g:Dmol_pov(m) end",
+      "render()",
+      "g:Pov_clean()",
+      'm:addAtom(A, "H")',
+      'g:DlinprogHalfPlanes("x<2", {}, "y<2", {}, {})',
+      "\\end{luadraw*}",
+    ].join("\n"),
+  });
+  await vscode.window.showTextDocument(document);
+  await eventually("dot-call warning on the molecule helper", () =>
+    diagnostics(document.uri).some(
+      (item) =>
+        item.severity === vscode.DiagnosticSeverity.Warning &&
+        item.range.start.line === position(document, "m:addAtom").line,
+    ),
+  );
+  const target = position(document, "g:Pov_clean", 4);
+  assert.ok(!diagnostics(document.uri).some((d) => d.range.contains(target)));
+  const locations = await vscode.commands.executeCommand<
+    (vscode.Location | vscode.LocationLink)[]
+  >("vscode.executeDefinitionProvider", document.uri, target);
+  assert.deepEqual(
+    locations.map((loc) =>
+      path.basename(("targetUri" in loc ? loc.targetUri : loc.uri).fsPath),
+    ),
+    ["luadraw_povray.lua"],
+  );
+  const help = await signature(document, position(document, '"y<2", {}, {'));
+  assert.ok(help);
+  const active = help.signatures[help.activeSignature];
+  const label = active?.parameters[help.activeParameter]?.label;
+  assert.equal(
+    Array.isArray(label) ? active?.label.slice(...label) : label,
+    "out",
+  );
+}
+
 export async function settings(): Promise<void> {
   const document = await fixture("editor.tex");
   await vscode.window.showTextDocument(document);
@@ -243,7 +298,7 @@ export async function settings(): Promise<void> {
       position(document, "g:Dcartesian", 2),
       "Dpolyline2",
     ),
-    "The graph instance must offer the LuaDraw 3.7 Dpolyline2 method",
+    "The graph instance must offer the Dpolyline2 method",
   );
   assert.ok(await hover(), "Missing English method hover");
   assert.match(

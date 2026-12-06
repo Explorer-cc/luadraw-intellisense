@@ -5,12 +5,21 @@ const development = [
   "**/catalog/curated/**",
   "**/catalog/sources/**",
   "**/luadraw-src*/**",
+  "**/luadraw-v*-src/**",
   "**/luadraw-LSP-Ref*/**",
 ];
 const restrict = (group) => ["error", { patterns: [{ group }] }];
 
 export default tseslint.config(
-  { ignores: ["dist/**", "node_modules/**"] },
+  {
+    ignores: [
+      "dist/**",
+      "node_modules/**",
+      "luadraw-src-v*/**",
+      "luadraw-v*-src/**",
+      "luadraw-LSP-Ref*/**",
+    ],
+  },
   ...tseslint.configs.recommended,
   {
     files: ["**/*.ts"],

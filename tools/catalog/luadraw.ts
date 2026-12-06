@@ -35,6 +35,7 @@ const documentedFields: Readonly<
   graph: ["matrix"],
   cpx: ["re", "im"],
   pt3d: ["x", "y", "z"],
+  mol: ["R", "r", "objects"],
 };
 const classOwner = (owner: string): string =>
   owner === "graph-base" || owner === "graph-calc" ? "graph" : owner;
@@ -72,7 +73,7 @@ function requireKey(node: Expression | undefined): string | undefined {
 function source(file: string, node: Node): SourceRef {
   if (!node.loc) throw new Error(`${file}: Lua AST location missing`);
   return {
-    sourceId: "luadraw-3.7",
+    sourceId: "luadraw-3.8",
     file,
     startLine: node.loc.start.line,
     endLine: node.loc.end.line,
@@ -198,7 +199,7 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
     const name = basename(file, ".lua");
     if (inputs.has(name)) throw new Error(`Duplicate module ${name}`);
     const header: SourceRef = {
-      sourceId: "luadraw-3.7",
+      sourceId: "luadraw-3.8",
       file,
       startLine: 1,
       endLine: 1,
@@ -210,11 +211,10 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
     });
   }
   const sty = files.get(styPath);
-  if (sty === undefined || inputs.size !== 33)
-    throw new Error("Expected all 33 LuaDraw modules and package file");
+  if (sty === undefined) throw new Error(`Missing ${styPath}`);
   const bodies = packageBodies(sty);
   const namespaceSource: SourceRef = {
-    sourceId: "luadraw-3.7",
+    sourceId: "luadraw-3.8",
     file: styPath,
     startLine: 64,
     endLine: 64,
@@ -329,6 +329,7 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
       conditions: Condition[],
       hint: Hint,
       depth: number,
+      instanceFunction = false,
     ): void {
       const { owner, name, style, receiver } = target;
       const pendingReason =
@@ -367,7 +368,7 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
           "Reassignment of an already inventoried public member.",
         );
       }
-      if (depth && !runtime && kind !== "field") {
+      if (depth && !runtime && kind !== "field" && !instanceFunction) {
         return reject(
           target,
           kind,
@@ -382,6 +383,7 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
         kind,
         name,
         ...(kind === "method" || kind === "function" ? { style } : {}),
+        ...(instanceFunction ? { dotOnly: true as const } : {}),
         receivers: receiver ? [receiver] : [],
         conditions,
         source: ref,
@@ -389,7 +391,7 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
       entries.set(id, entry);
       declared.set(id, entry);
       hints.set(id, hint);
-      if (!depth && kind !== "field")
+      if ((!depth || instanceFunction) && kind !== "field")
         record.steps.push({
           kind: "install",
           entry: id,
@@ -482,6 +484,62 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
           dest.reason =
             "Module-local declaration, inaccessible through the public tables.";
         }
+        if (
+          module === "luadraw_mol" &&
+          dest.owner === namespace &&
+          dest.name === "CPK" &&
+          init?.type === "TableConstructorExpression"
+        ) {
+          types.set("CPK", {
+            id: "CPK",
+            closed: false,
+            evidence: [source(input.file, init)],
+          });
+          for (const element of init.fields) {
+            if (
+              element.type !== "TableKeyString" ||
+              element.value.type !== "TableConstructorExpression"
+            )
+              throw new Error("Expected named CPK element records");
+            publish(
+              {
+                owner: "CPK",
+                name: element.key.name,
+                style: ".",
+                receiver: "CPK",
+              },
+              "field",
+              element,
+              conditions,
+              { parameters: [] },
+              depth,
+            );
+            if (!types.has("CPKElement"))
+              types.set("CPKElement", {
+                id: "CPKElement",
+                closed: true,
+                evidence: [source(input.file, element.value)],
+              });
+            for (const field of element.value.fields) {
+              if (field.type !== "TableKeyString")
+                throw new Error("Expected a named CPK element field");
+              if (!declared.has(`${module}:CPKElement:field:${field.key.name}`))
+                publish(
+                  {
+                    owner: "CPKElement",
+                    name: field.key.name,
+                    style: ".",
+                    receiver: "CPKElement",
+                  },
+                  "field",
+                  field,
+                  conditions,
+                  { parameters: [] },
+                  depth,
+                );
+            }
+          }
+        }
         const field =
           constructor &&
           expr.type === "MemberExpression" &&
@@ -495,7 +553,21 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
             style: ".",
             receiver: constructor.owner,
           };
-          if (documentedFields[owner]?.includes(dest.name))
+          if (owner === "mol" && init?.type === "FunctionDeclaration") {
+            publish(
+              fieldTarget,
+              "function",
+              node,
+              conditions,
+              {
+                parameters: init.parameters.map((p) =>
+                  p.type === "Identifier" ? p.name : "...",
+                ),
+              },
+              depth,
+              true,
+            );
+          } else if (documentedFields[owner]?.includes(dest.name))
             publish(
               fieldTarget,
               "field",
@@ -606,8 +678,11 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
                   evidence: [source(input.file, st)],
                 });
               } else bindings.delete(expr.name);
+              // A molecule factory attaches closures to its returned local table,
+              // not to a shared class. Other locals in the body are private.
               if (
                 constructor &&
+                constructor.owner !== "mol" &&
                 (init?.type === "TableConstructorExpression" ||
                   ((init?.type === "CallExpression" ||
                     init?.type === "TableCallExpression") &&
@@ -627,8 +702,20 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
               explore(init.body, new Map(bindings), conditions, depth + 1);
           }
         } else if (st.type === "FunctionDeclaration" && st.identifier) {
-          report(st.identifier, st, st, st.isLocal);
           const dest = target(st.identifier);
+          // CPK is already installed when the first graph3d assignment is reached.
+          // Unlike a guarded extension, this module stops if the receiver is nil.
+          const moleculeFactory =
+            module === "luadraw_mol" &&
+            dest?.receiver === "graph3d" &&
+            dest.name === "newMol" &&
+            !depth;
+          if (moleculeFactory)
+            conditions = [
+              ...conditions,
+              { kind: "bound", name: "graph3d", required: "assign" },
+            ];
+          report(st.identifier, st, st, st.isLocal);
           const owner = dest?.receiver;
           const ctor =
             owner &&
@@ -637,6 +724,22 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
               (owner === "pt3d" && dest.name === "M"))
               ? { owner, locals: new Set<string>() }
               : undefined;
+          if (moleculeFactory) {
+            const result = st.body.find((s) => s.type === "ReturnStatement")
+              ?.arguments[0];
+            if (result?.type !== "Identifier")
+              throw new Error("Expected newMol to return its instance table");
+            types.set("mol", {
+              id: "mol",
+              closed: true,
+              evidence: [source(input.file, st)],
+            });
+            explore(st.body, new Map(bindings), conditions, depth + 1, {
+              owner: "mol",
+              locals: new Set([result.name]),
+            });
+            continue;
+          }
           const nested =
             module === "luadraw_central_perspective" &&
             dest?.name === "central_perspective"
@@ -671,8 +774,17 @@ export function extractLuaDraw(files: ReadonlyMap<string, string>): {
       }
     }
     const bindings = new Map([[namespace, namespace]]);
-    for (const body of input.bodies)
-      explore(body.statements, bindings, body.conditions);
+    for (const body of input.bodies) {
+      // luadraw_mol reads pt3d.vecI and its siblings before publishing anything.
+      const conditions: Condition[] =
+        module === "luadraw_mol"
+          ? [
+              ...body.conditions,
+              { kind: "bound", name: "pt3d", required: "index" },
+            ]
+          : body.conditions;
+      explore(body.statements, bindings, conditions);
+    }
     if (
       module === "luadraw_graph2d" &&
       (record.returns?.kind !== "ref" || record.returns.name !== "graph")

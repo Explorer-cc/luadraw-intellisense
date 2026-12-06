@@ -1,0 +1,543 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_base:graph:method:Graphheight",
+      "summary": "Returns the height of the drawing area in cm (window height times yscale, margins excluded).",
+      "description": "Computed as (Ymax - Ymin) * Yscale. Inherited by every graph instance (graph and graph3d).",
+      "signatures": [
+        {
+          "id": "luadraw_base:graph:method:Graphheight/form-1",
+          "label": "graph:Graphheight()",
+          "parameters": [],
+          "returns": [
+            {
+              "type": {
+                "kind": "number"
+              },
+              "description": "number"
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_base.lua",
+          "startLine": 70,
+          "endLine": 72
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+          "startLine": 226,
+          "endLine": 247
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_base:graph:method:Graphwidth",
+      "summary": "Returns the width of the drawing area in cm (window width times xscale, margins excluded).",
+      "description": "Computed as (Xmax - Xmin) * Xscale. Inherited by every graph instance (graph and graph3d).",
+      "signatures": [
+        {
+          "id": "luadraw_base:graph:method:Graphwidth/form-1",
+          "label": "graph:Graphwidth()",
+          "parameters": [],
+          "returns": [
+            {
+              "type": {
+                "kind": "number"
+              },
+              "description": "number"
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_base.lua",
+          "startLine": 66,
+          "endLine": 68
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+          "startLine": 226,
+          "endLine": 247
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_base:graph:method:clean",
+      "summary": "Legacy routine intended to split a sequence into drawable runs.",
+      "description": "The implementation attempts to split at unconvertible points and points whose converted coordinates exceed the TikZ size cutoff.",
+      "signatures": [],
+      "examples": [],
+      "limitations": [
+        "No safe drawing signature is offered: the stock routine calls an unresolved global toComplex for nonempty input and writes accepted points using an unbound index i."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_base.lua",
+          "startLine": 87,
+          "endLine": 126
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_base:graph:method:coord",
+      "summary": "Converts user (window) coordinates (x, y) to TikZ graphic coordinates in cm, applying the post-processing functions first.",
+      "description": "If the instance's post_processing list is non-empty, its functions are applied to (x, y) in reverse insertion order (last registered first) before the conversion. The conversion itself is ((x - Xmin) * Xscale, (y - Ymin) * Yscale), i.e. the lower-left corner of the window (margins excluded) maps to (0,0) and 1 user unit maps to Xscale/Yscale cm. Returns two numbers. strCoord is the string-forming wrapper.",
+      "signatures": [
+        {
+          "id": "luadraw_base:graph:method:coord/form-1",
+          "label": "graph:coord(x, y)",
+          "parameters": [
+            {
+              "name": "x",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Abscissa in the user coordinate system.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Ordinate in the user coordinate system.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "number"
+              },
+              "description": "Horizontal export coordinate in centimetres."
+            },
+            {
+              "type": {
+                "kind": "number"
+              },
+              "description": "Vertical export coordinate in centimetres."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_base.lua",
+          "startLine": 75,
+          "endLine": 80
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+          "startLine": 226,
+          "endLine": 247
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_base:graph:method:new",
+      "summary": "Initialize graph geometry.",
+      "description": "Creates a fresh geometry record with a 2D window, margins, scales, and frame settings. The graph constructor uses this layer internally.",
+      "signatures": [
+        {
+          "id": "new",
+          "label": "graph:new([options])",
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Method-specific options.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "graph.new.base"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "table"
+              },
+              "description": "New intermediate graph record."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_base.lua",
+          "startLine": 21,
+          "endLine": 62
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+          "startLine": 185,
+          "endLine": 215
+        }
+      ],
+      "review": "verified",
+      "returnBehavior": {
+        "kind": "fresh"
+      }
+    },
+    {
+      "id": "luadraw_base:graph:method:strCoord",
+      "summary": "Returns the string \"(u,v)\" of the TikZ (cm) coordinates of the user point (x, y).",
+      "description": "Calls coord and formats both results with luadraw.strReal, producing e.g. \"(2.25,-1)\".",
+      "signatures": [
+        {
+          "id": "luadraw_base:graph:method:strCoord/form-1",
+          "label": "graph:strCoord(x, y)",
+          "parameters": [
+            {
+              "name": "x",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Abscissa in the user coordinate system.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "y",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Ordinate in the user coordinate system.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "string"
+              },
+              "description": "string"
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_base.lua",
+          "startLine": 82,
+          "endLine": 85
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+          "startLine": 226,
+          "endLine": 247
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_base:luadraw:constant:version",
+      "summary": "Numeric version of the LuaDraw runtime (3.8).",
+      "description": "The base module sets luadraw.version to the number 3.8 when loaded.",
+      "signatures": [],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_base.lua",
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "README.md",
+          "startLine": 2,
+          "endLine": 2
+        }
+      ],
+      "review": "verified",
+      "valueType": {
+        "kind": "number"
+      }
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "graph.new.base",
+      "fields": [
+        {
+          "name": "window",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 6,
+            "allowExtra": true
+          },
+          "description": "2D extents and scales: {xMin, xMax, yMin, yMax, xScale, yScale}. Missing items take their individual defaults.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_base.lua",
+              "startLine": 29,
+              "endLine": 39
+            }
+          ],
+          "defaultText": "{-5, 5, -5, 5, 1, 1}"
+        },
+        {
+          "name": "margin",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "optionalTail": 0,
+                "allowExtra": true
+              }
+            ]
+          },
+          "description": "Margins in centimeters: a common number, or {top, right, bottom, left}. The first four table items are required for the sum; extra items are ignored.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_base.lua",
+              "startLine": 30,
+              "endLine": 41
+            }
+          ],
+          "defaultText": "{0.5, 0.5, 0.5, 0.5}",
+          "constraints": [
+            {
+              "kind": "type",
+              "effect": "error",
+              "message": "margin needs a number or four leading numeric values in top, right, bottom, left order.",
+              "evidence": [
+                {
+                  "sourceId": "luadraw-3.8",
+                  "file": "files/luadraw_base.lua",
+                  "startLine": 30,
+                  "endLine": 36
+                }
+              ],
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ],
+                    "optionalTail": 0,
+                    "allowExtra": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 3,
+            "allowExtra": true
+          },
+          "description": "Requested {width, height, ratio}, including margins. Missing height uses width; missing ratio retains the scale ratio. A ratio of zero leaves the scales independent.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_base.lua",
+              "startLine": 43,
+              "endLine": 59
+            }
+          ],
+          "defaultText": "nil"
+        },
+        {
+          "name": "bg",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ background color; an empty string leaves the background unpainted.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_base.lua",
+              "startLine": 26,
+              "endLine": 26
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph.lua",
+              "startLine": 73,
+              "endLine": 81
+            }
+          ],
+          "defaultText": "\"\"",
+          "insertDefault": ""
+        },
+        {
+          "name": "border",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Draw a frame around the graph including its margins.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_base.lua",
+              "startLine": 27,
+              "endLine": 27
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph.lua",
+              "startLine": 73,
+              "endLine": 77
+            }
+          ],
+          "defaultText": "false",
+          "insertDefault": false
+        },
+        {
+          "name": "bbox",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Set a TikZ bounding box and clip to it. With false, LuaDraw instead clips individual supported primitives to the 2D viewport.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_base.lua",
+              "startLine": 28,
+              "endLine": 28
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph.lua",
+              "startLine": 588,
+              "endLine": 618
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+              "startLine": 206,
+              "endLine": 206
+            }
+          ],
+          "defaultText": "true",
+          "insertDefault": true
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_base.lua",
+          "startLine": 21,
+          "endLine": 62
+        }
+      ]
+    }
+  ]
+}

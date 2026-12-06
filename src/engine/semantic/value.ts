@@ -26,7 +26,6 @@ export interface LocalFunction {
   declaration: FunctionDeclaration;
   captures: ReadonlyMap<string, string>;
   range: Span;
-  summary?: { captures: readonly Value[]; values: readonly Value[] };
 }
 
 export type Value =
@@ -44,7 +43,6 @@ export type Value =
       exhaustive?: true;
     }
   | { kind: "function"; fn: LocalFunction }
-  | { kind: "slot"; index: number }
   | ObjectValue
   | { kind: "union"; values: readonly Value[] };
 
@@ -93,8 +91,6 @@ export function equalValue(a: Value, b: Value): boolean {
       );
     case "function":
       return b.kind === "function" && a.fn === b.fn;
-    case "slot":
-      return b.kind === "slot" && a.index === b.index;
     case "api":
       return (
         b.kind === "api" &&
@@ -141,7 +137,6 @@ export function truth(value: Value): boolean | undefined {
     case "boolean":
       return value.literal;
     case "unknown":
-    case "slot":
       return undefined;
     case "api":
       return value.presence === "possible"

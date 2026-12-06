@@ -1,0 +1,2273 @@
+[
+  {
+    "id": "luadraw_transformations3d:luadraw:function:dproj3d",
+    "summary": "Orthogonal projection onto a line.",
+    "description": "The projected point is B + ((A-B).u / u.u)*u with B, u the line elements. Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:dproj3d:1",
+        "label": "luadraw.dproj3d(L, d)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "description": "line {A, u}: a 3D point on the line and a non-zero direction vector",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "The input shape with points projected orthogonally. No result when a supplied line is missing its anchor or has no usable direction."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 110,
+        "endLine": 126
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 18,
+        "endLine": 24
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:dsym3d",
+    "summary": "Orthogonal symmetry about a line.",
+    "description": "The reflected point is 2*(B + ((A-B).u/u.u)*u) - A, i.e. twice the foot of the perpendicular minus the point. Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:dsym3d:1",
+        "label": "luadraw.dsym3d(L, d)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "description": "line {A, u}: a point on the axis and a non-zero direction vector",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point reflected through the line d"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 183,
+        "endLine": 199
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 37,
+        "endLine": 44
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:ftransform3d",
+    "review": "verified",
+    "summary": "Image of a geometric object under an arbitrary function.",
+    "description": "Maps a point directly. For a polyhedron, copies facets and maps vertices. In lists, skips nil callback results and removes empty components; returns no value for an empty overall point list.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:ftransform3d#1",
+        "label": "luadraw.ftransform3d(L, f)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "description": "A 3D point, polyhedron, list of points, or list of point lists.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "f",
+            "type": {
+              "kind": "function"
+            },
+            "description": "map called as f(A) for each 3D point A; must return a pt3d, or nil/nothing to drop the point",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "table"
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed geometry of the input form. See the description for degenerate inputs."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 3,
+        "endLine": 15
+      }
+    ]
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:inv3d",
+    "review": "verified",
+    "summary": "Inversion with respect to a sphere.",
+    "description": "Inverts each point through the sphere. The center has no image and is skipped in point lists. If radius is missing, nonnumeric, or nonpositive, the function returns no value.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:inv3d#1",
+        "label": "luadraw.inv3d(L, radius, center)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "description": "A 3D point, polyhedron, list of points, or list of point lists.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "radius",
+            "type": {
+              "kind": "number"
+            },
+            "description": "radius of the inversion sphere (must be > 0)",
+            "optional": false,
+            "nil": true,
+            "constraints": [
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "number"
+                },
+                "effect": "no-effect",
+                "message": "A nonnumeric radius produces no inversion.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_transformations3d.lua",
+                    "startLine": 277,
+                    "endLine": 292
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "center",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "center of the inversion sphere",
+            "optional": true,
+            "nil": true,
+            "defaultText": "pt3d.Origin"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "table"
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed geometry of the input form. See the description for degenerate inputs."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 277,
+        "endLine": 292
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 57,
+        "endLine": 59
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ]
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:inv_projstereo",
+    "review": "verified",
+    "summary": "Inverse stereographic projection from a plane back onto the sphere.",
+    "description": "Recomputes the pole on the sphere along the direction from the center to N. Intersects each line through the pole with the sphere, choosing the other intersection using a distance tolerance of 1e-10.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:inv_projstereo#1",
+        "label": "luadraw.inv_projstereo(L, S, N)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "points of a single plane orthogonal to the axis (C, N)",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "S",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "number"
+                }
+              ]
+            },
+            "description": "sphere {C, r}",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "N",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "pole of the projection (point of the sphere)",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Inverse image in the input form, with nil point results omitted from lists."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The line must supply an intersection for the distance test. In particular, do not pass the pole itself as a point to map."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 310,
+        "endLine": 325
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 61,
+        "endLine": 65
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_lines3d.lua",
+        "startLine": 419,
+        "endLine": 431
+      }
+    ]
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:proj3d",
+    "summary": "Orthogonal projection onto a plane.",
+    "description": "Implemented via ld.ftransform3d with the per-point map A + ((B-A).u / u.u)*u where B is the plane anchor and u its normal (u need not be unit). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:proj3d:1",
+        "label": "luadraw.proj3d(L, P)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "P",
+            "description": "plane {A, n}: a 3D point A in the plane and a non-zero normal vector n",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "The input shape with points projected orthogonally. No result when a supplied plane is missing its anchor or has no usable normal."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 51,
+        "endLine": 67
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 18,
+        "endLine": 24
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:proj3dO",
+    "review": "verified",
+    "summary": "Projection onto a plane along a given direction.",
+    "description": "Projects each point along a line parallel to v. A direction parallel to the plane produces no finite point image.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:proj3dO#1",
+        "label": "luadraw.proj3dO(L, P, v)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "description": "A 3D point, polyhedron, list of points, or list of point lists.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "P",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "plane {A, n}: a 3D point A in the plane and a non-zero normal vector n",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "non-zero projection direction (not parallel to the plane)",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "table"
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed geometry of the input form. See the description for degenerate inputs."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 91,
+        "endLine": 108
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 17,
+        "endLine": 23
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ]
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:projstereo",
+    "review": "verified",
+    "summary": "Stereographic projection from a sphere pole onto a plane.",
+    "description": "Recomputes the pole on the sphere along the direction from the center to N. Projects each point along the line through that pole; a line parallel to the projection plane has no image. Intended for points on the sphere, but does not verify membership.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:projstereo#1",
+        "label": "luadraw.projstereo(L, S, N, h)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "points on the sphere S (point, list or list of lists)",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "S",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "number"
+                }
+              ]
+            },
+            "description": "sphere {C, r}: center (pt3d) and radius",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "N",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "point of the sphere used as projection pole (repositioned internally onto the sphere along C + r*normalize(N-C))",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "h",
+            "type": {
+              "kind": "number"
+            },
+            "description": "signed offset of the projection plane along the axis C->N: the plane passes through I = C + h*normalize(N-C) (h = 0 equatorial plane, h = -r plane tangent at the opposite pole)",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Projected geometry in the input form, or no result if no point has an image."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 294,
+        "endLine": 308
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 61,
+        "endLine": 65
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_lines3d.lua",
+        "startLine": 369,
+        "endLine": 372
+      }
+    ]
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:psym3d",
+    "summary": "Central symmetry about a point.",
+    "description": "Point reflection (half-turn). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:psym3d:1",
+        "label": "luadraw.psym3d(L, point)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "point",
+            "description": "center of the symmetry",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point mapped to 2*point - A; nothing when point or L is nil"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 201,
+        "endLine": 212
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 37,
+        "endLine": 44
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:px",
+    "summary": "Orthogonal projection onto the x-axis.",
+    "description": "Shorthand for ld.dproj3d(L, {pt3d.Origin, pt3d.vecI}). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:px:1",
+        "label": "luadraw.px(L)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point replaced by (x, 0, 0)"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 128,
+        "endLine": 132
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 26,
+        "endLine": 35
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:pxy",
+    "summary": "Orthogonal projection onto the plane z = z0.",
+    "description": "Shorthand for ld.proj3d(L, {pt3d.M(0,0,z0), pt3d.vecK}). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:pxy:1",
+        "label": "luadraw.pxy(L, z0)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "z0",
+            "description": "height of the target plane",
+            "type": {
+              "kind": "number"
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point replaced by its projection onto the plane z = z0"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 69,
+        "endLine": 74
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 26,
+        "endLine": 35
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:pxz",
+    "summary": "Orthogonal projection onto the plane y = y0.",
+    "description": "Shorthand for ld.proj3d(L, {pt3d.M(0,y0,0), pt3d.vecJ}). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:pxz:1",
+        "label": "luadraw.pxz(L, y0)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "y0",
+            "description": "position of the target plane",
+            "type": {
+              "kind": "number"
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point replaced by its projection onto the plane y = y0"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 83,
+        "endLine": 88
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 26,
+        "endLine": 35
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:py",
+    "summary": "Orthogonal projection onto the y-axis.",
+    "description": "Shorthand for ld.dproj3d(L, {pt3d.Origin, pt3d.vecJ}). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:py:1",
+        "label": "luadraw.py(L)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point replaced by (0, y, 0)"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 134,
+        "endLine": 138
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 26,
+        "endLine": 35
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:pyz",
+    "summary": "Orthogonal projection onto the plane x = x0.",
+    "description": "Shorthand for ld.proj3d(L, {pt3d.M(x0,0,0), pt3d.vecI}). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:pyz:1",
+        "label": "luadraw.pyz(L, x0)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "x0",
+            "description": "position of the target plane",
+            "type": {
+              "kind": "number"
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point replaced by its projection onto the plane x = x0"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 76,
+        "endLine": 81
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 26,
+        "endLine": 35
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:pz",
+    "summary": "Orthogonal projection onto the z-axis.",
+    "description": "Shorthand for ld.dproj3d(L, {pt3d.Origin, pt3d.vecK}). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:pz:1",
+        "label": "luadraw.pz(L)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point replaced by (0, 0, z)"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 140,
+        "endLine": 144
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 26,
+        "endLine": 35
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:rotate3d",
+    "review": "verified",
+    "summary": "Rotation about an axis, angle in degrees.",
+    "description": "Normalizes the axis direction and uses Rodrigues’ rotation formula. The supplied angle is in degrees.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:rotate3d#1",
+        "label": "luadraw.rotate3d(L, angle, d)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "description": "A 3D point, polyhedron, list of points, or list of point lists.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "angle",
+            "type": {
+              "kind": "number"
+            },
+            "description": "rotation angle in degrees (positive = direct rotation around the axis direction)",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "d",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "axis {A, u}: a 3D point A on the axis and a non-zero direction vector u orienting it",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "table"
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed geometry of the input form. See the description for degenerate inputs."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 228,
+        "endLine": 244
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 45,
+        "endLine": 51
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ]
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:rotateaxe3d",
+    "review": "verified",
+    "summary": "Rotation sending one vector onto another.",
+    "description": "Returns L unchanged when either vector is nil or the two vectors are equal. Otherwise it normalizes them and uses their cross product as rotation axis. For (nearly) parallel vectors it falls back to the cross product with vecI, then vecJ.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:rotateaxe3d#1",
+        "label": "luadraw.rotateaxe3d(L, v1, v2, center)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "description": "A 3D point, polyhedron, list of points, or list of point lists.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v1",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "non-zero source vector (normalized internally)",
+            "optional": false,
+            "nil": true
+          },
+          {
+            "name": "v2",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "non-zero target vector (normalized internally)",
+            "optional": false,
+            "nil": true
+          },
+          {
+            "name": "center",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "point the rotation axis passes through",
+            "optional": true,
+            "nil": true,
+            "defaultText": "pt3d.Origin"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "table"
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed geometry of the input form. See the description for degenerate inputs."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": ["Non-nil zero vectors are not supported."],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 260,
+        "endLine": 275
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 45,
+        "endLine": 51
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ]
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:scale3d",
+    "summary": "Homothety (uniform scaling) with a given center and ratio.",
+    "description": "Negative ratios also work (point reflection composed with scaling). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:scale3d:1",
+        "label": "luadraw.scale3d(L, k, center)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "k",
+            "description": "ratio of the homothety",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "center",
+            "description": "center of the homothety",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "pt3d.Origin"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point mapped to center + k*(A - center)"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 246,
+        "endLine": 258
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 54,
+        "endLine": 56
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:shift3d",
+    "summary": "Translation by a vector.",
+    "description": "Simplest of the ftransform3d family; also used to move point clouds to a local origin (e.g. inside ld.cvx_hull3dcoplanar). Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:shift3d:1",
+        "label": "luadraw.shift3d(L, u)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "u",
+            "description": "translation vector",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point mapped to A + u; nothing when u is nil"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 215,
+        "endLine": 226
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 68,
+        "endLine": 70
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:sym3d",
+    "summary": "Orthogonal symmetry (reflection) about a plane.",
+    "description": "Per-point map A + 2*((B-A).n / n.n)*n with B the plane anchor and n its normal. Also accepts a polyhedron with vertices and facets: it transforms the vertices and copies the facets.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:sym3d:1",
+        "label": "luadraw.sym3d(L, P)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "3D point, list of 3D points (facet) or list of lists of 3D points",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "P",
+            "description": "plane {A, n}: a 3D point A in the plane and a non-zero normal vector n",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "same shape as L, each point reflected through the plane P"
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 146,
+        "endLine": 162
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 37,
+        "endLine": 44
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_transformations3d:luadraw:function:sym3dO",
+    "review": "verified",
+    "summary": "Symmetry about a plane along a given direction.",
+    "description": "Reflects each point along v so the midpoint of the point and its image is on the plane. A direction parallel to the plane produces no finite point image.",
+    "signatures": [
+      {
+        "id": "luadraw_transformations3d:luadraw:function:sym3dO#1",
+        "label": "luadraw.sym3dO(L, P, v)",
+        "preferred": true,
+        "parameters": [
+          {
+            "name": "L",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "pt3d"
+                  }
+                },
+                {
+                  "kind": "array",
+                  "element": {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    }
+                  }
+                },
+                {
+                  "kind": "table"
+                }
+              ]
+            },
+            "description": "A 3D point, polyhedron, list of points, or list of point lists.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "P",
+            "type": {
+              "kind": "tuple",
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                },
+                {
+                  "kind": "ref",
+                  "name": "pt3d"
+                }
+              ]
+            },
+            "description": "plane {A, n}: a 3D point A in the plane and a non-zero normal vector n",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "type": {
+              "kind": "ref",
+              "name": "pt3d"
+            },
+            "description": "non-zero symmetry direction (not parallel to the plane)",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "pt3d"
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      }
+                    },
+                    {
+                      "kind": "array",
+                      "element": {
+                        "kind": "array",
+                        "element": {
+                          "kind": "ref",
+                          "name": "pt3d"
+                        }
+                      }
+                    },
+                    {
+                      "kind": "table"
+                    }
+                  ]
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Transformed geometry of the input form. See the description for degenerate inputs."
+          }
+        ]
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 164,
+        "endLine": 181
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-7-Matrix-Calculus-Transformations-Some-Mathematical-Functions.tex",
+        "startLine": 36,
+        "endLine": 43
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_transformations3d.lua",
+        "startLine": 18,
+        "endLine": 49
+      }
+    ]
+  }
+]

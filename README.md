@@ -2,9 +2,11 @@
 
 English · [简体中文](README.zh-CN.md)
 
-LuaDraw 3.7 editing support for VS Code on Windows: completion, English hover documentation, signature help, diagnostics, and Go to Definition for methods. The extension analyzes only `luadraw` and `luadraw*` environments in the current TeX document. It never runs Lua or TeX, scans the workspace, or inserts imports.
+LuaDraw 3.8 editing support for VS Code on Windows: completion, English hover documentation, signature help, diagnostics, and Go to Definition for methods. The extension analyzes only `luadraw` and `luadraw*` environments in the current TeX document. It never runs Lua or TeX, scans the workspace, or inserts imports.
 
 ![VS Code showing the documentation and call signature for g:Dpolyline in a LaTeX document](docs/images/dpolyline-hover.png)
+
+The 3.8 catalog includes `luadraw_hyperbolicg` (hyperbolic geometry) and `luadraw_mol` (ball-and-stick molecules). `require "luadraw_hyperbolicg"` enables `g:Dhg_line(A, B)` on a graph. For molecules, use `\usepackage[3d]{luadraw}`, load `luadraw_mol`, and call `g:newMol(R, r)` on a 3D graph.
 
 ## Try it
 
@@ -29,6 +31,8 @@ g:Dpolyline({0, 1, 2}, "red")
 Type `g:` to list methods, accept a completion, and press Tab to move between required arguments. Hover over `Dpolyline` to see both calling forms. In supported option tables, completion suggests fields and values; hover shows field documentation and defaults. APIs that require another module are labeled. Type `require("luadraw_` to see matching module names; the extension never adds a `require` statement for you.
 
 Press **F12** or **Ctrl+click** on `Dpolyline` to open its declaration in your installed LuaDraw source. Before `require "luadraw_decorations"` the target is the core method; after the load it is the extension method. If either implementation can run after a conditional load, VS Code offers both. Navigation requires a trusted workspace, `kpsewhich` on `PATH`, and a matching local declaration. Hover and the other editing features do not need them.
+
+Both the `kpsewhich` executable and the Lua source must be outside every open workspace folder. For a saved TeX document, neither may be in or below the document’s directory. A matching file reported by `kpsewhich` in one of these locations is not a navigation target.
 
 Search for `luadrawLsp` in Settings to configure completion, hover, and signature help independently. Diagnostics have three separate switches; turn off all three to disable diagnostics:
 

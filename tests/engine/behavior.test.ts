@@ -27,7 +27,98 @@ function fixture(
   return { engine, text, offset, diagnostics, labels };
 }
 
-describe("embedded LuaDraw 3.7 editor behavior", () => {
+describe("embedded LuaDraw 3.8 editor behavior", () => {
+  it("resolves hyperbolic methods only after loading their extension", () => {
+    const graph = "local g=luadraw.graph:new{}\n";
+    const call = "g:Dhg_¦line(A,B)";
+    const missing = fixture(block(graph + call));
+    expect(missing.diagnostics()).toContainEqual(
+      expect.objectContaining({
+        code: "missing-extension",
+        message: expect.stringContaining("luadraw_hyperbolicg"),
+      }),
+    );
+    expect(missing.engine.definitions(uri, missing.offset)).toEqual([]);
+    const loaded = fixture(
+      block(graph + 'require "luadraw_hyperbolicg"\n' + call),
+    );
+    expect(loaded.engine.definitions(uri, loaded.offset)).toMatchObject([
+      { name: "Dhg_line", module: "luadraw_hyperbolicg", owner: "graph" },
+    ]);
+    expect(loaded.engine.hover(uri, loaded.offset)?.markdown).toMatch(
+      /hyperbolic|geodesic/i,
+    );
+  });
+
+  it("navigates Dangle to the core or decorations declaration at the use site", () => {
+    const graph = "local g=luadraw.graph:new{}\n";
+    const call = "g:D¦angle(B,A,C,r)";
+    for (const [prefix, module] of [
+      ["", "luadraw_graph"],
+      ['require "luadraw_decorations"\n', "luadraw_decorations"],
+    ]) {
+      const sample = fixture(block(graph + prefix + call));
+      expect(sample.engine.definitions(uri, sample.offset)).toMatchObject([
+        { module, name: "Dangle" },
+      ]);
+    }
+  });
+
+  it("keeps molecule construction helpers on the returned molecule", () => {
+    const setup =
+      'require "luadraw_mol"\nlocal g=luadraw.graph3d:new{}\nlocal m=g:newMol(0.3,0.1)\n';
+    const molecule = fixture(block(setup + "m.¦"), "3d");
+    expect(molecule.labels()).toEqual(
+      expect.arrayContaining(["addAtom", "addBond"]),
+    );
+    const colon = fixture(block(setup + "m:¦"), "3d");
+    expect(colon.labels()).not.toContain("addBond");
+    const graph = fixture(block(setup + "g:¦"), "3d");
+    expect(graph.labels()).toContain("Dmol");
+    expect(graph.labels()).not.toContain("addAtom");
+    const element = fixture(block(setup + "luadraw.CPK.O.¦"), "3d");
+    expect(element.labels()).toEqual(
+      expect.arrayContaining(["color", "scale"]),
+    );
+    const twoD = fixture(block('require "luadraw_mol"\nluadraw.¦'));
+    expect(twoD.labels()).not.toContain("CPK");
+  });
+
+  it("treats false as a single bond but warns on unsupported multiplicities", () => {
+    const sample = fixture(
+      block(
+        [
+          'require "luadraw_mol"',
+          "local g = luadraw.graph3d:new{}",
+          "local m = g:newMol(0.3, 0.1)",
+          "local bond = {luadraw.pt3d.M(0,0,0), luadraw.pt3d.M(1,0,0)}",
+          ...["false", "nil", "1", "2", "3", "true", "4"].map(
+            (n) => `m.addBond(bond, nil, nil, ${n})`,
+          ),
+        ].join("\n"),
+      ),
+      "3d",
+    );
+    expect(
+      sample
+        .diagnostics()
+        .filter(({ severity }) => severity === "warning")
+        .map(({ range }) => sample.text.slice(range.start, range.end)),
+    ).toEqual(["true", "4"]);
+  });
+
+  it("offers the explicit coordinate-grid overload without rejecting the call", () => {
+    const sample = fixture(
+      block("local ld=luadraw\nld.implicit(f,¦{{0,1,2},{0,1}})"),
+    );
+    expect(
+      sample.engine
+        .signature(uri, sample.offset)
+        ?.signatures.some((signature) => signature.parameters.length === 2),
+    ).toBe(true);
+    expect(sample.diagnostics()).toEqual([]);
+  });
+
   it("infers constructor helpers and parameter passthrough without inventing a 3D receiver", () => {
     const sample = fixture(
       block(

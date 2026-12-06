@@ -1,0 +1,6194 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_graph2d:graph:method:DaxeX",
+      "summary": "Draws a graduated x-axis (horizontal by default): reference point A on the axis and abscissa step xpas, delegating to Dgradline.",
+      "description": "Thin wrapper over Dgradline({A, xpas}, options) performing the x-axis-specific defaulting and coordinate conversions; mylabels positions map to A + pos*xpas.",
+      "signatures": [
+        {
+          "id": "luadraw_graph2d:graph:method:DaxeX/default",
+          "label": "graph:DaxeX(d, options)",
+          "parameters": [
+            {
+              "name": "d",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              },
+              "description": "Origin point and tick spacing (a zero step is replaced by 1).",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{0,1}"
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing, tick and labeling options for this method.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "graph.DaxeX"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [
+        "g:DaxeX({0, 1}, {limits={-4,4}, legend=\"$x$\", arrows=\"->\"})\ng:DaxeX() -- default axis through the origin, step 1"
+      ],
+      "limitations": [
+        "Per-call use_siunitx and nbdeci do not control number formatting; change luadraw.siunitx and luadraw.digits instead."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 370,
+          "endLine": 439
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1342,
+          "endLine": 1398
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 295,
+          "endLine": 365
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_real.lua",
+          "startLine": 35,
+          "endLine": 39
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_graph2d:graph:method:DaxeY",
+      "summary": "Draws a graduated y-axis (vertical by default): reference point A on the axis and ordinate step ypas, delegating to Dgradline.",
+      "description": "Wrapper over Dgradline({A, Z(0,ypas)}, options); mylabels positions map to A + pos*ypas*i.",
+      "signatures": [
+        {
+          "id": "luadraw_graph2d:graph:method:DaxeY/default",
+          "label": "graph:DaxeY(d, options)",
+          "parameters": [
+            {
+              "name": "d",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              },
+              "description": "Origin point and tick spacing (a zero step is replaced by 1).",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{0,1}"
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing, tick and labeling options for this method.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "graph.DaxeY"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": ["g:DaxeY({0, 1}, {legend=\"$y$\", arrows=\"->\"})"],
+      "limitations": [
+        "Per-call use_siunitx and nbdeci do not control number formatting; change luadraw.siunitx and luadraw.digits instead."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 441,
+          "endLine": 518
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1342,
+          "endLine": 1398
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 295,
+          "endLine": 365
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_real.lua",
+          "startLine": 35,
+          "endLine": 39
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_graph2d:graph:method:Daxes",
+      "summary": "Draw Cartesian axes or a graduated frame.",
+      "description": "Draws the x and y axes with optional ticks, tick labels, legends, and a grid. Fields with two values are ordered x then y, except grid uses {vertical, horizontal}. Daxes fills in defaults on the supplied options table.",
+      "signatures": [
+        {
+          "id": "draw",
+          "label": "g:Daxes([d, options])",
+          "parameters": [
+            {
+              "name": "d",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "optionalTail": 0,
+                "allowExtra": false
+              },
+              "description": "{intersection, xStep, yStep}; defaults to {0, 1, 1}. Zero steps are replaced with 1.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{0, 1, 1}",
+              "constraints": [
+                {
+                  "kind": "type",
+                  "effect": "no-effect",
+                  "message": "Daxes draws nothing when the axis descriptor is not a three-item list.",
+                  "evidence": [
+                    {
+                      "sourceId": "luadraw-3.8",
+                      "file": "files/luadraw_graph2d.lua",
+                      "startLine": 522,
+                      "endLine": 531
+                    }
+                  ],
+                  "type": {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ],
+                    "optionalTail": 0,
+                    "allowExtra": false
+                  }
+                }
+              ]
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Method-specific options.",
+              "optional": true,
+              "nil": true,
+              "optionSet": "graph.Daxes"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [
+        "g:Daxes({0, 1, 1}, {grid = {true, false}, arrows = \"-Stealth\"})"
+      ],
+      "limitations": [
+        "When drawbox is true, layout and grid behavior come from Dgradbox; in particular individual grid directions are not forwarded to its grid."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 520,
+          "endLine": 693
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 695,
+          "endLine": 712
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 787,
+          "endLine": 886
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1253,
+          "endLine": 1328
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_graph2d:graph:method:Dgradbox",
+      "summary": "Draws a graduated frame: a box with a border, ticks and labels on all four sides, optional grid and a title.",
+      "description": "Draws a rectangular frame with graduations on four sides. The bottom and left sides carry tick labels and legends; the top side can carry a title. Optional grid and paired per-axis settings are passed to the axis routines.",
+      "signatures": [
+        {
+          "id": "luadraw_graph2d:graph:method:Dgradbox/default",
+          "label": "graph:Dgradbox(d, options)",
+          "parameters": [
+            {
+              "name": "d",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "optionalTail": 2,
+                "allowExtra": true
+              },
+              "description": "Lower-left corner, upper-right corner and optional x/y tick steps (1 by default; zero is replaced by 1).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing, tick and labeling options for this method.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "graph.Dgradbox"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [
+        "g:Dgradbox({-pi-4*i, pi+4*i, pi/3, 1}, {grid=true, originloc=0, originnum={0,0}, title=\"\\\\textbf{Title}\", legend={\"Legend $x$\",\"Legend $y$\"}})"
+      ],
+      "limitations": [
+        "Per-call use_siunitx and nbdeci do not control number formatting; change luadraw.siunitx and luadraw.digits instead.",
+        "The caller’s limits are overwritten from the input corners, and showaxe does not suppress the frame."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 787,
+          "endLine": 886
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1518,
+          "endLine": 1543
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 295,
+          "endLine": 365
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_real.lua",
+          "startLine": 35,
+          "endLine": 39
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_graph2d:graph:method:Dgradline",
+      "summary": "Draws a fully configurable graduated line: axis segment, ticks (with subdivisions), numeric or custom labels, legend - the engine behind all axes methods.",
+      "description": "Draws the line specified by A and u, with major and optional minor ticks, labels and an optional legend. The graph matrix is applied to the line before drawing; the matrix and changed drawing styles are restored afterwards.",
+      "signatures": [
+        {
+          "id": "luadraw_graph2d:graph:method:Dgradline/default",
+          "label": "graph:Dgradline(d, options)",
+          "parameters": [
+            {
+              "name": "d",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Point A and nonzero direction vector u, with positions measured along A + x*u.",
+              "optional": false,
+              "nil": false,
+              "constraints": [
+                {
+                  "kind": "type",
+                  "type": {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "effect": "no-effect",
+                  "message": "A graduated line needs a point and direction in a two-element table.",
+                  "evidence": [
+                    {
+                      "sourceId": "luadraw-3.8",
+                      "file": "files/luadraw_graph2d.lua",
+                      "startLine": 124,
+                      "endLine": 367
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing, tick and labeling options for this method.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "graph.Dgradline"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [
+        "g:Dgradline({3.25*i, 1+i/2}, {limits={-4,4}, legend=\"Axe\", legendpos=0.5, arrows=\"-stealth\"})\ng:Dgradline({-3, 1}, {labeltext=\"\\\\pi\", labelden=3, unit=2, nbsubdiv=1})"
+      ],
+      "limitations": [
+        "Per-call use_siunitx and nbdeci do not control number formatting; change luadraw.siunitx and luadraw.digits instead."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 124,
+          "endLine": 367
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1399,
+          "endLine": 1475
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 295,
+          "endLine": 365
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_real.lua",
+          "startLine": 35,
+          "endLine": 39
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_graph2d:graph:method:Dgrid",
+      "summary": "Draws a rectangular grid between two opposite corners, with optional secondary (subdivided) grid and per-family visibility.",
+      "description": "Lines are computed from originloc: the covered range is extended to whole steps (ld.nearest) and lines outside [A,B] are skipped. The secondary grid (sub-step = unit/(nbsubdiv+1)) is drawn first with the sub* options, then the main grid with the grid* options and round caps; both are emitted through one Dpath each inside a Saveattr/Restoreattr pair, so the current drawing state is preserved.",
+      "signatures": [
+        {
+          "id": "luadraw_graph2d:graph:method:Dgrid/default",
+          "label": "graph:Dgrid(d, options)",
+          "parameters": [
+            {
+              "name": "d",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "The lower-left and upper-right corners.",
+              "optional": false,
+              "nil": false,
+              "constraints": [
+                {
+                  "kind": "type",
+                  "type": {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "effect": "no-effect",
+                  "message": "The grid needs a pair of real or complex corners.",
+                  "evidence": [
+                    {
+                      "sourceId": "luadraw-3.8",
+                      "file": "files/luadraw_graph2d.lua",
+                      "startLine": 695,
+                      "endLine": 785
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Drawing, tick and labeling options for this method.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "graph.Dgrid"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [
+        "g:Dgrid({0, 10+6*i}, {gridstyle=\"dashed\"})\ng:Dgrid({-5-4*i, 5+4*i})"
+      ],
+      "limitations": [
+        "Supply the corners in lower-left then upper-right order: the line inclusion checks use the original order."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 695,
+          "endLine": 785
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1476,
+          "endLine": 1517
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_graph2d:graph:method:Poslab",
+      "summary": "Returns the compass position (\"E\"..\"NW\") of a label placed at the end of vector dir, seen alpha degrees from the axis direction.",
+      "description": "Computes the export-space angle of dir with g:Arg, subtracts alpha, normalizes to (-180,180] and maps the result into 45-degree sectors, returning one of \"E\", \"NE\", \"N\", \"NW\", \"W\", \"SW\", \"S\", \"SE\". Support routine used by Dgradline to auto-place legends and tick labels; exposed as a method so custom axis code can reuse the sector logic.",
+      "signatures": [
+        {
+          "id": "luadraw_graph2d:graph:method:Poslab/form-1",
+          "label": "graph:Poslab(dir, alpha)",
+          "parameters": [
+            {
+              "name": "dir",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Direction vector the label sits along (complex or real; converted with cpx.toComplex).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "alpha",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Reference angle in degrees subtracted from the export-space direction of dir before sectoring; required - no nil default exists in the source (nil would break the arithmetic), pass 0 for no reference rotation.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "string"
+              },
+              "description": "One of E, NE, N, NW, W, SW, S or SE."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 106,
+          "endLine": 122
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_graph2d:luadraw:constant:defaultlabelshift",
+      "summary": "Default magnitude of the along-axis shift for tick labels (0.1875).",
+      "description": "Daxes uses this offset with grids; Dgradline also uses its magnitude when moving an origin tick label left or right and no nonzero labelshift was specified.",
+      "signatures": [],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1224,
+          "endLine": 1252
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 304,
+          "endLine": 313
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 567,
+          "endLine": 573
+        }
+      ],
+      "review": "verified",
+      "valueType": {
+        "kind": "number"
+      }
+    },
+    {
+      "id": "luadraw_graph2d:luadraw:constant:defaultlegendsep",
+      "summary": "Default distance between the legend and its axis on graduated axes (default 0.2).",
+      "description": "luadraw.defaultlegendsep = 0.2. Default value of the legendsep option of Dgradline (and the axes methods built on it); the legend is placed on the opposite side of the axis from the graduations. Plain value.",
+      "signatures": [],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 24,
+          "endLine": 24
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1224,
+          "endLine": 1252
+        }
+      ],
+      "review": "verified",
+      "valueType": {
+        "kind": "number"
+      }
+    },
+    {
+      "id": "luadraw_graph2d:luadraw:constant:defaultxylabelsep",
+      "summary": "Default distance between tick labels and tick marks on graduated axes (default 0, in cm).",
+      "description": "luadraw.defaultxylabelsep = 0. Used as the default of the xylabelsep option of Dgradline (and through it of DaxeX/DaxeY/Daxes/Dgradbox). Distances are converted via g:Abs, so the value is in cm. Plain value.",
+      "signatures": [],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 23,
+          "endLine": 23
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1224,
+          "endLine": 1252
+        }
+      ],
+      "review": "verified",
+      "valueType": {
+        "kind": "number"
+      }
+    },
+    {
+      "id": "luadraw_graph2d:luadraw:constant:dollar",
+      "summary": "Whether tick labels produced by gradLabel are wrapped in math-mode dollars (default true).",
+      "description": "luadraw.dollar = true. When true, luadraw.gradLabel wraps numbers and fractions in $...$ (and renders fractions as \\frac{..}{..}); when false it emits plain text like 3/4. Affects all axis graduation labels built through gradLabel. Plain boolean value.",
+      "signatures": [],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1224,
+          "endLine": 1252
+        }
+      ],
+      "review": "verified",
+      "valueType": {
+        "kind": "boolean"
+      }
+    },
+    {
+      "id": "luadraw_graph2d:luadraw:constant:maxGrad",
+      "summary": "Maximum number of main graduations an axis may show before graduation drawing is suppressed (default 100).",
+      "description": "When the computed number of main graduations exceeds this limit, the routine resets the tick index range to the origin instead of drawing the full sequence.",
+      "signatures": [],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1224,
+          "endLine": 1252
+        }
+      ],
+      "review": "verified",
+      "valueType": {
+        "kind": "number"
+      }
+    },
+    {
+      "id": "luadraw_graph2d:luadraw:function:addFrac",
+      "summary": "Adds the integer fractions a/b + c/d and returns the simplified numerator and denominator.",
+      "description": "Computes (a*d + b*c) / (b*d) and reduces it via luadraw.simplifyFrac. Returns two values. Used by Dgradline to step tick label values by unit/labelden.",
+      "signatures": [
+        {
+          "id": "luadraw_graph2d:luadraw:function:addFrac/form-1",
+          "label": "luadraw.addFrac(a, b, c, d)",
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Numerator of the first fraction (integer).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "b",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Denominator of the first fraction (non-zero integer).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Numerator of the second fraction (integer).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "d",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Denominator of the second fraction (non-zero integer).",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "number"
+              },
+              "description": "Simplified signed numerator."
+            },
+            {
+              "type": {
+                "kind": "number"
+              },
+              "description": "Simplified nonnegative denominator."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 39,
+          "endLine": 44
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_graph2d:luadraw:function:gradLabel",
+      "summary": "Formats a tick label from a numerator, denominator and unit text.",
+      "description": "Formats a*text/b with no leading coefficient when it is 1 and text is nonempty. Zero is always formatted as the numeric zero label. The dollar flag controls math-mode delimiters and whether fractions use TeX fraction notation.",
+      "signatures": [
+        {
+          "id": "luadraw_graph2d:luadraw:function:gradLabel/form-1",
+          "label": "luadraw.gradLabel(a, b, text)",
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Numerator (integer; 0 yields the zero label).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "b",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Denominator (integer; 1 hides the fraction bar).",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "text",
+              "type": {
+                "kind": "string"
+              },
+              "description": "Unit text appended to the numerator, or an empty string for a plain number.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "string"
+              },
+              "description": "string"
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [
+        "luadraw.gradLabel(1, 2, \"\\\\pi\")  -- \"$\\\\frac{\\\\pi}{2}$\" with luadraw.dollar = true"
+      ],
+      "limitations": [
+        "Pass the text explicitly for nonzero numerators; use an empty string for no unit."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 46,
+          "endLine": 104
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_graph2d:luadraw:function:simplifyFrac",
+      "summary": "Reduces the integer fraction a/b to lowest terms and returns numerator and denominator.",
+      "description": "Determines the sign from the operands, takes absolute values, and divides both by ld.gcd when both are integers (non-integers are returned as-is with the sign applied). Returns two values: simplified numerator and denominator, e.g. simplifyFrac(6,-4) -> -3, 2. Used by the axis label machinery for fraction ticks (labelden).",
+      "signatures": [
+        {
+          "id": "luadraw_graph2d:luadraw:function:simplifyFrac/form-1",
+          "label": "luadraw.simplifyFrac(a, b)",
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Numerator, expected integer.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "b",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Denominator, expected non-zero integer.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "number"
+              },
+              "description": "Simplified signed numerator."
+            },
+            {
+              "type": {
+                "kind": "number"
+              },
+              "description": "Simplified nonnegative denominator."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Supply a nonzero denominator; the implementation does not validate it."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 27,
+          "endLine": 37
+        }
+      ],
+      "review": "verified"
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "graph.DaxeX",
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 370,
+          "endLine": 439
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1342,
+          "endLine": 1398
+        }
+      ],
+      "fields": [
+        {
+          "name": "showaxe",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Draw the axis line only when the value is 1.",
+          "optional": true,
+          "defaultText": "1",
+          "suggestedValues": [0, 1],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "arrows",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ arrow specification for the axis.",
+          "optional": true,
+          "defaultText": "\"-\"",
+          "suggestedValues": ["-", "->", "<-", "<->"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "limits",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Drawn interval in abscissas, or auto for the visible axis.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "unit",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Numeric increment, or an empty string to use the axis step (1 if labeltext is nonempty).",
+          "optional": true,
+          "defaultText": "\"\"",
+          "suggestedValues": [""],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "gradlimits",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Tick interval in abscissas, or auto for the visible axis.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "nbsubdiv",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Number of minor subdivisions between major graduations.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "tickpos",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Fraction of the tick length on the first side of the axis.",
+          "optional": true,
+          "defaultText": "0.5",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "tickdir",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Direction vector for ticks, or auto for the default perpendicular direction.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "xyticks",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Full length of a major tick in centimetres.",
+          "optional": true,
+          "defaultText": "0.2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "xylabelsep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Gap between labels and ticks in centimetres.",
+          "optional": true,
+          "defaultText": "luadraw.defaultxylabelsep",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "originpos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Placement of the label at the origin.",
+          "optional": true,
+          "defaultText": "\"center\"",
+          "suggestedValues": ["none", "center", "left", "right"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "originnum",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Label numerator at the origin.",
+          "optional": true,
+          "defaultText": "A.re",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legend",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Text of the axis legend.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legendpos",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Position of the legend along the drawn axis; 0 and 1 select the endpoints.",
+          "optional": true,
+          "defaultText": "0.975",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legendsep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Distance of the legend from its anchor in centimetres.",
+          "optional": true,
+          "defaultText": "luadraw.defaultlegendsep",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legendangle",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Legend angle in degrees; auto follows the axis if labelstyle is auto and is horizontal otherwise.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legendstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Legend position relative to the anchor.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": [
+            "auto",
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelpos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Side for tick labels, or none to hide them.",
+          "optional": true,
+          "defaultText": "\"bottom\"",
+          "suggestedValues": ["none", "top", "bottom"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelden",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Nonzero denominator for the generated tick labels.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labeltext",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Text appended to the numerator of generated tick labels.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Tick anchor; the top side forces N.",
+          "optional": true,
+          "defaultText": "\"S\"",
+          "suggestedValues": [
+            "auto",
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelangle",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick label angle in degrees; auto labelstyle derives a rotation instead.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of tick labels; empty uses the ambient text color.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "node_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ node options shared by tick labels.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelshift",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Along-axis offset applied to tick labels.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "nbdeci",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Read by the axis routine, but numeric text actually uses luadraw.digits.",
+          "optional": true,
+          "defaultText": "2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "use_siunitx",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Per-call setting is not honored by the formatter, which reads luadraw.siunitx.",
+          "optional": true,
+          "defaultText": "current global siunitx",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "mylabels",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Empty string for automatic labels, or alternating positions and label strings. A nonzero imaginary part requests a dot at the real position.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 370,
+              "endLine": 439
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph.DaxeY",
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 441,
+          "endLine": 518
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1342,
+          "endLine": 1398
+        }
+      ],
+      "fields": [
+        {
+          "name": "showaxe",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Draw the axis line only when the value is 1.",
+          "optional": true,
+          "defaultText": "1",
+          "suggestedValues": [0, 1],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "arrows",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ arrow specification for the axis.",
+          "optional": true,
+          "defaultText": "\"-\"",
+          "suggestedValues": ["-", "->", "<-", "<->"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "limits",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Drawn interval in ordinates, or auto for the visible axis.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "unit",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Numeric increment, or an empty string to use the axis step (1 if labeltext is nonempty).",
+          "optional": true,
+          "defaultText": "\"\"",
+          "suggestedValues": [""],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "gradlimits",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Tick interval in ordinates, or auto for the visible axis.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "nbsubdiv",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Number of minor subdivisions between major graduations.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "tickpos",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Fraction of the tick length on the first side of the axis.",
+          "optional": true,
+          "defaultText": "0.5",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "tickdir",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Direction vector for ticks, or auto for the default perpendicular direction.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "xyticks",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Full length of a major tick in centimetres.",
+          "optional": true,
+          "defaultText": "0.2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "xylabelsep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Gap between labels and ticks in centimetres.",
+          "optional": true,
+          "defaultText": "luadraw.defaultxylabelsep",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "originpos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Placement of the origin label.",
+          "optional": true,
+          "defaultText": "\"center\"",
+          "suggestedValues": ["none", "center", "bottom", "top"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "originnum",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Label numerator at the origin.",
+          "optional": true,
+          "defaultText": "A.im",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legend",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Text of the axis legend.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legendpos",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Position of the legend along the drawn axis; 0 and 1 select the endpoints.",
+          "optional": true,
+          "defaultText": "0.975",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legendsep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Distance of the legend from its anchor in centimetres.",
+          "optional": true,
+          "defaultText": "luadraw.defaultlegendsep",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legendangle",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Legend angle in degrees; auto follows the axis if labelstyle is auto and is horizontal otherwise.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "legendstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Legend position relative to the anchor.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": [
+            "auto",
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelpos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Side of the tick labels.",
+          "optional": true,
+          "defaultText": "\"left\"",
+          "suggestedValues": ["none", "left", "right"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelden",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Nonzero denominator for the generated tick labels.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labeltext",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Text appended to the numerator of generated tick labels.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Tick anchor; the right side forces E.",
+          "optional": true,
+          "defaultText": "\"W\"",
+          "suggestedValues": [
+            "auto",
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelangle",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick label angle in degrees; auto labelstyle derives a rotation instead.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of tick labels; empty uses the ambient text color.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "node_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ node options shared by tick labels.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "labelshift",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Along-axis offset applied to tick labels.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "nbdeci",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Read by the axis routine, but numeric text actually uses luadraw.digits.",
+          "optional": true,
+          "defaultText": "2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "use_siunitx",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Per-call setting is not honored by the formatter, which reads luadraw.siunitx.",
+          "optional": true,
+          "defaultText": "current global siunitx",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        },
+        {
+          "name": "mylabels",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Empty string for automatic labels, or alternating positions and label strings. A nonzero imaginary part requests a dot at the real position.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 441,
+              "endLine": 518
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1342,
+              "endLine": 1398
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph.Daxes",
+      "fields": [
+        {
+          "name": "showaxe",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Show each axis line with 1, or suppress its line with 0.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 534,
+              "endLine": 534
+            }
+          ],
+          "defaultText": "{1, 1}"
+        },
+        {
+          "name": "arrows",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ arrow specification for both axes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 535,
+              "endLine": 535
+            }
+          ],
+          "defaultText": "\"-\"",
+          "suggestedValues": ["-", "->", "<-", "<->", "-Stealth"]
+        },
+        {
+          "name": "limits",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ],
+                    "optionalTail": 0,
+                    "allowExtra": true
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ],
+                    "optionalTail": 0,
+                    "allowExtra": true
+                  }
+                ]
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Extents of each axis: \"auto\" or an interval {minimum, maximum}.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 536,
+              "endLine": 536
+            }
+          ],
+          "defaultText": "{\"auto\", \"auto\"}"
+        },
+        {
+          "name": "unit",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Units used when numbering the ticks. An empty string uses the tick step, or 1 when label text is supplied.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 537,
+              "endLine": 537
+            }
+          ],
+          "defaultText": "{\"\", \"\"}"
+        },
+        {
+          "name": "gradlimits",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ],
+                    "optionalTail": 0,
+                    "allowExtra": true
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ],
+                    "optionalTail": 0,
+                    "allowExtra": true
+                  }
+                ]
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Graduation extents on each axis: \"auto\" or limits {minimum, maximum}.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 538,
+              "endLine": 538
+            }
+          ],
+          "defaultText": "{\"auto\", \"auto\"}"
+        },
+        {
+          "name": "nbsubdiv",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Number of small subdivisions between main graduations on each axis.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 539,
+              "endLine": 539
+            }
+          ],
+          "defaultText": "{0, 0}"
+        },
+        {
+          "name": "tickpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Relative position of each tick on its axis; 0 or 1 puts it on one side and 0.5 centers it.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 541,
+              "endLine": 541
+            }
+          ],
+          "defaultText": "{0.5, 0.5}"
+        },
+        {
+          "name": "tickdir",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Tick directions by axis: \"auto\" for perpendicular ticks or a nonzero vector.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 542,
+              "endLine": 542
+            }
+          ],
+          "defaultText": "{\"auto\", \"auto\"}"
+        },
+        {
+          "name": "xyticks",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Tick lengths for the x and y axes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 543,
+              "endLine": 543
+            }
+          ],
+          "defaultText": "{0.2, 0.2}"
+        },
+        {
+          "name": "xylabelsep",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Distances between ticks and their labels.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 544,
+              "endLine": 544
+            }
+          ],
+          "defaultText": "{luadraw.defaultxylabelsep, luadraw.defaultxylabelsep}"
+        },
+        {
+          "name": "originpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Origin-label placement: none, center, left or right for x; none, center, bottom or top for y.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 546,
+              "endLine": 546
+            }
+          ],
+          "defaultText": "{\"right\", \"top\"}"
+        },
+        {
+          "name": "originnum",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Numbers shown at tick index zero.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 547,
+              "endLine": 547
+            }
+          ],
+          "defaultText": "{A.re, A.im}"
+        },
+        {
+          "name": "originloc",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "ref",
+                "name": "cpx"
+              }
+            ]
+          },
+          "description": "Origin of graduations; the axis intersection is still supplied by the first argument.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 548,
+              "endLine": 549
+            }
+          ],
+          "defaultText": "A"
+        },
+        {
+          "name": "legend",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Legend texts for the x and y axes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 550,
+              "endLine": 550
+            }
+          ],
+          "defaultText": "{\"\", \"\"}"
+        },
+        {
+          "name": "legendpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Position of each legend as a fraction of its axis.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 551,
+              "endLine": 551
+            }
+          ],
+          "defaultText": "{0.975, 0.975}"
+        },
+        {
+          "name": "legendsep",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Separation of the legends from the axes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 552,
+              "endLine": 552
+            }
+          ],
+          "defaultText": "{luadraw.defaultlegendsep, luadraw.defaultlegendsep}"
+        },
+        {
+          "name": "legendangle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Legend angles in degrees, or \"auto\" for automatic orientation.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 553,
+              "endLine": 553
+            }
+          ],
+          "defaultText": "{\"auto\", \"auto\"}"
+        },
+        {
+          "name": "legendstyle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Legend placement: \"auto\", \"center\", or a compass position.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 554,
+              "endLine": 554
+            }
+          ],
+          "defaultText": "{\"auto\", \"auto\"}"
+        },
+        {
+          "name": "labelpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Tick-label side: bottom or top for x, left or right for y, or none.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 556,
+              "endLine": 556
+            }
+          ],
+          "defaultText": "{\"bottom\", \"left\"}"
+        },
+        {
+          "name": "labelden",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Denominators used when displaying graduation labels.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 557,
+              "endLine": 557
+            }
+          ],
+          "defaultText": "{1, 1}"
+        },
+        {
+          "name": "labeltext",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Text appended to the numerator in each axis’s labels.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 558,
+              "endLine": 558
+            }
+          ],
+          "defaultText": "{\"\", \"\"}"
+        },
+        {
+          "name": "labelstyle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Tick-label alignment, usually a compass position or \"auto\".",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 559,
+              "endLine": 559
+            }
+          ],
+          "defaultText": "{\"S\", \"W\"}"
+        },
+        {
+          "name": "labelangle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Tick-label rotations in degrees.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 560,
+              "endLine": 560
+            }
+          ],
+          "defaultText": "{0, 0}"
+        },
+        {
+          "name": "labelcolor",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "TikZ tick-label colors. An empty string uses the current text color.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 561,
+              "endLine": 561
+            }
+          ],
+          "defaultText": "{\"\", \"\"}"
+        },
+        {
+          "name": "grid",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "boolean"
+                  },
+                  {
+                    "kind": "boolean"
+                  }
+                ],
+                "optionalTail": 2,
+                "allowExtra": true
+              }
+            ]
+          },
+          "description": "Use true to draw both sets of grid lines or {vertical, horizontal} to enable them independently in ordinary (unboxed) axes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 562,
+              "endLine": 568
+            }
+          ],
+          "defaultText": "false",
+          "insertDefault": false,
+          "suggestedValues": [true, false]
+        },
+        {
+          "name": "showlines",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "boolean"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Derived grid visibility flags. In Daxes, the grid option overwrites this field when drawing a grid.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 562,
+              "endLine": 568
+            }
+          ],
+          "defaultText": "derived from grid"
+        },
+        {
+          "name": "labelshift",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Offsets along the axes; by default an enabled grid direction uses luadraw.defaultlabelshift and the other direction uses zero.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 569,
+              "endLine": 576
+            }
+          ],
+          "defaultText": "depends on grid"
+        },
+        {
+          "name": "xynode_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Shared TikZ node options for tick labels, not legends.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 577,
+              "endLine": 577
+            }
+          ],
+          "defaultText": "\"\"",
+          "insertDefault": ""
+        },
+        {
+          "name": "xnode_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ options for x tick-label nodes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 578,
+              "endLine": 578
+            }
+          ],
+          "defaultText": "xynode_options"
+        },
+        {
+          "name": "ynode_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ options for y tick-label nodes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 579,
+              "endLine": 579
+            }
+          ],
+          "defaultText": "xynode_options"
+        },
+        {
+          "name": "nbdeci",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Number of decimal places for each axis’s numeric labels.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 580,
+              "endLine": 580
+            }
+          ],
+          "defaultText": "{2, 2}"
+        },
+        {
+          "name": "use_siunitx",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "boolean"
+              }
+            ],
+            "optionalTail": 2,
+            "allowExtra": true
+          },
+          "description": "Enable siunitx formatting independently for the x and y axes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 581,
+              "endLine": 581
+            }
+          ],
+          "defaultText": "{siunitx, siunitx}"
+        },
+        {
+          "name": "myxlabels",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Use \"\" for generated x labels, or alternating tick positions and TeX texts {position1, text1, ...}.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 582,
+              "endLine": 582
+            }
+          ],
+          "defaultText": "\"\"",
+          "insertDefault": ""
+        },
+        {
+          "name": "myylabels",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Use \"\" for generated y labels, or alternating tick positions and TeX texts {position1, text1, ...}.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 583,
+              "endLine": 583
+            }
+          ],
+          "defaultText": "\"\"",
+          "insertDefault": ""
+        },
+        {
+          "name": "drawbox",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Draw a graduated rectangular frame instead of intersecting axes.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 585,
+              "endLine": 607
+            }
+          ],
+          "defaultText": "false",
+          "insertDefault": false
+        },
+        {
+          "name": "gridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Line style for main grid lines.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 586,
+              "endLine": 586
+            }
+          ],
+          "defaultText": "\"solid\""
+        },
+        {
+          "name": "subgridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Line style for subdivision grid lines.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 587,
+              "endLine": 587
+            }
+          ],
+          "defaultText": "\"solid\""
+        },
+        {
+          "name": "gridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ color of the main grid lines.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 588,
+              "endLine": 588
+            }
+          ],
+          "defaultText": "\"gray\""
+        },
+        {
+          "name": "subgridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ color of the subdivision grid lines.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 589,
+              "endLine": 589
+            }
+          ],
+          "defaultText": "\"lightgray\""
+        },
+        {
+          "name": "gridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Main grid line thickness in tenths of a point.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 590,
+              "endLine": 590
+            }
+          ],
+          "defaultText": "4",
+          "insertDefault": 4
+        },
+        {
+          "name": "subgridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Subdivision grid line thickness in tenths of a point.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 591,
+              "endLine": 591
+            }
+          ],
+          "defaultText": "2",
+          "insertDefault": 2
+        },
+        {
+          "name": "title",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Title at the top of the frame; only used with drawbox.",
+          "optional": true,
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 821,
+              "endLine": 857
+            }
+          ],
+          "defaultText": "\"\""
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 520,
+          "endLine": 693
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 695,
+          "endLine": 712
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 787,
+          "endLine": 886
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1253,
+          "endLine": 1328
+        }
+      ]
+    },
+    {
+      "id": "graph.Dgradbox",
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 787,
+          "endLine": 886
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1518,
+          "endLine": 1543
+        }
+      ],
+      "fields": [
+        {
+          "name": "unit",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Numeric increment, or an empty string to use the axis step (1 if labeltext is nonempty). Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "gradlimits",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "number"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Tick interval in abscissas, or auto for the visible axis. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"auto\",\"auto\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "nbsubdiv",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Number of minor subdivisions between major graduations. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{1,1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "tickpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Fraction of the tick length on the first side of the axis. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{0,1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "tickdir",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Direction vector for ticks, or auto for the default perpendicular direction. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"auto\",\"auto\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "xyticks",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Full length of a major tick in centimetres. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{0.2,0.2}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "xylabelsep",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Gap between labels and ticks in centimetres. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{luadraw.defaultxylabelsep,luadraw.defaultxylabelsep}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "originpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Placement of the label at the origin. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"center\",\"center\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "originnum",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Label numerator at the origin. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{A.re,A.im}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "legend",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Text of the axis legend. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "legendpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Position of the legend along the drawn axis; 0 and 1 select the endpoints. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{0.5,0.5}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "legendsep",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Distance of the legend from its anchor in centimetres. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{-0.8,-1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "legendangle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Legend angle in degrees; auto follows the axis if labelstyle is auto and is horizontal otherwise. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "directions of the exported x and y axes",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "legendstyle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Legend position relative to the anchor. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"S\",\"center\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "labelpos",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Side for tick labels, or none to hide them. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"bottom\",\"left\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "labelden",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Nonzero denominator for the generated tick labels. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{1,1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "labeltext",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Text appended to the numerator of generated tick labels. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "labelstyle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Tick anchor; the top side forces N. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"S\",\"W\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "labelangle",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Tick label angle in degrees; auto labelstyle derives a rotation instead. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{0,0}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "labelcolor",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Color of tick labels; empty uses the ambient text color. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{\"\",\"\"}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "labelshift",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Along-axis offset applied to tick labels. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{0,0}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "nbdeci",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Read by the axis routine, but numeric text actually uses luadraw.digits. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{2,2}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "use_siunitx",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "boolean"
+              }
+            ]
+          },
+          "description": "Per-call setting is not honored by the formatter, which reads luadraw.siunitx. Values are given for the x and y sides, respectively.",
+          "optional": true,
+          "defaultText": "{siunitx,siunitx}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "gridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Main grid stroke width in tenths of a point.",
+          "optional": true,
+          "defaultText": "4",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "gridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of the main grid.",
+          "optional": true,
+          "defaultText": "\"gray\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "gridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Line style of the main grid.",
+          "optional": true,
+          "defaultText": "\"solid\"",
+          "suggestedValues": ["solid", "dashed", "dotted", "noline"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "subgridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Secondary grid stroke width in tenths of a point.",
+          "optional": true,
+          "defaultText": "2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "subgridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of the secondary grid.",
+          "optional": true,
+          "defaultText": "\"lightgray\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "subgridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Line style of the secondary grid.",
+          "optional": true,
+          "defaultText": "\"solid\"",
+          "suggestedValues": ["solid", "dashed", "dotted", "noline"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "showaxe",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Read but not used: the frame is always drawn and the side axes are rendered without their axis lines.",
+          "optional": true,
+          "defaultText": "{1,1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "limits",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Always overwritten with the intervals between the supplied corners.",
+          "optional": true,
+          "defaultText": "derived from the corners",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "originloc",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Grid origin and tick origins of the sides; false selects the lower-left corner.",
+          "optional": true,
+          "defaultText": "false",
+          "suggestedValues": [false],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "myxlabels",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Empty string for automatic labels, or alternating positions and label strings. A nonzero imaginary part requests a dot at the real position.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "myylabels",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Empty string for automatic labels, or alternating positions and label strings. A nonzero imaginary part requests a dot at the real position.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Title placed above the top side.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        },
+        {
+          "name": "grid",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Whether to draw a grid inside the frame.",
+          "optional": true,
+          "defaultText": "false",
+          "suggestedValues": [true, false],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 787,
+              "endLine": 886
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1518,
+              "endLine": 1543
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph.Dgradline",
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 124,
+          "endLine": 367
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1399,
+          "endLine": 1475
+        }
+      ],
+      "fields": [
+        {
+          "name": "showaxe",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Draw the axis line only when the value is 1.",
+          "optional": true,
+          "defaultText": "1",
+          "suggestedValues": [0, 1],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "arrows",
+          "type": {
+            "kind": "string"
+          },
+          "description": "TikZ arrow specification for the axis.",
+          "optional": true,
+          "defaultText": "\"-\"",
+          "suggestedValues": ["-", "->", "<-", "<->"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "limits",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Drawn interval in axis coordinates, or auto to clip the line to the view.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "unit",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Increment of the tick label numerator at each major interval.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "gradlimits",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Range of major graduations, or auto for the visible interval.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "nbsubdiv",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Number of minor subdivisions between major graduations.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "tickpos",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Fraction of the tick length on the first side of the axis.",
+          "optional": true,
+          "defaultText": "0.5",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "tickdir",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Direction vector for ticks, or auto for the default perpendicular direction.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "xyticks",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Full length of a major tick in centimetres.",
+          "optional": true,
+          "defaultText": "0.2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "xylabelsep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Gap between labels and ticks in centimetres.",
+          "optional": true,
+          "defaultText": "luadraw.defaultxylabelsep",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "originpos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Placement of the label at the origin.",
+          "optional": true,
+          "defaultText": "\"center\"",
+          "suggestedValues": ["none", "center", "left", "right"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "originnum",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick label numerator at the origin.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "legend",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Text of the axis legend.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "legendpos",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Position of the legend along the drawn axis; 0 and 1 select the endpoints.",
+          "optional": true,
+          "defaultText": "0.975",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "legendsep",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Distance of the legend from its anchor in centimetres.",
+          "optional": true,
+          "defaultText": "luadraw.defaultlegendsep",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "legendangle",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "string"
+              }
+            ]
+          },
+          "description": "Legend angle in degrees; auto follows the axis if labelstyle is auto and is horizontal otherwise.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": ["auto"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "legendstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Legend position relative to the anchor.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": [
+            "auto",
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "labelpos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Side for tick labels, or none to hide them.",
+          "optional": true,
+          "defaultText": "\"bottom\"",
+          "suggestedValues": ["none", "top", "bottom"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "labelden",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Nonzero denominator for the generated tick labels.",
+          "optional": true,
+          "defaultText": "1",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "labeltext",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Text appended to the numerator of generated tick labels.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "labelstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Label position relative to the anchor.",
+          "optional": true,
+          "defaultText": "\"auto\"",
+          "suggestedValues": [
+            "auto",
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "labelangle",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Tick label angle in degrees; auto labelstyle derives a rotation instead.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "labelcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of tick labels; empty uses the ambient text color.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "node_options",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Extra TikZ node options shared by tick labels.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "labelshift",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Along-axis offset applied to tick labels.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "nbdeci",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Read by the axis routine, but numeric text actually uses luadraw.digits.",
+          "optional": true,
+          "defaultText": "2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "use_siunitx",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Per-call setting is not honored by the formatter, which reads luadraw.siunitx.",
+          "optional": true,
+          "defaultText": "luadraw.siunitx",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        },
+        {
+          "name": "mylabels",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "description": "Empty string for automatic labels, or alternating positions and label strings. A nonzero imaginary part requests a dot at the real position.",
+          "optional": true,
+          "defaultText": "\"\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 124,
+              "endLine": 367
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1399,
+              "endLine": 1475
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graph.Dgrid",
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph2d.lua",
+          "startLine": 695,
+          "endLine": 785
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+          "startLine": 1476,
+          "endLine": 1517
+        }
+      ],
+      "fields": [
+        {
+          "name": "unit",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Horizontal and vertical spacing of the main grid. Both steps must be nonzero.",
+          "optional": true,
+          "defaultText": "{1,1}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        },
+        {
+          "name": "showlines",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "boolean"
+              },
+              {
+                "kind": "boolean"
+              }
+            ]
+          },
+          "description": "Whether to draw vertical and horizontal grid lines, respectively.",
+          "optional": true,
+          "defaultText": "{true,true}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        },
+        {
+          "name": "gridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Main grid stroke width in tenths of a point.",
+          "optional": true,
+          "defaultText": "4",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        },
+        {
+          "name": "gridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of the main grid.",
+          "optional": true,
+          "defaultText": "\"gray\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        },
+        {
+          "name": "gridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Line style of the main grid.",
+          "optional": true,
+          "defaultText": "\"solid\"",
+          "suggestedValues": ["solid", "dashed", "dotted", "noline"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        },
+        {
+          "name": "nbsubdiv",
+          "type": {
+            "kind": "tuple",
+            "items": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "number"
+              }
+            ]
+          },
+          "description": "Horizontal and vertical minor subdivision counts.",
+          "optional": true,
+          "defaultText": "{0,0}",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        },
+        {
+          "name": "subgridcolor",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Color of the secondary grid.",
+          "optional": true,
+          "defaultText": "\"lightgray\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        },
+        {
+          "name": "subgridwidth",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Secondary grid stroke width in tenths of a point.",
+          "optional": true,
+          "defaultText": "2",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        },
+        {
+          "name": "subgridstyle",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Line style of the secondary grid.",
+          "optional": true,
+          "defaultText": "\"solid\"",
+          "suggestedValues": ["solid", "dashed", "dotted", "noline"],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        },
+        {
+          "name": "originloc",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "number"
+              },
+              {
+                "kind": "ref",
+                "name": "cpx"
+              }
+            ]
+          },
+          "description": "Point anchoring the grid spacing.",
+          "optional": true,
+          "defaultText": "first corner",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/luadraw_graph2d.lua",
+              "startLine": 695,
+              "endLine": 785
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
+              "startLine": 1476,
+              "endLine": 1517
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

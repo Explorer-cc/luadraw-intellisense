@@ -29,6 +29,8 @@ npm run package:vsix
 
 按[行为规格中的验收要求](SPEC.md#目录与验收)，在隔离的 VS Code 配置中安装新包，与 LaTeX Workshop 一起测试。若使用项目的 `npm run test:vscode`，将 `LUADRAW_VSIX` 指向刚打好的文件，`LATEX_WORKSHOP_PATH` 指向已安装的 LaTeX Workshop 扩展目录；不设 `LUADRAW_VSIX` 测到的是开发版本，而不是准备上传的安装包。
 
+定义跳转要用真正的 `kpsewhich`。手工验收时，运行 `Get-FileHash (kpsewhich luadraw_hyperbolicg.lua)`，把 SHA-256 与 `catalog/baseline.json` 中 `files/extensions/luadraw_hyperbolicg.lua` 的记录对照；仅找到同名文件不能证明版本。CI 使用已校验的归档作为临时 TeX 搜索路径，不依赖镜像当前分发的 LuaDraw 版本。
+
 将 `LUADRAW_TEST_REPORT` 设为可写的 JSON 文件路径，再运行编辑器测试，可保存安装模式、CPU、Node 和 VS Code 版本、用例结果及每次诊断发布耗时。测试覆盖补全与 Tab 占位、悬停、签名、三档诊断和关闭重开，但不测三项交互在编辑器内的 p95；这部分须按规格另行测量并保存结果。
 
 检查商店详情页是否默认显示英文、截图能否加载、顶部的“简体中文”链接能否打开中文版。若修改了代码、清单或文档，重新打包并验收，不要沿用旧包的结果。

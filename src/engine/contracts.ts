@@ -24,7 +24,7 @@ import type { LuaToken } from "./syntax";
 export interface CallSignature {
   label: string;
   parameters: readonly Parameter[];
-  repeatGroup: readonly Parameter[];
+  trailingIndex?: number;
   source?: Signature;
   candidate?: ApiCandidate;
   implicit: number;
@@ -148,15 +148,16 @@ export function parameterAt(
 ): Parameter | undefined {
   const actual = index + signature.implicit;
   if (actual < 0) return undefined;
+  if (index === signature.trailingIndex)
+    return signature.source?.trailingParameter;
   const parameters = signature.parameters;
   const last = parameters.at(-1);
+  const group = signature.source?.repeatGroup;
   return (
     parameters[actual] ??
     (last?.variadic
       ? last
-      : signature.repeatGroup[
-          (actual - parameters.length) % signature.repeatGroup.length
-        ])
+      : group?.[(actual - parameters.length) % group.length])
   );
 }
 
@@ -172,6 +173,7 @@ export class Contracts {
     const builtinRequire = isBuiltinRequire(call.callee);
     const signatures: CallSignature[] = [];
     for (const candidate of candidates) {
+      if (call.style === ":" && candidate.entry.dotOnly) continue;
       for (const source of candidate.entry.signatures) {
         const explicit = candidate.entry.style === ":" && call.style !== ":";
         const implicit =
@@ -188,13 +190,23 @@ export class Contracts {
         const result: CallSignature = {
           label,
           parameters,
-          repeatGroup: source.repeatGroup ?? [],
           implicit,
           source,
           candidate,
           score: Number(source.preferred),
           violations: [],
         };
+        if (
+          source.trailingParameter &&
+          source.repeatGroup &&
+          call.complete &&
+          !call.unknownTail
+        ) {
+          // Only a finished argument list distinguishes the output from the next group.
+          const repeated = call.expanded.length + implicit - parameters.length;
+          if (repeated % source.repeatGroup.length === 1)
+            result.trailingIndex = call.expanded.length - 1;
+        }
         result.score += this.score(call, result, analysis);
         if (
           call.complete &&
@@ -222,7 +234,6 @@ export class Contracts {
       signatures.push({
         label: `${call.name ?? "function"}(${parameters.map((param) => param.name).join(", ")})`,
         parameters,
-        repeatGroup: [],
         implicit: 0,
         score: 0,
         violations: [],
@@ -235,6 +246,26 @@ export class Contracts {
   }
 
   diagnostics(call: Invocation, analysis: Analysis): readonly Diagnostic[] {
+    const { callee } = call;
+    if (
+      call.complete &&
+      call.style === ":" &&
+      callee.kind === "api" &&
+      !callee.presence &&
+      callee.candidates.length > 0 &&
+      callee.candidates.every(
+        ({ entry, definite }) =>
+          entry.dotOnly && (definite || callee.exhaustive),
+      )
+    )
+      return [
+        {
+          range: call.calleeRange,
+          severity: "warning",
+          code: "call-style",
+          message: `Use '.${call.name}(...)' instead of ':${call.name}(...)'. This function does not take an implicit receiver.`,
+        },
+      ];
     const { signatures } = this.resolve(call, analysis);
     if (
       !signatures.length ||
@@ -507,7 +538,7 @@ export class Contracts {
       return value.values.every((item) =>
         this.rejects(item, undefined, rule, analysis, offset, missing),
       );
-    if (value.kind === "unknown" || value.kind === "slot") return false;
+    if (value.kind === "unknown") return false;
     const known = scalar(value);
     switch (rule.kind) {
       case "required":
@@ -538,12 +569,7 @@ export class Contracts {
     offset: number,
     depth = 0,
   ): boolean | undefined {
-    if (
-      depth > 8 ||
-      value.kind === "unknown" ||
-      value.kind === "slot" ||
-      type.kind === "unknown"
-    )
+    if (depth > 8 || value.kind === "unknown" || type.kind === "unknown")
       return undefined;
     if (value.kind === "union") {
       const results = value.values.map((part) =>

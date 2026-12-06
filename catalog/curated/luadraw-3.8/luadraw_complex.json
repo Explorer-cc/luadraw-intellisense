@@ -1,0 +1,2483 @@
+[
+  {
+    "id": "luadraw_complex:cpx:constant:I",
+    "summary": "The imaginary unit i (complex number 0+1i).",
+    "description": "Constant used to build complex values by multiplication, e.g. local i = ld.cpx.I; local A = 2+3*i. The multiplication symbol is required.",
+    "signatures": [],
+    "examples": ["local i = ld.cpx.I", "local A = 2+3*i"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 412,
+        "endLine": 412
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 166,
+        "endLine": 173
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "cpx"
+    }
+  },
+  {
+    "id": "luadraw_complex:cpx:constant:Jump",
+    "summary": "Sentinel complex (1e308+0i) marking a break between connected components.",
+    "description": "Complex sentinel with real part 1e308 and imaginary part 0. ld.map inserts an equivalent value for a nil result. Several list and matrix operations recognize and preserve it.",
+    "signatures": [],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 413,
+        "endLine": 413
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 340,
+        "endLine": 348
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 158,
+        "endLine": 160
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-5-Transformations.tex",
+        "startLine": 11,
+        "endLine": 12
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-6-Matrix-Calculus.tex",
+        "startLine": 9,
+        "endLine": 14
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "ref",
+      "name": "cpx"
+    }
+  },
+  {
+    "id": "luadraw_complex:cpx:field:im",
+    "summary": "Imaginary part of a complex number (public instance field).",
+    "description": "Readable/writable number field set by the constructors cpx.Z / cpx.Zp / cpx:new; reading z.im gives the ordinate of the point (or vector) represented by z. Mutating it edits the number in place.",
+    "signatures": [],
+    "examples": ["local z = cpx.Z(2,3); local y = z.im -- 3"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 23,
+        "endLine": 23
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 20,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 134,
+        "endLine": 137
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_complex:cpx:field:re",
+    "summary": "Real part of a complex number (public instance field).",
+    "description": "Readable/writable number field set by the constructors cpx.Z / cpx.Zp / cpx:new; reading z.re gives the abscissa of the point (or vector) represented by z. Mutating it edits the number in place.",
+    "signatures": [],
+    "examples": ["local z = cpx.Z(2,3); local x = z.re -- 2"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 22,
+        "endLine": 22
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 20,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 134,
+        "endLine": 137
+      }
+    ],
+    "review": "verified",
+    "valueType": {
+      "kind": "number"
+    }
+  },
+  {
+    "id": "luadraw_complex:cpx:function:N1",
+    "summary": "Taxicab (norm-1) of a number: |re| + |im|.",
+    "description": "Converts a real input to complex form and computes |re| + |im|.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "cpx.N1(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Real number or complex value.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "number"
+            },
+            "description": "Absolute real part plus absolute imaginary part; for a real input this is its absolute value."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "Inputs that cannot be converted are indexed as nil, so they can raise an error."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 221,
+        "endLine": 226
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 129,
+        "endLine": 163
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:Z",
+    "summary": "Shorthand constructor for a complex number in Cartesian form.",
+    "description": "Calls the complex constructor with x as the real part and y as the imaginary part.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:Z:1",
+        "label": "cpx.Z(x, y)",
+        "parameters": [
+          {
+            "name": "x",
+            "description": "Real part.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "y",
+            "description": "Imaginary part.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Complex number x + i*y, or nil when x or y is nil/NaN/infinite."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [
+      "local z = cpx.Z(2,3) -- 2+3*i; access parts with z.re and z.im"
+    ],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 292,
+        "endLine": 294
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 291,
+        "endLine": 294
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 134,
+        "endLine": 137
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:Zp",
+    "summary": "Shorthand constructor for a complex number in polar form.",
+    "description": "Constructs a complex number from a radius and a polar angle in radians.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "cpx.Zp(r, theta)",
+        "parameters": [
+          {
+            "name": "r",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Radius or signed radial multiplier.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "theta",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Polar angle in radians.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Complex value r*(cos(theta) + i*sin(theta)), or no value when coordinates are rejected."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 297,
+        "endLine": 300
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 19,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 41,
+        "endLine": 51
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 129,
+        "endLine": 163
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:abs",
+    "summary": "Modulus of a number.",
+    "description": "Computes the complex modulus, using the larger coordinate to scale the square-root calculation.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "cpx.abs(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Real number or complex value.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "required",
+                "effect": "no-effect",
+                "message": "A missing or non-convertible operand produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 107,
+                    "endLine": 114
+                  },
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 36,
+                    "endLine": 42
+                  }
+                ]
+              },
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                "effect": "no-effect",
+                "message": "A missing or non-convertible operand produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 107,
+                    "endLine": 114
+                  },
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 36,
+                    "endLine": 42
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Nonnegative modulus, or no value when u cannot be converted."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 107,
+        "endLine": 114
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 36,
+        "endLine": 42
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 129,
+        "endLine": 163
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:abs2",
+    "summary": "Squared modulus of a number.",
+    "description": "Computes re² + im² for a complex object, but calls math.abs for a plain Lua number.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "cpx.abs2(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Real number or complex value.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "required",
+                "effect": "no-effect",
+                "message": "A missing or non-convertible operand produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 116,
+                    "endLine": 121
+                  },
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 36,
+                    "endLine": 42
+                  }
+                ]
+              },
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                "effect": "no-effect",
+                "message": "A missing or non-convertible operand produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 116,
+                    "endLine": 121
+                  },
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 36,
+                    "endLine": 42
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Squared modulus for a complex object, absolute value of a plain real number, or no value when conversion fails."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "For a squared real input, first convert it using cpx.Z(u, 0) or cpx.toComplex(u)."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 116,
+        "endLine": 121
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 36,
+        "endLine": 42
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 129,
+        "endLine": 163
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:angle",
+    "summary": "Oriented angle between two non-zero vectors, in radians.",
+    "description": "Oriented angle between two non-zero vectors, in radians.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:angle:1",
+        "label": "cpx.angle(u, v)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "Affix of the first vector.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "description": "Affix of the second vector.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "arg(v/u), the oriented angle from vector u to vector v; nil for invalid operands."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 141,
+        "endLine": 146
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 157,
+        "endLine": 157
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:arg",
+    "summary": "Principal argument of a complex number, in radians.",
+    "description": "Computes the principal argument in radians and takes the argument of zero to be zero by convention.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "cpx.arg(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Real number or complex value.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "required",
+                "effect": "no-effect",
+                "message": "A missing or non-convertible operand produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 124,
+                    "endLine": 139
+                  },
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 36,
+                    "endLine": 42
+                  }
+                ]
+              },
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                "effect": "no-effect",
+                "message": "A missing or non-convertible operand produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 124,
+                    "endLine": 139
+                  },
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 36,
+                    "endLine": 42
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Angle in (-pi, pi], or no value when conversion fails."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 124,
+        "endLine": 139
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 36,
+        "endLine": 42
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 129,
+        "endLine": 163
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:bar",
+    "summary": "Complex conjugate.",
+    "description": "Complex conjugate.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:bar:1",
+        "label": "cpx.bar(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "Number or complex number.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "New complex with the imaginary part negated; nil for an invalid value."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 149,
+        "endLine": 153
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 148,
+        "endLine": 153
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 150,
+        "endLine": 150
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:cosh",
+    "summary": "Complex hyperbolic cosine.",
+    "description": "Complex hyperbolic cosine.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:cosh:1",
+        "label": "cpx.cosh(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "Number or complex number.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "(e^u + e^-u)/2 as a complex number; nil for an invalid value."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 163,
+        "endLine": 168
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 153,
+        "endLine": 153
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:det",
+    "summary": "2D determinant (cross product z-coordinate) of two vectors.",
+    "description": "2D determinant (cross product z-coordinate) of two vectors.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:det:1",
+        "label": "cpx.det(u, v)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "Affix of the first vector.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "description": "Affix of the second vector.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "u.re*v.im - u.im*v.re; values smaller than ld.epsilon in magnitude are snapped to exactly 0; nil for invalid operands."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 240,
+        "endLine": 248
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 239,
+        "endLine": 248
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 156,
+        "endLine": 156
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:dot",
+    "summary": "Euclidean dot product of two vectors given by their affixes.",
+    "description": "Euclidean dot product of two vectors given by their affixes.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:dot:1",
+        "label": "cpx.dot(u, v)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "Affix of the first vector.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "description": "Affix of the second vector.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "u.re*v.re + u.im*v.im; values smaller than ld.epsilon in magnitude are snapped to exactly 0; nil for invalid operands."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 229,
+        "endLine": 237
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 228,
+        "endLine": 237
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 155,
+        "endLine": 155
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:equal",
+    "summary": "Exact component-wise equality test between two numbers.",
+    "description": "Unlike ==, no epsilon tolerance is applied; no value is returned for non-convertible operands.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:equal:1",
+        "label": "cpx.equal(u, v)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "First operand; reals are converted.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "v",
+            "description": "Second operand; reals are converted.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "boolean"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "true only when the real parts and the imaginary parts compare exactly equal; nil when an operand is invalid."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 91,
+        "endLine": 96
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 151,
+        "endLine": 151
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:exp",
+    "summary": "Complex exponential.",
+    "description": "Computes e^re * (cos(im) + i*sin(im)).",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "cpx.exp(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Real number or complex value.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "required",
+                "effect": "no-effect",
+                "message": "A missing or non-convertible operand produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 156,
+                    "endLine": 161
+                  },
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 36,
+                    "endLine": 42
+                  }
+                ]
+              },
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                },
+                "effect": "no-effect",
+                "message": "A missing or non-convertible operand produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 156,
+                    "endLine": 161
+                  },
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 36,
+                    "endLine": 42
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Complex exponential, or no value when the input or result cannot be represented."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 156,
+        "endLine": 161
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 36,
+        "endLine": 42
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 129,
+        "endLine": 163
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:isComplex",
+    "summary": "Tests whether a value is a complex number.",
+    "description": "A real number x is NOT considered complex (returns false), but LuaDraw geometric functions convert reals implicitly via cpx.toComplex.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:isComplex:1",
+        "label": "cpx.isComplex(a)",
+        "parameters": [
+          {
+            "name": "a",
+            "description": "Value to test.",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "true only when the value carries the complex metatable; false for plain numbers."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 32,
+        "endLine": 34
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 30,
+        "endLine": 34
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 160,
+        "endLine": 161
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:isListOfCpx",
+    "summary": "Tests whether a value is a non-empty list of numbers/complex numbers.",
+    "description": "Tests whether a value is a non-empty list of numbers/complex numbers.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:isListOfCpx:1",
+        "label": "cpx.isListOfCpx(S)",
+        "parameters": [
+          {
+            "name": "S",
+            "description": "Value to test.",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "true when S is a non-empty table whose entries are all numbers or complex numbers; false otherwise."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 370,
+        "endLine": 377
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:isListOfListOfCpx",
+    "summary": "Tests whether a value is a non-empty list of lists of numbers/complex numbers.",
+    "description": "Tests whether a value is a non-empty list of lists of numbers/complex numbers.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:isListOfListOfCpx:1",
+        "label": "cpx.isListOfListOfCpx(S)",
+        "parameters": [
+          {
+            "name": "S",
+            "description": "Value to test.",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "boolean"
+            },
+            "description": "true when S is a non-empty table whose entries all pass cpx.isListOfCpx; false otherwise."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 379,
+        "endLine": 383
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:isNul",
+    "summary": "Tests whether a number is the zero vector within ld.epsilon.",
+    "description": "Tests whether a number is the zero vector within ld.epsilon.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:isNul:1",
+        "label": "cpx.isNul(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "Number or complex number.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "boolean"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "true when both |re| and |im| are below ld.epsilon; nil for an invalid value."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 250,
+        "endLine": 255
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 159,
+        "endLine": 159
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:isobar",
+    "summary": "Isobarycenter (centroid) of a list of points.",
+    "description": "Isobarycenter (centroid) of a list of points.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:isobar:1",
+        "label": "cpx.isobar(L)",
+        "parameters": [
+          {
+            "name": "L",
+            "description": "List of numbers/complex numbers; non-convertible entries are skipped.",
+            "type": {
+              "kind": "table"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Arithmetic mean of convertible entries. No value is returned if none are convertible."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 350,
+        "endLine": 360
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 162,
+        "endLine": 162
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 19,
+        "endLine": 28
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:normalize",
+    "summary": "Returns the unit vector with the same direction.",
+    "description": "Returns the unit vector with the same direction.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:normalize:1",
+        "label": "cpx.normalize(z)",
+        "parameters": [
+          {
+            "name": "z",
+            "description": "Number or complex number to normalize.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Unit complex number z/|z|, or no value when z is nil or its components are within ld.epsilon of zero."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "A non-nil value that cannot be converted to a complex number can raise an error."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 214,
+        "endLine": 218
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 213,
+        "endLine": 218
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 147,
+        "endLine": 147
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:pow",
+    "summary": "Raises a number to a power using repeated squaring for integer exponents.",
+    "description": "Raises a real or complex base to a real exponent. Integer powers use repeated squaring; the fractional branch is intended to use the principal argument.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "cpx.pow(z, n)",
+        "parameters": [
+          {
+            "name": "z",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "description": "Base of the power.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "n",
+            "type": {
+              "kind": "number"
+            },
+            "description": "Real exponent.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "required",
+                "effect": "no-effect",
+                "message": "A missing or nonnumeric exponent produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 190,
+                    "endLine": 195
+                  }
+                ]
+              },
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "number"
+                },
+                "effect": "no-effect",
+                "message": "A missing or nonnumeric exponent produces no result.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 190,
+                    "endLine": 195
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "Complex integer power for a nonzero base, plain 1 for exponent zero, or plain 0 for a near-zero base and positive exponent. A near-zero base with exponent at most zero, or a nonnumeric exponent, yields no value."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The fractional branch calls an unqualified global Zp, rather than cpx.Zp. The fixed library does not supply this global, so a noninteger exponent for a nonzero base raises an error unless the caller has defined it."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 190,
+        "endLine": 204
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 177,
+        "endLine": 188
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 250,
+        "endLine": 255
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 297,
+        "endLine": 300
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 129,
+        "endLine": 163
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:round",
+    "summary": "Rounds both components of a complex number.",
+    "description": "Intended to round the real and imaginary components separately.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:round:1",
+        "label": "cpx.round(u, nbDeci)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "Number or complex number.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "nbDeci",
+            "description": "Number of decimal places.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": true,
+            "nil": true,
+            "defaultText": "0"
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Intended: new complex with each component rounded to nbDeci decimals."
+          }
+        ],
+        "preferred": false
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The implementation calls a global round rather than luadraw.round; without that global, a valid complex input raises an error. Use luadraw.round on each component instead."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 207,
+        "endLine": 211
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 206,
+        "endLine": 211
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_real.lua",
+        "startLine": 57,
+        "endLine": 60
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:sinh",
+    "summary": "Complex hyperbolic sine.",
+    "description": "Complex hyperbolic sine.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:sinh:1",
+        "label": "cpx.sinh(u)",
+        "parameters": [
+          {
+            "name": "u",
+            "description": "Number or complex number.",
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "number"
+                },
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              ]
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "(e^u - e^-u)/2 as a complex number; nil for an invalid value."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 170,
+        "endLine": 175
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 153,
+        "endLine": 153
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:function:toComplex",
+    "summary": "Converts a value to a complex number when possible.",
+    "description": "Converts a value to a complex number when possible.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:function:toComplex:1",
+        "label": "cpx.toComplex(a)",
+        "parameters": [
+          {
+            "name": "a",
+            "description": "Number, complex number, or any other value.",
+            "type": {
+              "kind": "unknown"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "The same object when a is already complex, a new complex number for a finite real value, or no value otherwise."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 37,
+        "endLine": 42
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 36,
+        "endLine": 42
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 161,
+        "endLine": 161
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:method:dup",
+    "summary": "Duplicates a complex number.",
+    "description": "Duplicates a complex number.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:method:dup:1",
+        "label": "z:dup()",
+        "parameters": [],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "New complex number with the same .re and .im."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": ["local z2 = z:dup()"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 287,
+        "endLine": 289
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 286,
+        "endLine": 289
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:method:new",
+    "summary": "Constructor creating a complex number from its real and imaginary parts.",
+    "description": "Instance constructor; prefer the shortcuts cpx.Z / cpx.Zp. Values failing the notDef test yield nil so that arithmetic can surface invalid data early.",
+    "signatures": [
+      {
+        "id": "luadraw_complex:cpx:method:new:1",
+        "label": "cpx:new(re, im)",
+        "parameters": [
+          {
+            "name": "re",
+            "description": "Real part.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "im",
+            "description": "Imaginary part.",
+            "type": {
+              "kind": "number"
+            },
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "ref",
+                  "name": "cpx"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "New complex number with fields .re and .im; no value (nil) when either part is nil, NaN or infinite."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 20,
+        "endLine": 28
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 134,
+        "endLine": 137
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:cpx:method:tostring",
+    "summary": "Formats a complex number for display.",
+    "description": "Formats the receiver as a string without using ld.digits. The string is \"nan\" for undefined components, \"0\" for zero, and \"jump\" when the real part is 1e308. Lua’s tostring(z) invokes the same formatter.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "z:tostring()",
+        "parameters": [],
+        "returns": [
+          {
+            "type": {
+              "kind": "string"
+            },
+            "description": "Readable complex representation, such as \"1+i\", \"-1.5+2*i\", or \"-i\"."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 257,
+        "endLine": 280
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 282,
+        "endLine": 284
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 129,
+        "endLine": 163
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:luadraw:function:concat",
+    "summary": "Concatenates the arguments into a new flat list.",
+    "description": "Appends each sequence’s elements by one level. Real and complex values, recognized 3D points, and non-table values are inserted as single elements.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.concat(...)",
+        "parameters": [
+          {
+            "name": "...",
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Values and sequences to concatenate in order.",
+            "optional": true,
+            "nil": true,
+            "variadic": true
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "union",
+              "types": [
+                {
+                  "kind": "table"
+                },
+                {
+                  "kind": "nil"
+                }
+              ]
+            },
+            "description": "New sequence of concatenated elements, or no value if none were collected."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": ["ld.concat(1, 2, 3, {4, 5, 6}, 7)"],
+    "limitations": [
+      "Arguments are traversed with ipairs; processing stops at the first nil argument."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 326,
+        "endLine": 338
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 3,
+        "endLine": 10
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:luadraw:function:evalf",
+    "summary": "Protected evaluation of a function call.",
+    "description": "Evaluates f(...) through pcall, discards additional return values, and does not propagate errors raised by the invocation.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.evalf(f, ...)",
+        "parameters": [
+          {
+            "name": "f",
+            "type": {
+              "kind": "function"
+            },
+            "description": "Function or other callable Lua value to invoke.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "...",
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Arguments to pass to the callable.",
+            "optional": true,
+            "nil": true,
+            "variadic": true
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "First result if the call succeeds, or nil/no value if it fails or yields no result."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 363,
+        "endLine": 367
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 210,
+        "endLine": 227
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:luadraw:function:insert",
+    "summary": "Inserts the elements of a second value into a table, in place.",
+    "description": "Mutates the destination table by inserting a value or the sequence elements of t2. Values in a sequence are not individually converted.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.insert(t1, t2[, pos])",
+        "parameters": [
+          {
+            "name": "t1",
+            "type": {
+              "kind": "table"
+            },
+            "description": "Destination table, modified in place.",
+            "optional": false,
+            "nil": false,
+            "constraints": [
+              {
+                "kind": "required",
+                "effect": "no-effect",
+                "message": "A missing or non-table destination causes no insertion.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 302,
+                    "endLine": 312
+                  }
+                ]
+              },
+              {
+                "kind": "type",
+                "type": {
+                  "kind": "table"
+                },
+                "effect": "no-effect",
+                "message": "A missing or non-table destination causes no insertion.",
+                "evidence": [
+                  {
+                    "sourceId": "luadraw-3.8",
+                    "file": "files/luadraw_complex.lua",
+                    "startLine": 302,
+                    "endLine": 312
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "t2",
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Sequence whose elements are inserted or a single value. A real number passed directly is converted to a complex value.",
+            "optional": false,
+            "nil": true
+          },
+          {
+            "name": "pos",
+            "type": {
+              "kind": "number"
+            },
+            "description": "One-based insertion index; successive elements are inserted in order.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "end of t1"
+          }
+        ],
+        "returns": [],
+        "preferred": true
+      }
+    ],
+    "examples": ["ld.insert(L, {3, 4, 5}, 3)"],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 302,
+        "endLine": 324
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 82,
+        "endLine": 90
+      }
+    ],
+    "review": "verified"
+  },
+  {
+    "id": "luadraw_complex:luadraw:function:map",
+    "summary": "Applies a function to every element of a list.",
+    "description": "Traverses the sequence with ipairs and applies f to each value. The input list itself is not modified.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.map(f, list)",
+        "parameters": [
+          {
+            "name": "f",
+            "type": {
+              "kind": "function"
+            },
+            "description": "Mapping applied to each element.",
+            "optional": false,
+            "nil": false
+          },
+          {
+            "name": "list",
+            "type": {
+              "kind": "table"
+            },
+            "description": "Sequence of input elements.",
+            "optional": false,
+            "nil": false
+          }
+        ],
+        "returns": [
+          {
+            "type": {
+              "kind": "table"
+            },
+            "description": "New sequence of results, replacing nil with a complex value equal to cpx.Jump."
+          }
+        ],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 340,
+        "endLine": 348
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-4-Computations-on-Lists.tex",
+        "startLine": 158,
+        "endLine": 160
+      }
+    ],
+    "review": "verified",
+    "returnBehavior": {
+      "kind": "fresh"
+    }
+  },
+  {
+    "id": "luadraw_complex:luadraw:function:whatis",
+    "summary": "Prints the type and content of a variable to the terminal during compilation.",
+    "description": "Prints the value’s type and, for recognized types, contents to the terminal. Recognizes complex values and lists of complex values in addition to ordinary Lua types.",
+    "signatures": [
+      {
+        "id": "default",
+        "label": "ld.whatis([x[, msg]])",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "kind": "unknown"
+            },
+            "description": "Value to identify; may be nil.",
+            "optional": true,
+            "nil": true
+          },
+          {
+            "name": "msg",
+            "type": {
+              "kind": "string"
+            },
+            "description": "Prefix used to identify the terminal output.",
+            "optional": true,
+            "nil": true,
+            "defaultText": "\"It\""
+          }
+        ],
+        "returns": [],
+        "preferred": true
+      }
+    ],
+    "examples": [],
+    "limitations": [
+      "The default prefix is \"It\" in the implementation. Use ordinary acyclic sequences for table formatting; the formatter does not track cycles."
+    ],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 394,
+        "endLine": 410
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_complex.lua",
+        "startLine": 385,
+        "endLine": 392
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc2d-en-section-1-Introduction.tex",
+        "startLine": 177,
+        "endLine": 179
+      }
+    ],
+    "review": "verified"
+  }
+]

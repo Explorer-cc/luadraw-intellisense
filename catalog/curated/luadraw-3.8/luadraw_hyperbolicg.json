@@ -1,0 +1,4734 @@
+{
+  "entries": [
+    {
+      "id": "luadraw_hyperbolicg:graph:method:Dhg_angle",
+      "summary": "Mark the hyperbolic angle BAC.",
+      "description": "Draw the angle between the geodesics AB and AC using their tangent vectors at A. The marker uses a Euclidean radius.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "g:Dhg_angle(B, A, C, r, draw_options)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior vertex of the marked angle.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Euclidean radius of the angle marker.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "0.25 / g:Abs(1)"
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 337,
+          "endLine": 343
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 35,
+          "endLine": 35
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:graph:method:Dhg_circle",
+      "summary": "Draw a hyperbolic circle.",
+      "description": "Draw the Euclidean path representing the circle of hyperbolic radius r about A.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "g:Dhg_circle(A, r, draw_options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Hyperbolic center in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Hyperbolic radius, measured in the model metric.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 302,
+          "endLine": 308
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 31,
+          "endLine": 31
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:graph:method:Dhg_horocycle",
+      "summary": "Draw a horocycle through an interior point.",
+      "description": "In disk mode the circle is tangent to the unit circle at O. In plane mode it is tangent to the real axis at O; use nil or \"inf\" to draw the horizontal through A.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "g:Dhg_horocycle(O, A, draw_options)",
+          "parameters": [
+            {
+              "name": "O",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Ideal tangency point. In the half-plane, nil denotes infinity.",
+              "optional": false,
+              "nil": true
+            },
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 311,
+          "endLine": 335
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 33,
+          "endLine": 33
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:graph:method:Dhg_iline",
+      "summary": "Draw the complete geodesic between two ideal boundary points.",
+      "description": "Pass the path returned by hg_iline to g:Dpath. Supply separate points or one pair followed by optional styling.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "g:Dhg_iline(A, B, draw_options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "First ideal endpoint; nil denotes half-plane infinity.",
+              "optional": false,
+              "nil": true
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Second ideal endpoint; nil denotes half-plane infinity.",
+              "optional": true,
+              "nil": true
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        },
+        {
+          "id": "pair",
+          "label": "g:Dhg_iline(AB, draw_options)",
+          "parameters": [
+            {
+              "name": "AB",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Pair of ideal endpoints; use \"inf\" for half-plane infinity.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": [],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Only the half-plane model accepts nil or \"inf\"; use two distinct boundary endpoints, not two copies of infinity."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 266,
+          "endLine": 276
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 29,
+          "endLine": 29
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 232,
+          "endLine": 264
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:graph:method:Dhg_line",
+      "summary": "Draw the complete geodesic through two specified points.",
+      "description": "Pass the path returned by hg_line to g:Dpath. Supply separate points or one pair followed by optional styling.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "g:Dhg_line(A, B, draw_options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Point on the geodesic, interior or ideal. In plane mode use \"inf\" for infinity.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Point on the geodesic, interior or ideal. In plane mode use \"inf\" for infinity.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        },
+        {
+          "id": "pair",
+          "label": "g:Dhg_line(AB, draw_options)",
+          "parameters": [
+            {
+              "name": "AB",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Pair of interior or ideal points defining the geodesic.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": [],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 219,
+          "endLine": 229
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 176,
+          "endLine": 216
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:graph:method:Dhg_markseg",
+      "summary": "Mark a hyperbolic segment with congruence ticks.",
+      "description": "Place n ticks on the straight or circular path joining A and B. Length and spacing are scaled by g:Abs(1).",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "g:Dhg_markseg(A, B, n, len, dist, draw_options)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Number of tick marks.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "1"
+            },
+            {
+              "name": "len",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Length of each tick.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "0.25"
+            },
+            {
+              "name": "dist",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Spacing between successive ticks.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "0.0625"
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options for curved segments; omit on straight segments (see limitation).",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "On straight segments the implementation passes draw_options in the angle slot of Dmarkseg; a nonnumeric TikZ option string causes an arithmetic error. Styling is forwarded correctly on arcs."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 346,
+          "endLine": 365
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 37,
+          "endLine": 37
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph.lua",
+          "startLine": 1008,
+          "endLine": 1028
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph.lua",
+          "startLine": 1031,
+          "endLine": 1046
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:graph:method:Dhg_polyline",
+      "summary": "Draw a hyperbolic polyline or polygon.",
+      "description": "Draw the path from hg_polyline with g:Dpath. A string in the second position supplies the styling without closing the path.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "g:Dhg_polyline(L, close, draw_options)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "An ordered vertex list or list of components; ideal vertices are allowed.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "close",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Join the final vertex of each component to its first.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "\"\""
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        },
+        {
+          "id": "open-with-style",
+          "label": "g:Dhg_polyline(L, draw_options)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "An ordered vertex list or list of components; ideal vertices are allowed.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "draw_options",
+              "type": {
+                "kind": "string"
+              },
+              "description": "TikZ drawing options.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "For a flat vertex list, the implementation recognizes the list only when its first vertex is a cpx value or \"inf\". Wrap a real first vertex with ld.cpx.toComplex or supply a list of components."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 167,
+          "endLine": 174
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 25,
+          "endLine": 25
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 78,
+          "endLine": 103
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:graph:method:Dhg_tiling",
+      "summary": "Draw a hyperbolic tiling by reflecting a fundamental polygon.",
+      "description": "Reflect across polygon edges and track visited tiles. Give a reflection depth or omit it to stop by printed tile size. Draw both parities in wireframe when both fills are \"none\" and a stroke is enabled. The extension loads luadraw_pdfliteral and draws the collected paths with g:Dliteralpath.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "g:Dhg_tiling(P0, max_level, options)",
+          "parameters": [
+            {
+              "name": "P0",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "Ordered vertices of the fundamental polygon. Ideal vertices are allowed.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "max_level",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Maximum number of successive reflections.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "unbounded"
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Tile colors, stopping criteria, parity selection and stroke width.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "luadraw_hyperbolicg.tiling"
+            }
+          ],
+          "returns": [],
+          "preferred": true
+        },
+        {
+          "id": "size-limited",
+          "label": "g:Dhg_tiling(P0, options)",
+          "parameters": [
+            {
+              "name": "P0",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "Ordered vertices of the fundamental polygon. Ideal vertices are allowed.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "options",
+              "type": {
+                "kind": "table"
+              },
+              "description": "Tile colors, stopping criteria, parity selection and stroke width.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "{}",
+              "optionSet": "luadraw_hyperbolicg.tiling"
+            }
+          ],
+          "returns": [],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "For a non-overlapping reflection tiling, use angles that are integer submultiples of π or zero. In a regular {n, p} tiling, alternating parity colors consistently around every vertex requires even p."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 769,
+          "endLine": 895
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 81,
+          "endLine": 109
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 10,
+          "endLine": 10
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:constant:hg_mode",
+      "summary": "Select the active Poincaré model.",
+      "description": "Set this shared variable to \"plane\" (the initial value) for the upper half-plane, or \"disc\" for the open unit disk. Constructions interpret their coordinates in that model.",
+      "signatures": [],
+      "examples": ["ld.hg_mode = \"disc\""],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 5,
+          "endLine": 10
+        }
+      ],
+      "review": "verified",
+      "valueType": {
+        "kind": "string"
+      }
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_bisector",
+      "summary": "Construct a hyperbolic angle bisector.",
+      "description": "Bisect the angle BAC at A using the tangent directions of the arms. By default the pair defines the internal bisector.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_bisector(B, A, C, external)",
+          "parameters": [
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior angle vertex.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "external",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Select the external rather than internal bisector.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "A pair of points defining the resulting geodesic."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 587,
+          "endLine": 616
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 65,
+          "endLine": 65
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_circle",
+      "summary": "Build a hyperbolic circle as a drawing path.",
+      "description": "Find the corresponding Euclidean circle in the active model. Its Euclidean center generally differs from the supplied hyperbolic center.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_circle(z0, r)",
+          "parameters": [
+            {
+              "name": "z0",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Hyperbolic center in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "r",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Hyperbolic radius, measured in the model metric.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "Path for g:Dpath."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 279,
+          "endLine": 300
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 31,
+          "endLine": 31
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_disc2plane",
+      "summary": "Convert disk coordinates to upper half-plane coordinates.",
+      "description": "Apply the inverse Cayley transform −i(z + 1)/(z − 1) independently of hg_mode. Points within 1e−12 of 1 map to the string \"inf\".",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_disc2plane(L)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "A single point in the input model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Transformed point."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "points",
+          "label": "ld.hg_disc2plane(L)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  ]
+                }
+              },
+              "description": "A list of points in the input model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "Transformed points in the same list structure."
+            }
+          ],
+          "preferred": false
+        },
+        {
+          "id": "components",
+          "label": "ld.hg_disc2plane(L)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                }
+              },
+              "description": "A list of point lists in the input model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                }
+              },
+              "description": "Transformed points in the same list structure."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 42,
+          "endLine": 52
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 15,
+          "endLine": 15
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_dist",
+      "summary": "Measure hyperbolic distance between two interior points.",
+      "description": "Convert disk coordinates to the half-plane when needed, then evaluate the Poincaré distance; the result is not the Euclidean distance between the affixes.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_dist(A, B)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "number"
+              },
+              "description": "Hyperbolic distance."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 55,
+          "endLine": 64
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 17,
+          "endLine": 17
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_iline",
+      "summary": "Build the complete geodesic between two ideal boundary points.",
+      "description": "Represent the geodesic by a diameter or orthogonal circular arc in disk mode, or a semicircle or vertical line in plane mode. A vertical line extends to height 100.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_iline(A, B)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "First ideal endpoint; nil denotes half-plane infinity.",
+              "optional": false,
+              "nil": true
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Second ideal endpoint; nil denotes half-plane infinity.",
+              "optional": true,
+              "nil": true
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "Path for g:Dpath."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "pair",
+          "label": "ld.hg_iline(AB)",
+          "parameters": [
+            {
+              "name": "AB",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Pair of ideal endpoints; use \"inf\" for half-plane infinity.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "Path for g:Dpath."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Only the half-plane model accepts nil or \"inf\"; use two distinct boundary endpoints, not two copies of infinity."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 232,
+          "endLine": 264
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 29,
+          "endLine": 29
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_interD",
+      "summary": "Intersect two complete hyperbolic lines.",
+      "description": "Compute the interior crossing of the two geodesics in the upper half-plane and convert back when using disk coordinates. Coincident lines and lines meeting only on the ideal boundary give nil.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_interD(d1, d2)",
+          "parameters": [
+            {
+              "name": "d1",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Geodesic specified by two distinct finite points, not a point and direction.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "d2",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Geodesic specified by two distinct finite points, not a point and direction.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Interior intersection, or nil if there is no unique interior crossing."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "Use finite defining points. In disk mode the conversion of boundary point 1 yields \"inf\", which cannot be used by this intersection routine."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 716,
+          "endLine": 756
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 67,
+          "endLine": 67
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_interL",
+      "summary": "Intersect two hyperbolic polylines.",
+      "description": "Convert each hyperbolic path to polygonal lines and intersect their Euclidean segments. Crossings on circular arcs are consequently approximations, not analytic geodesic intersections.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_interL(L1, L2)",
+          "parameters": [
+            {
+              "name": "L1",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "An ordered vertex list or list of components; ideal vertices are allowed.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "L2",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "An ordered vertex list or list of components; ideal vertices are allowed.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "ref",
+                      "name": "cpx"
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "List of crossing points, or no value if there are none."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 759,
+          "endLine": 764
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 69,
+          "endLine": 69
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_lines.lua",
+          "startLine": 1646,
+          "endLine": 1652
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_lines.lua",
+          "startLine": 751,
+          "endLine": 768
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_line",
+      "summary": "Build the complete geodesic through two specified points.",
+      "description": "Represent the geodesic by a diameter or orthogonal circular arc in disk mode, or a semicircle or vertical line in plane mode. A vertical line extends to height 100.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_line(A, B)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Point on the geodesic, interior or ideal. In plane mode use \"inf\" for infinity.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Point on the geodesic, interior or ideal. In plane mode use \"inf\" for infinity.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Path for g:Dpath, or no value when either endpoint is missing."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "pair",
+          "label": "ld.hg_line(AB)",
+          "parameters": [
+            {
+              "name": "AB",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Pair of interior or ideal points defining the geodesic.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "Path for g:Dpath."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 176,
+          "endLine": 216
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 27,
+          "endLine": 27
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_med",
+      "summary": "Construct the perpendicular bisector of a hyperbolic segment.",
+      "description": "Alias of hg_perp_bisector. The result is a pair of points on the perpendicular through the hyperbolic midpoint.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_med(A, B)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "A pair of points defining the resulting geodesic."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "pair",
+          "label": "ld.hg_med(AB)",
+          "parameters": [
+            {
+              "name": "AB",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Pair of interior segment endpoints.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "A pair of points defining the resulting geodesic."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 585,
+          "endLine": 585
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 63,
+          "endLine": 63
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 579,
+          "endLine": 583
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_mid",
+      "summary": "Find the midpoint of a hyperbolic segment.",
+      "description": "Return the interior point at equal hyperbolic distance from both endpoints. Supply the endpoints separately or as a pair.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_mid(a, b)",
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "b",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "ref",
+                "name": "cpx"
+              },
+              "description": "Hyperbolic midpoint."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "pair",
+          "label": "ld.hg_mid(AB)",
+          "parameters": [
+            {
+              "name": "AB",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Pair of interior segment endpoints.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "ref",
+                "name": "cpx"
+              },
+              "description": "Hyperbolic midpoint."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 493,
+          "endLine": 516
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 57,
+          "endLine": 57
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_perp",
+      "summary": "Construct a hyperbolic perpendicular through a given point.",
+      "description": "Return one pair of points on the perpendicular geodesic, not two separate Lua return values. The first point of the pair need not be the supplied point.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_perp(d, c)",
+          "parameters": [
+            {
+              "name": "d",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Geodesic specified by two distinct finite points, not a point and direction.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point through which the perpendicular must pass.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "A pair of points defining the resulting geodesic."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 545,
+          "endLine": 577
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 61,
+          "endLine": 61
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_perp_bisector",
+      "summary": "Construct the perpendicular bisector of a hyperbolic segment.",
+      "description": "Construct the geodesic perpendicular to AB through its hyperbolic midpoint.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_perp_bisector(A, B)",
+          "parameters": [
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "A pair of points defining the resulting geodesic."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "pair",
+          "label": "ld.hg_perp_bisector(AB)",
+          "parameters": [
+            {
+              "name": "AB",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Pair of interior segment endpoints.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "A pair of points defining the resulting geodesic."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 579,
+          "endLine": 583
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 63,
+          "endLine": 63
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_plane2disc",
+      "summary": "Convert upper half-plane coordinates to disk coordinates.",
+      "description": "Apply the Cayley transform (z − i)/(z + i) to each point, independently of hg_mode. The half-plane ideal point \"inf\" maps to 1.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_plane2disc(L)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "A single point in the input model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "ref",
+                "name": "cpx"
+              },
+              "description": "Transformed point."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "points",
+          "label": "ld.hg_plane2disc(L)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "A list of points in the input model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              },
+              "description": "Transformed points in the same list structure."
+            }
+          ],
+          "preferred": false
+        },
+        {
+          "id": "components",
+          "label": "ld.hg_plane2disc(L)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                }
+              },
+              "description": "A list of point lists in the input model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                }
+              },
+              "description": "Transformed points in the same list structure."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 30,
+          "endLine": 40
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 13,
+          "endLine": 13
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_polyline",
+      "summary": "Build a path along successive hyperbolic segments.",
+      "description": "Each geodesic segment becomes a straight line or circular arc. Components with fewer than two vertices are skipped. Half-plane infinity is drawn at height 1000.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_polyline(L, close)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "number"
+                          },
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "description": "An ordered vertex list or list of components; ideal vertices are allowed.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "close",
+              "type": {
+                "kind": "boolean"
+              },
+              "description": "Join the final vertex of each component to its first.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "false"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "number"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Path command list, empty if there are no drawable components; no value for an empty outer list."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "For a flat vertex list, the implementation recognizes the list only when its first vertex is a cpx value or \"inf\". Wrap a real first vertex with ld.cpx.toComplex or supply a list of components.",
+        "The half-plane point \"inf\" is not a disk vertex."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 78,
+          "endLine": 164
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 25,
+          "endLine": 25
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_polyreg",
+      "summary": "Build a regular tiling polygon or generate vertices by rotating a point about a center.",
+      "description": "The (n, p) form constructs a regular polygon for the {n, p} tiling when (n − 2)(p − 2) > 4, centered at 0 in the disk or i in the half-plane. The (center, vertex, nb) form calls hg_rotate at multiples of 360/nb degrees. In disk mode this produces a regular polygon; in plane mode hg_rotate applies half the requested angle, so consecutive vertices advance by only 180/nb degrees.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_polyreg(n, p)",
+          "parameters": [
+            {
+              "name": "n",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Number of sides of each polygon.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "p",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Number of polygons meeting at each tiling vertex.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              },
+              "description": "Ordered polygon vertices without a repeated closing point."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "center-vertex",
+          "label": "ld.hg_polyreg(center, vertex, nb)",
+          "parameters": [
+            {
+              "name": "center",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Center of the polygon.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "vertex",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "First vertex of the polygon.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "nb",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Number of polygon vertices.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "ref",
+                  "name": "cpx"
+                }
+              },
+              "description": "The nb vertices starting at vertex, with no repeated closing point. In plane mode they do not in general form a regular nb-gon."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 618,
+          "endLine": 648
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 450,
+          "endLine": 474
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 73,
+          "endLine": 78
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_rotate",
+      "summary": "Rotate points about a hyperbolic center.",
+      "description": "Apply the rotation about C to each point. The angle is in degrees, unlike the angles passed to hg_triangle_angles.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_rotate(L, alpha, C)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "A single point in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "alpha",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Rotation angle in degrees.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Transformed point."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "points",
+          "label": "ld.hg_rotate(L, alpha, C)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "A list of points in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "alpha",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Rotation angle in degrees.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Transformed points in the same list structure. The shared list dispatcher can return no value for an empty result."
+            }
+          ],
+          "preferred": false
+        },
+        {
+          "id": "components",
+          "label": "ld.hg_rotate(L, alpha, C)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                }
+              },
+              "description": "A list of point lists in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "alpha",
+              "type": {
+                "kind": "number"
+              },
+              "description": "Rotation angle in degrees.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Transformed points in the same list structure. The shared list dispatcher can return no value for an empty result."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "The manual specifies a rotation by alpha degrees in both models. In plane mode the implementation multiplies the disk coordinate centered at C by exp(i × alpha × π/360), giving half the stated angle."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 450,
+          "endLine": 474
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 42,
+          "endLine": 49
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_transformations.lua",
+          "startLine": 19,
+          "endLine": 47
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 450,
+          "endLine": 466
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_shift",
+      "summary": "Translate points along the geodesic from A to B.",
+      "description": "Compose reflection in the perpendicular through A with reflection in the perpendicular bisector of AB. This moves A to B along their common geodesic.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_shift(L, A, B)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "A single point in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Translated point, or no value for a scalar \"inf\"."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "points",
+          "label": "ld.hg_shift(L, A, B)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "A list of points in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Transformed points in the same list structure. The shared list dispatcher can return no value for an empty result."
+            }
+          ],
+          "preferred": false
+        },
+        {
+          "id": "components",
+          "label": "ld.hg_shift(L, A, B)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                }
+              },
+              "description": "A list of point lists in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "A",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "B",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Transformed points in the same list structure. The shared list dispatcher can return no value for an empty result."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [
+        "The manual includes half-plane infinity, but the shape dispatcher ftransform does not treat the scalar \"inf\" as a point: it returns no value. A flat list beginning with \"inf\" is misclassified as a list of components."
+      ],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 477,
+          "endLine": 488
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 42,
+          "endLine": 51
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_transformations.lua",
+          "startLine": 19,
+          "endLine": 47
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_sym",
+      "summary": "Reflect points across a hyperbolic line.",
+      "description": "Reflect in the complete geodesic through the two points in axis. Ideal vertices are allowed; in half-plane mode the image of a finite point can be \"inf\".",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_sym(L, axis)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "A single point in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "axis",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Two distinct points defining the mirror geodesic, not a point and a direction.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Transformed point."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "points",
+          "label": "ld.hg_sym(L, axis)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "A list of points in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "axis",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Two distinct points defining the mirror geodesic, not a point and a direction.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Transformed points in the same list structure. The shared list dispatcher can return no value for an empty result."
+            }
+          ],
+          "preferred": false
+        },
+        {
+          "id": "components",
+          "label": "ld.hg_sym(L, axis)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                }
+              },
+              "description": "A list of point lists in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "axis",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Two distinct points defining the mirror geodesic, not a point and a direction.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Transformed points in the same list structure. The shared list dispatcher can return no value for an empty result."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 368,
+          "endLine": 420
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 42,
+          "endLine": 45
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_transformations.lua",
+          "startLine": 19,
+          "endLine": 47
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 66,
+          "endLine": 76
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_symC",
+      "summary": "Reflect points about a hyperbolic center.",
+      "description": "Apply the half-turn about C to each supplied point. In plane mode, the image of \"inf\" is the boundary point directly below C.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_symC(L, C)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "A single point in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Transformed point."
+            }
+          ],
+          "preferred": true
+        },
+        {
+          "id": "points",
+          "label": "ld.hg_symC(L, C)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "union",
+                  "types": [
+                    {
+                      "kind": "number"
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "cpx"
+                    },
+                    {
+                      "kind": "string"
+                    }
+                  ]
+                }
+              },
+              "description": "A list of points in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "union",
+                      "types": [
+                        {
+                          "kind": "ref",
+                          "name": "cpx"
+                        },
+                        {
+                          "kind": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Transformed points in the same list structure. The shared list dispatcher can return no value for an empty result."
+            }
+          ],
+          "preferred": false
+        },
+        {
+          "id": "components",
+          "label": "ld.hg_symC(L, C)",
+          "parameters": [
+            {
+              "name": "L",
+              "type": {
+                "kind": "array",
+                "element": {
+                  "kind": "array",
+                  "element": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      },
+                      {
+                        "kind": "string"
+                      }
+                    ]
+                  }
+                }
+              },
+              "description": "A list of point lists in the input model.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Interior point in the active model.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Transformed points in the same list structure. The shared list dispatcher can return no value for an empty result."
+            }
+          ],
+          "preferred": false
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 423,
+          "endLine": 448
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 42,
+          "endLine": 47
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_transformations.lua",
+          "startLine": 19,
+          "endLine": 47
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_tangentV",
+      "summary": "Find the oriented unit tangent to a hyperbolic line.",
+      "description": "Return a Euclidean unit vector tangent at C, oriented from the first defining point of d toward the second.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_tangentV(d, C)",
+          "parameters": [
+            {
+              "name": "d",
+              "type": {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "number"
+                      },
+                      {
+                        "kind": "ref",
+                        "name": "cpx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "description": "Geodesic specified by two distinct finite points, not a point and direction.",
+              "optional": false,
+              "nil": false
+            },
+            {
+              "name": "C",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "ref",
+                    "name": "cpx"
+                  }
+                ]
+              },
+              "description": "Point on the specified geodesic.",
+              "optional": false,
+              "nil": false
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "ref",
+                "name": "cpx"
+              },
+              "description": "Unit tangent vector as a complex number."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 519,
+          "endLine": 543
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 59,
+          "endLine": 59
+        }
+      ],
+      "review": "verified"
+    },
+    {
+      "id": "luadraw_hyperbolicg:luadraw:function:hg_triangle_angles",
+      "summary": "Construct a hyperbolic triangle from its three angles.",
+      "description": "Return {A, B, C} in the active model. Zero, \"inf\", or nil denotes a zero angle and places that vertex on the ideal boundary. Negative angles or an angle sum at least π − 1e−8 give nil.",
+      "signatures": [
+        {
+          "id": "default",
+          "label": "ld.hg_triangle_angles(alpha, beta, gamma)",
+          "parameters": [
+            {
+              "name": "alpha",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Angle at A in radians, or \"inf\" for an ideal vertex.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "0"
+            },
+            {
+              "name": "beta",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Angle at B in radians, or \"inf\" for an ideal vertex.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "0"
+            },
+            {
+              "name": "gamma",
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              },
+              "description": "Angle at C in radians, or \"inf\" for an ideal vertex.",
+              "optional": true,
+              "nil": true,
+              "defaultText": "0"
+            }
+          ],
+          "returns": [
+            {
+              "type": {
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "tuple",
+                    "items": [
+                      {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "union",
+                        "types": [
+                          {
+                            "kind": "ref",
+                            "name": "cpx"
+                          },
+                          {
+                            "kind": "string"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "nil"
+                  }
+                ]
+              },
+              "description": "Three vertices in order, or nil for invalid angles. Half-plane infinity is represented by \"inf\"."
+            }
+          ],
+          "preferred": true
+        }
+      ],
+      "examples": [],
+      "limitations": [],
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 650,
+          "endLine": 713
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 71,
+          "endLine": 71
+        }
+      ],
+      "review": "verified"
+    }
+  ],
+  "optionSets": [
+    {
+      "id": "luadraw_hyperbolicg.tiling",
+      "fields": [
+        {
+          "name": "draw",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Stroke color. With both fills disabled, a visible stroke draws every tile regardless of parity. Accepts an xcolor expression or an RGB triple.",
+          "optional": true,
+          "defaultText": "\"none\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 790,
+              "endLine": 797
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+              "startLine": 93,
+              "endLine": 93
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_pdfliteral.lua",
+              "startLine": 54,
+              "endLine": 83
+            }
+          ],
+          "insertDefault": "none"
+        },
+        {
+          "name": "fill",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Fill color for even reflection levels. Accepts an xcolor expression or an RGB triple.",
+          "optional": true,
+          "defaultText": "\"blue\"",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 791,
+              "endLine": 797
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+              "startLine": 95,
+              "endLine": 95
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_pdfliteral.lua",
+              "startLine": 54,
+              "endLine": 83
+            }
+          ],
+          "insertDefault": "blue"
+        },
+        {
+          "name": "fill2",
+          "type": {
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "tuple",
+                "items": [
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": "Fill color for odd reflection levels. Accepts an xcolor expression or an RGB triple.",
+          "optional": true,
+          "defaultText": "fill",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 791,
+              "endLine": 797
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+              "startLine": 97,
+              "endLine": 97
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_pdfliteral.lua",
+              "startLine": 54,
+              "endLine": 83
+            }
+          ]
+        },
+        {
+          "name": "inverse",
+          "type": {
+            "kind": "boolean"
+          },
+          "description": "Select odd rather than even levels when mode is absent. An explicit mode takes precedence.",
+          "optional": true,
+          "defaultText": "false",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 786,
+              "endLine": 789
+            }
+          ],
+          "insertDefault": false
+        },
+        {
+          "name": "max_tiles",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Stop expanding after the queue reaches this threshold. The last expansion can enqueue multiple neighbors, so the tile count can exceed it.",
+          "optional": true,
+          "defaultText": "35000",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 798,
+              "endLine": 798
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 880,
+              "endLine": 889
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+              "startLine": 89,
+              "endLine": 89
+            }
+          ],
+          "insertDefault": 35000
+        },
+        {
+          "name": "min_size",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Do not expand a tile when every finite edge is at most this long on the graph (centimeters); an edge incident to infinity can still expand.",
+          "optional": true,
+          "defaultText": "0.05 without max_level; 0 otherwise",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 800,
+              "endLine": 802
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+              "startLine": 87,
+              "endLine": 87
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 855,
+              "endLine": 865
+            }
+          ]
+        },
+        {
+          "name": "mode",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Paint even levels (0), odd levels (1), or both (2). Wireframe overrides the parity filter.",
+          "optional": true,
+          "defaultText": "0; 1 if inverse is true",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 874,
+              "endLine": 878
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+              "startLine": 91,
+              "endLine": 91
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 786,
+              "endLine": 789
+            }
+          ],
+          "insertDefault": 0,
+          "suggestedValues": [0, 1, 2]
+        },
+        {
+          "name": "width",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Stroke width in tenths of a point.",
+          "optional": true,
+          "defaultText": "g.param.linewidth",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_hyperbolicg.lua",
+              "startLine": 793,
+              "endLine": 796
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+              "startLine": 99,
+              "endLine": 99
+            }
+          ]
+        }
+      ],
+      "closed": true,
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 769,
+          "endLine": 802
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_hyperbolicg.lua",
+          "startLine": 855,
+          "endLine": 895
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc-en-Ext-hyperbolicg.tex",
+          "startLine": 83,
+          "endLine": 99
+        }
+      ]
+    }
+  ]
+}

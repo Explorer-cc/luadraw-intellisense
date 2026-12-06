@@ -2,6 +2,7 @@ import type {
   ApiEntry,
   OptionField,
   Parameter,
+  Signature,
   TypeExpr,
 } from "../../../catalog/schema";
 import {
@@ -72,6 +73,16 @@ function parameterDoc(parameter: Parameter): string {
   return `${typeLabel(parameter.type)}${parameter.optional ? ", optional" : ""}${parameter.nil ? ", accepts nil" : ""}. ${parameter.description}${parameter.defaultText === undefined ? "" : ` Default: ${markdownCode(parameter.defaultText)}.`}`;
 }
 
+function displayParameters(
+  fixed: readonly Parameter[],
+  signature?: Signature,
+): readonly Parameter[] {
+  if (!signature?.repeatGroup) return fixed;
+  const parameters = [...fixed, ...signature.repeatGroup];
+  if (signature.trailingParameter) parameters.push(signature.trailingParameter);
+  return parameters;
+}
+
 function documentation(contracts: Contracts, candidate: ApiCandidate): string {
   const entry = candidate.entry;
   const sections = [entry.description];
@@ -81,7 +92,7 @@ function documentation(contracts: Contracts, candidate: ApiCandidate): string {
       "Conditional: this implementation is not guaranteed at this position.",
     );
   for (const signature of entry.signatures) {
-    const params = [...signature.parameters, ...(signature.repeatGroup ?? [])];
+    const params = displayParameters(signature.parameters, signature);
     const body = params.map(
       (parameter) =>
         `- ${markdownCode(parameter.name)} — ${parameterDoc(parameter)}`,
@@ -150,10 +161,12 @@ function fieldNames(
   if (value.kind === "union")
     for (const part of value.values) fieldNames(part, analysis, offset, result);
   else if (value.kind === "object") {
+    const installed = analysis.loadsAt(offset).installed;
     const add = (id: string): void => {
       for (const [key, child] of analysis.shapeAt(id, offset)?.fields ?? []) {
         if (typeof key === "string" && child.kind !== "nil") result.add(key);
       }
+      for (const name of installed.get(id)?.keys() ?? []) result.add(name);
     };
     add(value.id);
     if (value.type && (value.shape === "class" || value.shape === "instance")) {
@@ -402,6 +415,12 @@ export class Features {
         fallback ??
         (value?.kind === "function" ? "function" : "variable");
       if (style === ":" && kind !== "method" && kind !== "function") return;
+      if (
+        style === ":" &&
+        candidates.length &&
+        candidates.every(({ entry }) => entry.dotOnly)
+      )
+        return;
       const asValue =
         style !== ":" && valuePosition(analysis, offset, word, name);
       const requirements = primary
@@ -569,7 +588,7 @@ export class Features {
     if (!head) return undefined;
     const index = activeArgument(call, analysis, offset);
     const matching = parameterAt(head, index);
-    const display = [...head.parameters, ...head.repeatGroup];
+    const display = displayParameters(head.parameters, head.source);
     const activeParameter = matching
       ? display.indexOf(matching)
       : Math.max(0, Math.min(index, display.length - 1));
@@ -581,12 +600,13 @@ export class Features {
         documentation: item.candidate
           ? documentation(this.contracts, item.candidate)
           : "",
-        parameters: [...item.parameters, ...item.repeatGroup].map(
-          (parameter) => ({
-            label: parameter.name,
-            documentation: parameterDoc(parameter),
-          }),
-        ),
+        parameters: (item === head
+          ? display
+          : displayParameters(item.parameters, item.source)
+        ).map((parameter) => ({
+          label: parameter.name,
+          documentation: parameterDoc(parameter),
+        })),
       })),
     };
   }

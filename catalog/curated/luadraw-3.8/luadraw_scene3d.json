@@ -1,0 +1,46 @@
+[
+  {
+    "id": "luadraw_scene3d:luadraw:constant:nbsplit",
+    "summary": "Number of facet splits in the most recent 3D scene construction.",
+    "description": "Mutable counter reset by Dscene3d or Dliteralscene3d and incremented when an inserted facet splits into nonempty front and back parts. Invisible wall splits are not counted.",
+    "signatures": [],
+    "valueType": {
+      "kind": "number"
+    },
+    "examples": [],
+    "limitations": [],
+    "evidence": [
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_scene3d.lua",
+        "startLine": 19,
+        "endLine": 19
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "doc/src/body-en/luadraw-doc3d-en-section-5-Dscene3d-Method.tex",
+        "startLine": 3,
+        "endLine": 15
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_graph3d.lua",
+        "startLine": 1778,
+        "endLine": 1837
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/luadraw_scene3d.lua",
+        "startLine": 72,
+        "endLine": 107
+      },
+      {
+        "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_pdfliteral.lua",
+        "startLine": 422,
+        "endLine": 428
+      }
+    ],
+    "review": "verified"
+  }
+]
