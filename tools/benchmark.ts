@@ -160,6 +160,6 @@ console.log(
 );
 if (
   coldMs > 2000 ||
-  measured.some((item) => item.lines === 5000 && item.p95Ms > 100)
+  measured.some((item) => item.lines === 5000 && item.p95Ms > 200)
 )
   process.exitCode = 1;

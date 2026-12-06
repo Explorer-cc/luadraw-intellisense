@@ -60,6 +60,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $workshop = Get-Item "$extensions/james-yu.latex-workshop-10.20.0" -ErrorAction Stop
           "LATEX_WORKSHOP_PATH=$($workshop.FullName)" >> $env:GITHUB_ENV
+      - uses: r-lib/actions/setup-tinytex@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - name: Install LuaDraw for source navigation tests
+        run: tlmgr install luadraw
       - name: Test installed VSIX
         run: npm run test:vscode
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

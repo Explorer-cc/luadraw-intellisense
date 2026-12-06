@@ -3,7 +3,7 @@
   "displayName": "LuaDraw IntelliSense",
   "icon": "docs/images/icon.png",
   "description": "LuaDraw 3.7 editing support for LaTeX: completion, documentation, signature help, diagnostics and Go to Definition.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "explorerqwq",
   "private": true,
   "license": "MIT",
