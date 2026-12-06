@@ -31,7 +31,7 @@ Type `g:` to list methods, accept a completion, and press Tab to move between re
 Search for `luadrawLsp` in Settings to configure completion, hover, and signature help independently. Diagnostics have three separate switches; turn off all three to disable diagnostics:
 
 - `diagnosticsEnabled` — Lua syntax errors only. This is not a master switch.
-- `memberDiagnostics` — information about members known not to exist.
+- `memberDiagnostics` — information about unknown members on known receivers, and an error when a method requires an undeclared extension. A literal `require` anywhere in this document’s LuaDraw code counts, including inside a conditional or through a known dependency. Methods with a core implementation do not need an extension.
 - `callDiagnostics` — warnings about verified argument or option misuse, including inputs that are ignored or have no effect.
 
 ## Development

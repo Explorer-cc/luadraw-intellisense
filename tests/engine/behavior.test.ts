@@ -170,6 +170,65 @@ describe("embedded LuaDraw 3.7 editor behavior", () => {
     expect(builtin.labels()).toContain("luadraw_decorations");
   });
 
+  it("reports only calls that need an undeclared extension on a known receiver", () => {
+    const sample = fixture(
+      block(
+        `local g = luadraw.graph:new{}
+local label = "\u{1D465}"; g:Dcoil({})
+g.Dcoil(g, {})
+g:Dpolyline({})
+external:Dcoil({})
+local draw = g.Dcoil
+g.Dcoil = function() end
+g:Dcoil({})`,
+      ),
+    );
+    const errors = sample.diagnostics().filter((d) => d.severity === "error");
+    const first = sample.text.indexOf("Dcoil");
+    const second = sample.text.indexOf("Dcoil", first + 1);
+    expect(errors.map((d) => d.range)).toEqual(
+      [first, second].map((start) => ({ start, end: start + "Dcoil".length })),
+    );
+    for (const error of errors) {
+      expect(error.code).toBe("missing-extension");
+      expect(error.message).toContain('require("luadraw_coils_chains")');
+    }
+    sample.engine.update(
+      { uri, version: 1, text: sample.text },
+      { ...defaultSettings, memberDiagnostics: false },
+    );
+    expect(sample.diagnostics().filter((d) => d.severity === "error")).toEqual(
+      [],
+    );
+  });
+
+  it("refreshes missing extensions across blocks without treating package mentions as loads", () => {
+    const sample = fixture(
+      block("local g=luadraw.graph:new{}; g:Ddecoratedarc({})"),
+    );
+    const missing = () =>
+      sample.diagnostics().filter((d) => d.code === "missing-extension");
+    expect(missing()).toHaveLength(1);
+    const declarations = [
+      block('if false then require "luadraw_decorations" end'),
+      block('local function setup() require("luadraw_linprog") end'),
+    ];
+    const mentions = [
+      'TeX text: require "luadraw_decorations"',
+      block(`-- require "luadraw_decorations"
+local example = 'require("luadraw_decorations")'
+local require = function() end
+require "luadraw_decorations"`),
+    ];
+    for (const [i, extra] of [...declarations, ...mentions].entries()) {
+      sample.engine.update(
+        { uri, version: i + 2, text: `${sample.text}\n${extra}` },
+        defaultSettings,
+      );
+      expect(missing()).toHaveLength(i < declarations.length ? 0 : 1);
+    }
+  });
+
   it("updates inherited methods only after their transitive extension loads", () => {
     const sample = fixture(
       block(

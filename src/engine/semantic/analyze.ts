@@ -15,6 +15,7 @@ import {
   type Value,
   equalValue,
   fromType,
+  isBuiltinRequire,
   nil,
   scalar,
   truth,
@@ -36,6 +37,7 @@ export interface Use {
   member?: Member;
   name: string;
   declaration?: boolean;
+  called?: boolean;
 }
 
 export interface Argument {
@@ -191,6 +193,30 @@ export class Analysis {
     this.invocations.sort(
       (a, b) => a.range.start - b.range.start || b.range.end - a.range.end,
     );
+  }
+
+  *literalRequests(): IterableIterator<string> {
+    // Inspect syntax, not executed calls: declarations in dead branches count.
+    for (const [node, range] of this.syntax.ranges) {
+      if (
+        (node.type !== "CallExpression" &&
+          node.type !== "StringCallExpression") ||
+        node.base.type !== "Identifier" ||
+        node.base.name !== "require"
+      )
+        continue;
+      const arg =
+        node.type === "StringCallExpression"
+          ? node.argument
+          : node.arguments[0];
+      if (
+        arg?.type !== "StringLiteral" ||
+        !isBuiltinRequire(this.valueAt("require", range.start))
+      )
+        continue;
+      const request = luaString(arg.raw);
+      if (request !== undefined) yield request;
+    }
   }
 
   visible(offset: number): Map<string, Value> {
@@ -702,6 +728,11 @@ export class Analysis {
     affected: boolean,
   ): readonly Value[] {
     const callee = this.one(node.base, flow, limits);
+    if (flow.frame && !affected && node.base.type === "MemberExpression") {
+      const range = this.syntax.ranges.get(node.base.identifier);
+      const use = range && this.uses.get(range.start);
+      if (use) use.called = true;
+    }
     const calleeRange = this.syntax.ranges.get(node.base) ?? range;
     const style =
       node.base.type === "MemberExpression" ? node.base.indexer : ".";

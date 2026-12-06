@@ -31,7 +31,7 @@ g:Dpolyline({0, 1, 2}, "red")
 在设置里搜索 `luadrawLsp`，可分别开关补全、悬停和签名帮助。诊断也有三个独立开关；要关闭全部诊断，需同时关闭以下三项：
 
 - `diagnosticsEnabled`：只控制 Lua 语法错误（Error），不是总开关。
-- `memberDiagnostics`：提示能确定不存在的成员（Information）。
+- `memberDiagnostics`：成员确定不存在时给出信息提示；调用扩展独有的方法却未声明模块时，在方法名处报错并指出缺哪个模块。当前文档任一 LuaDraw 环境里的字面量 `require` 都算声明，不分先后或条件，已知间接依赖也算。有核心实现的方法不要求加载扩展。
 - `callDiagnostics`：对已核实的参数或选项误用给出警告（Warning），包括被忽略或没有效果的输入。
 
 ## 开发

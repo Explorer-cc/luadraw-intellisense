@@ -3,7 +3,13 @@ import { writeFile } from "node:fs/promises";
 import { cpus } from "node:os";
 import path from "node:path";
 import * as vscode from "vscode";
-import { interaction, settings, unsupported, visual } from "./editor";
+import {
+  interaction,
+  missingExtension,
+  settings,
+  unsupported,
+  visual,
+} from "./editor";
 import { extensionId, requiredEnv } from "./harness";
 import { lifecycle } from "./lifecycle";
 import { diagnosticPerformance, type PublicationSample } from "./performance";
@@ -72,6 +78,10 @@ export async function run(): Promise<void> {
     await runCase(
       "hover, signature, diagnostic tiers and six settings",
       settings,
+    );
+    await runCase(
+      "missing extension error and definition exclusion",
+      missingExtension,
     );
     await runCase("two-document debouncing and close/reopen", lifecycle);
     await runCase("out-of-environment and .lua exclusion", unsupported);

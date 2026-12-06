@@ -1,3 +1,4 @@
+import type { ModuleRecord } from "../../catalog/schema";
 import { analyzeTex, type EmbeddedBlock } from "./embedding";
 import type { DocumentSnapshot, Settings } from "./model";
 import { Analysis } from "./semantic/analyze";
@@ -24,12 +25,14 @@ export interface BlockQuery {
   end: number;
   text: string;
   semantic: Analysis;
+  declaresExtension: (name: string) => boolean;
 }
 
 class Document {
   readonly blocks: CachedBlock[];
   #computed = -1;
   #state: RuntimeState;
+  #declaredExtensions?: Set<string>;
 
   constructor(
     readonly snapshot: DocumentSnapshot,
@@ -80,6 +83,27 @@ class Document {
     for (const [i, block] of this.blocks.entries()) yield this.at(i, block);
   }
 
+  private readonly declaresExtension = (name: string): boolean => {
+    if (!this.#declaredExtensions) {
+      const declared = new Set<string>();
+      const include = (module: ModuleRecord | undefined): void => {
+        if (module?.kind !== "extension" || declared.has(module.name)) return;
+        declared.add(module.name);
+        for (const step of module.steps) {
+          if (step.kind === "require" && !step.conditions.length && step.module)
+            include(this.runtime.catalog.modules.get(step.module));
+        }
+      };
+      for (const [i, block] of this.blocks.entries()) {
+        if (!block.text.includes("require")) continue;
+        for (const request of this.at(i, block).semantic.literalRequests())
+          include(this.runtime.catalog.requests.get(request));
+      }
+      this.#declaredExtensions = declared;
+    }
+    return this.#declaredExtensions.has(name);
+  };
+
   private at(index: number, block: CachedBlock): BlockQuery {
     for (let i = this.#computed + 1; i <= index; i++) {
       const current = this.blocks[i];
@@ -93,6 +117,7 @@ class Document {
       end: block.meta.end,
       text: block.text,
       semantic: block.analyzed.semantic,
+      declaresExtension: this.declaresExtension,
     };
   }
 

@@ -68,7 +68,7 @@
           "type": "boolean",
           "default": true,
           "scope": "resource",
-          "description": "Report high-confidence unknown LuaDraw members."
+          "description": "Report unknown members and calls to methods that require an undeclared LuaDraw extension."
         },
         "luadrawLsp.callDiagnostics": {
           "type": "boolean",

@@ -40,6 +40,7 @@ export interface Member {
   candidates: readonly ApiCandidate[];
   absent: boolean;
   receiver?: string;
+  requiredExtension?: string;
 }
 
 const noCandidates: readonly ApiCandidate[] = Object.freeze([]);
@@ -554,7 +555,25 @@ export class Runtime {
       this.catalog.types.get(type)?.closed === true &&
       !this.catalog.knownInternal(type, name) &&
       (type !== "luadraw" || loads.loaded.has("luadraw_sty"));
-    return { value: resolved, candidates: choices, absent, receiver: type };
+    const member: Member = {
+      value: resolved,
+      candidates: choices,
+      absent,
+      receiver: type,
+    };
+    if (!conditional && !available.length && bound === undefined) {
+      const module = candidates[0]?.module;
+      if (
+        module &&
+        this.catalog.modules.get(module)?.kind === "extension" &&
+        !loads.loaded.has(module) &&
+        candidates.every(
+          (entry) => entry.module === module && entry.kind === "method",
+        )
+      )
+        member.requiredExtension = module;
+    }
+    return member;
   }
 
   shape(value: ObjectValue, state: RuntimeState): ObjectShape {

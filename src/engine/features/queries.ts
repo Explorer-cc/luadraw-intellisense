@@ -560,6 +560,16 @@ export class Features {
     if (flags.syntax) result.push(...analysis.syntax.errors);
     if (flags.members)
       for (const use of analysis.uses.values()) {
+        const required = use.member?.requiredExtension;
+        if (use.called && required && !block.declaresExtension(required)) {
+          result.push({
+            range: use.range,
+            severity: "error",
+            code: "missing-extension",
+            message: `Method '${use.name}' requires the LuaDraw extension '${required}'. Add require("${required}").`,
+          });
+          continue;
+        }
         if (!use.member?.absent || use.declaration) continue;
         const owner = use.member.receiver ?? "this receiver";
         result.push({

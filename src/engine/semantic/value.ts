@@ -41,6 +41,15 @@ export type Value =
   | ObjectValue
   | { kind: "union"; values: readonly Value[] };
 
+export function isBuiltinRequire(value: Value): boolean {
+  return (
+    value.kind === "api" &&
+    value.candidates.length === 1 &&
+    value.candidates[0]?.definite === true &&
+    value.candidates[0].entry.id === "lua53:_G:function:require"
+  );
+}
+
 export const unknown: Value = Object.freeze({
   kind: "unknown",
   reason: "dynamic",

@@ -10,6 +10,7 @@ import {
   hoverText,
   move,
   position,
+  replaceText,
   requiredEnv,
   signature,
   tex,
@@ -97,6 +98,35 @@ export async function interaction(): Promise<void> {
     () =>
       editor.selection.isEmpty &&
       editor.selection.active.isEqual(position(document, `${options}6`)),
+  );
+}
+
+export async function missingExtension(): Promise<void> {
+  const body = "local g=luadraw.graph:new{}\ng:Dcoil({})";
+  const document = await vscode.workspace.openTextDocument({
+    language: "latex",
+    content: tex(body),
+  });
+  await vscode.window.showTextDocument(document);
+  const missing = () =>
+    diagnostics(document.uri).find((item) => item.code === "missing-extension");
+  await eventually("missing extension error", () => !!missing());
+  const error = missing();
+  assert.ok(error);
+  assert.equal(error.severity, vscode.DiagnosticSeverity.Error);
+  assert.equal(document.getText(error.range), "Dcoil");
+  assert.match(error.message, /luadraw_coils_chains/);
+  const targets = await vscode.commands.executeCommand<
+    (vscode.Location | vscode.LocationLink)[] | undefined
+  >("vscode.executeDefinitionProvider", document.uri, error.range.start);
+  assert.equal(targets?.length ?? 0, 0);
+  await replaceText(
+    document,
+    tex(`${body}\nif flag then require "luadraw_coils_chains" end`),
+  );
+  await eventually(
+    "declaring the extension clears its error",
+    () => !missing(),
   );
 }
 

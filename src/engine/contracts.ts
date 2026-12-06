@@ -15,6 +15,7 @@ import {
   type ApiCandidate,
   type ObjectShape,
   type Value,
+  isBuiltinRequire,
   nil,
   scalar,
 } from "./semantic/value";
@@ -168,10 +169,7 @@ export class Contracts {
     const prior = this.#calls.get(call);
     if (prior) return prior;
     const candidates = call.callee.kind === "api" ? call.callee.candidates : [];
-    const builtinRequire =
-      candidates.length === 1 &&
-      candidates[0]?.definite === true &&
-      candidates[0].entry.id === "lua53:_G:function:require";
+    const builtinRequire = isBuiltinRequire(call.callee);
     const signatures: CallSignature[] = [];
     for (const candidate of candidates) {
       for (const source of candidate.entry.signatures) {
