@@ -6,6 +6,7 @@ import * as vscode from "vscode";
 import {
   interaction,
   missingExtension,
+  navigation,
   settings,
   unsupported,
   visual,
@@ -74,6 +75,11 @@ export async function run(): Promise<void> {
   });
 
   if (!results.some((result) => result.failure)) {
+    await runCase("installed Lua method definitions", navigation);
+    if (process.env.LUADRAW_NAVIGATION_ONLY === "1") {
+      assert.equal(results.filter((result) => result.failure).length, 0);
+      return;
+    }
     await runCase("completion widget, acceptance, typing and Tab", interaction);
     await runCase(
       "hover, signature, diagnostic tiers and six settings",

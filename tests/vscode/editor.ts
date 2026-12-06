@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { unlink, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, unlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import * as vscode from "vscode";
 import {
   diagnostics,
@@ -99,6 +101,99 @@ export async function interaction(): Promise<void> {
       editor.selection.isEmpty &&
       editor.selection.active.isEqual(position(document, `${options}6`)),
   );
+}
+
+// This exercises the real extension-host protocol and the installed TeX tree;
+// no repository snapshot or archived source line is an expected destination.
+export async function navigation(): Promise<void> {
+  const document = await vscode.workspace.openTextDocument({
+    language: "latex",
+    content: tex(
+      [
+        "local g = luadraw.graph:new{}",
+        "g:Dcoil({}) -- before",
+        "g:Dpolyline({}) -- core",
+        'if flag then require "luadraw_decorations" end',
+        "g:Dpolyline({}) -- either",
+        'require "luadraw_decorations"',
+        "g:Dpolyline({}) -- extension",
+      ].join("\n"),
+    ),
+  });
+  const editor = await vscode.window.showTextDocument(document);
+  async function targets(text: string) {
+    const result = await vscode.commands.executeCommand<
+      (vscode.Location | vscode.LocationLink)[]
+    >(
+      "vscode.executeDefinitionProvider",
+      document.uri,
+      position(document, text, 3),
+    );
+    return Promise.all(
+      (result ?? []).map(async (location) => {
+        const uri = "targetUri" in location ? location.targetUri : location.uri;
+        const range =
+          "targetUri" in location
+            ? (location.targetSelectionRange ?? location.targetRange)
+            : location.range;
+        assert.equal(uri.scheme, "file");
+        const source = await vscode.workspace.openTextDocument(uri);
+        const line = source.lineAt(range.start.line).text;
+        assert.match(line.slice(range.start.character), /^Dpolyline\s*\(/);
+        assert.match(
+          line.slice(0, range.start.character),
+          /\bfunction\s+[\w.]+:$/,
+        );
+        return path.basename(uri.fsPath);
+      }),
+    );
+  }
+  const core = "luadraw_graph.lua";
+  const extension = "luadraw_decorations.lua";
+  assert.deepEqual(await targets("g:Dcoil({}) -- before"), []);
+  assert.deepEqual(await targets("g:Dpolyline({}) -- core"), [core]);
+  assert.deepEqual((await targets("g:Dpolyline({}) -- either")).sort(), [
+    extension,
+    core,
+  ]);
+  assert.deepEqual(await targets("g:Dpolyline({}) -- extension"), [extension]);
+
+  move(editor, position(document, "g:Dpolyline({}) -- core", 3));
+  await vscode.commands.executeCommand("editor.action.revealDefinition");
+  await eventually("F12 opens the installed core method", () => {
+    const active = vscode.window.activeTextEditor;
+    if (!active || path.basename(active.document.uri.fsPath) !== core)
+      return false;
+    const at = active.selection.active;
+    return /^Dpolyline\s*\(/.test(
+      active.document.lineAt(at.line).text.slice(at.character),
+    );
+  });
+
+  // A TeX installation with only the core file must not manufacture a
+  // destination for the known override. Empty search-path elements would
+  // re-enable the default TeX tree, so use just this absolute directory.
+  const tree = await mkdtemp(path.join(tmpdir(), "luadraw-tex-tree-"));
+  const previous = [process.env.LUAINPUTS, process.env.TEXINPUTS];
+  try {
+    await writeFile(
+      path.join(tree, core),
+      "local canvas = {}\n\nfunction canvas:Dpolyline() end\nreturn canvas\n",
+    );
+    process.env.LUAINPUTS = process.env.TEXINPUTS = tree
+      .split(path.sep)
+      .join("/");
+    assert.deepEqual(await targets("g:Dpolyline({}) -- core"), [core]);
+    assert.deepEqual(await targets("g:Dpolyline({}) -- either"), [core]);
+    assert.deepEqual(await targets("g:Dpolyline({}) -- extension"), []);
+  } finally {
+    for (const [i, name] of ["LUAINPUTS", "TEXINPUTS"].entries()) {
+      const value = previous[i];
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+    await rm(tree, { recursive: true, force: true });
+  }
 }
 
 export async function missingExtension(): Promise<void> {

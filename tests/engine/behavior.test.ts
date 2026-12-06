@@ -246,6 +246,144 @@ require "luadraw_decorations"`),
     );
   });
 
+  it.each([
+    ["", ["luadraw_graph"]],
+    ["if false then require 'luadraw_decorations' end", ["luadraw_graph"]],
+    ["require 'luadraw_linprog'", ["luadraw_decorations"]],
+    [
+      "if flag then require 'luadraw_decorations' end",
+      ["luadraw_decorations", "luadraw_graph"],
+    ],
+    [
+      "if flag then require 'luadraw_linprog' else require 'luadraw_decorations' end",
+      ["luadraw_decorations"],
+    ],
+  ] as const)(
+    "uses the same implementations for all method queries after %s",
+    (setup, modules) => {
+      const sample = fixture(
+        block(`local g=luadraw.graph:new{}\n${setup}\ng:Dpoly¦line({})`),
+      );
+      const { engine, offset, text } = sample;
+      const targets = engine.definitions(uri, offset);
+      expect(targets.map(({ module }) => module).sort()).toEqual(modules);
+      const hover = engine.hover(uri, offset)?.markdown;
+      const item = engine
+        .completions(uri, offset)
+        .find(({ label }) => label === "Dpolyline");
+      const signatures = engine.signature(uri, text.lastIndexOf("({})") + 1);
+      for (const module of ["luadraw_graph", "luadraw_decorations"]) {
+        const expected = modules.some((value) => value === module);
+        for (const doc of [
+          hover,
+          item?.documentation,
+          signatures?.signatures.map((s) => s.documentation).join("\n"),
+        ])
+          expect(doc?.includes(`${module}.lua:`)).toBe(expected);
+      }
+    },
+  );
+
+  it("warns only when every reachable method implementation rejects the call", () => {
+    const sample = fixture(
+      block(`local g=luadraw.graph:new{}
+if flag then require "luadraw_decorations" end
+g:Dpolyline({}, {label="A"})
+g:Dpolyline(42)`),
+    );
+    const warnings = sample
+      .diagnostics()
+      .filter((d) => d.severity === "warning");
+    expect(
+      warnings.map((d) => [
+        d.code,
+        sample.text.slice(d.range.start, d.range.end),
+      ]),
+    ).toEqual([["argument-type", "42"]]);
+  });
+
+  it("distinguishes a missing load, a later load and a conditional implementation", () => {
+    const g = "local g=luadraw.graph:new{}\ng:Dcoil({})";
+    const sample = fixture(block(g));
+    const pos = sample.text.indexOf("Dcoil");
+    const load = `require("luadraw_coils_chains")`;
+    const call = () => sample.engine.definitions(uri, pos);
+    const codes = () =>
+      sample
+        .diagnostics()
+        .filter((d) => d.severity === "error")
+        .map((d) => d.code);
+    expect(codes()).toEqual(["missing-extension"]);
+    expect(call()).toEqual([]);
+    sample.engine.update(
+      { uri, version: 2, text: `${sample.text}\n${block(load)}` },
+      defaultSettings,
+    );
+    expect(codes()).toEqual(["extension-load-order"]);
+    expect(
+      sample.diagnostics().find((d) => d.code === "extension-load-order"),
+    ).toMatchObject({
+      range: { start: pos, end: pos + 5 },
+      message: expect.stringContaining("Move"),
+    });
+    expect(call()).toEqual([]);
+    const conditional = fixture(
+      block(
+        `local g=luadraw.graph:new{}\nif flag then ${load}; g:Dcoil({}, 1) end\ng:Dco¦il({}, 1)`,
+      ),
+    );
+    expect(
+      conditional.engine
+        .definitions(uri, conditional.offset)
+        .map((d) => d.module),
+    ).toEqual(["luadraw_coils_chains"]);
+    expect(
+      conditional.engine.hover(uri, conditional.offset)?.markdown,
+    ).toContain("not guaranteed");
+    expect(
+      conditional.engine.hover(uri, conditional.text.indexOf("Dcoil"))
+        ?.markdown,
+    ).not.toContain("not guaranteed");
+    expect(conditional.diagnostics()).toEqual([]);
+  });
+
+  it("does not mistake a function definition for a call before a later load", () => {
+    for (const head of ["local function draw()", "local draw = function()"]) {
+      const sample = fixture(
+        block(
+          `local g=luadraw.graph:new{}\n${head} g:Dco¦il({}) end\nrequire 'luadraw_coils_chains'\ndraw()`,
+        ),
+      );
+      expect(
+        sample.diagnostics().filter((d) => d.severity === "error"),
+      ).toEqual([]);
+      expect(
+        sample.engine.definitions(uri, sample.offset).map((d) => d.module),
+      ).toEqual(["luadraw_coils_chains"]);
+    }
+  });
+
+  it("navigates member reads only, never a local alias, open receiver or user replacement", () => {
+    const sample = fixture(
+      block(
+        `local g=luadraw.graph:new{}\nlocal draw=g.Dpolyline\ndraw(g,{})\nexternal:Dpolyline({})\ng.Dpolyline=function() end\ng:Dpolyline({})`,
+      ),
+    );
+    const read = sample.text.indexOf("g.Dpolyline") + 2;
+    expect(sample.engine.definitions(uri, read)).toMatchObject([
+      { name: "Dpolyline", owner: "graph", file: "files/luadraw_graph.lua" },
+    ]);
+    for (const at of [
+      read - 1,
+      read + 9,
+      sample.text.indexOf("draw(g"),
+      sample.text.indexOf("external:") + 9,
+      sample.text.lastIndexOf("Dpolyline"),
+      sample.text.indexOf("usepackage"),
+    ])
+      expect(sample.engine.definitions(uri, at)).toEqual([]);
+  });
+
   it("does not replay a cached request and distinguishes the raw suffix key", () => {
     const sample = fixture(
       block(

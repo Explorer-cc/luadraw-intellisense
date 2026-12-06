@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文
 
-为 Windows 桌面 VS Code 提供 LuaDraw 3.7 补全、英文悬停、签名帮助和静态诊断。只分析当前文档里的 `luadraw` 和 `luadraw*` 环境，不执行 Lua 或 TeX，不扫描其他文件，也不修改包或扩展加载语句。
+为 Windows 桌面 VS Code 提供 LuaDraw 3.7 补全、英文悬停、签名帮助、静态诊断和方法定义跳转。只分析当前文档里的 `luadraw` 和 `luadraw*` 环境，不执行 Lua 或 TeX，不扫描工作区，也不修改加载语句。
 
 ![VS Code 在 LaTeX 文档内显示 g:Dpolyline 的英文说明与调用签名](docs/images/dpolyline-hover.png)
 
@@ -28,10 +28,12 @@ g:Dpolyline({0, 1, 2}, "red")
 
 输入 `g:` 查看方法，接受补全后用 Tab 切换必填参数。将鼠标悬停在 `Dpolyline` 上可查看两种调用形式。在支持的选项表里可以补全字段和值，悬停时可查看字段说明和默认值。需要额外加载模块的接口会标明条件。输入 `require("luadraw_` 可以补全模块名，但扩展不会替你插入 `require` 语句。
 
+在 `Dpolyline` 上按 **F12** 或 **Ctrl+单击**，可跳到本机 LuaDraw 源码里的方法声明。`require "luadraw_decorations"` 之前跳到核心方法，加载之后跳到扩展方法；如果加载取决于未知条件，VS Code 会列出两个可能的定义。跳转需要受信任的工作区、`PATH` 中的 `kpsewhich`，以及本地 `.lua` 文件中对应的声明。悬停等其他功能不受这些条件限制。
+
 在设置里搜索 `luadrawLsp`，可分别开关补全、悬停和签名帮助。诊断也有三个独立开关；要关闭全部诊断，需同时关闭以下三项：
 
 - `diagnosticsEnabled`：只控制 Lua 语法错误（Error），不是总开关。
-- `memberDiagnostics`：成员确定不存在时给出信息提示；调用扩展独有的方法却未声明模块时，在方法名处报错并指出缺哪个模块。当前文档任一 LuaDraw 环境里的字面量 `require` 都算声明，不分先后或条件，已知间接依赖也算。有核心实现的方法不要求加载扩展。
+- `memberDiagnostics`：成员确定不存在时给出信息提示。调用扩展独有的方法时，全文未声明模块就提示添加 `require`；能确定加载太晚时，提示把加载语句移到调用前。字面量 `require` 及其已知无条件依赖都算声明，但声明不等于模块已在此处生效。
 - `callDiagnostics`：对已核实的参数或选项误用给出警告（Warning），包括被忽略或没有效果的输入。
 
 ## 开发

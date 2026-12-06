@@ -35,7 +35,14 @@ export type Value =
   | { kind: "boolean"; literal?: boolean }
   | { kind: "number"; literal?: number }
   | { kind: "string"; literal?: string }
-  | { kind: "api"; candidates: readonly ApiCandidate[] }
+  | {
+      kind: "api";
+      candidates: readonly ApiCandidate[];
+      // Keep editor contracts even when a method slot can be nil.
+      presence?: "absent" | "possible";
+      // All alternatives are actual installed methods; none is individually certain.
+      exhaustive?: true;
+    }
   | { kind: "function"; fn: LocalFunction }
   | { kind: "slot"; index: number }
   | ObjectValue
@@ -92,6 +99,8 @@ export function equalValue(a: Value, b: Value): boolean {
       return (
         b.kind === "api" &&
         a.candidates.length === b.candidates.length &&
+        a.presence === b.presence &&
+        a.exhaustive === b.exhaustive &&
         a.candidates.every((item) =>
           b.candidates.some(
             (other) =>
@@ -134,6 +143,10 @@ export function truth(value: Value): boolean | undefined {
     case "unknown":
     case "slot":
       return undefined;
+    case "api":
+      return value.presence === "possible"
+        ? undefined
+        : value.presence !== "absent";
     case "union": {
       const first = value.values[0];
       const initial = first ? truth(first) : undefined;

@@ -38,6 +38,7 @@ export interface Use {
   name: string;
   declaration?: boolean;
   called?: boolean;
+  uncertainOrder?: boolean;
 }
 
 export interface Argument {
@@ -87,6 +88,7 @@ type Flow = {
   locals: Map<string, Value>;
   names: Map<string, string>;
   frame?: Frame;
+  uncertainOrder?: boolean;
 };
 
 type CachedSummary = {
@@ -173,6 +175,7 @@ export class Analysis {
   readonly invocations: Invocation[] = [];
   readonly #root: Frame;
   readonly #activeFunctions = new Set<string>();
+  hasFunctionBodies = false;
   readonly output: RuntimeState;
 
   constructor(
@@ -180,6 +183,7 @@ export class Analysis {
     readonly input: RuntimeState,
     readonly syntax: LuaSyntax,
     readonly identity: number,
+    private readonly laterRequests?: ReadonlySet<string>,
   ) {
     this.#root = new Frame({ start: 0, end: syntax.length });
     const flow: Flow = {
@@ -195,7 +199,7 @@ export class Analysis {
     );
   }
 
-  *literalRequests(): IterableIterator<string> {
+  *literalRequests(): IterableIterator<{ request: string; offset: number }> {
     // Inspect syntax, not executed calls: declarations in dead branches count.
     for (const [node, range] of this.syntax.ranges) {
       if (
@@ -215,7 +219,7 @@ export class Analysis {
       )
         continue;
       const request = luaString(arg.raw);
-      if (request !== undefined) yield request;
+      if (request !== undefined) yield { request, offset: range.start };
     }
   }
 
@@ -358,6 +362,9 @@ export class Analysis {
         name,
         ...(member ? { member } : {}),
         ...(declaration ? { declaration } : {}),
+        ...(flow.uncertainOrder && member?.requiredExtension
+          ? { uncertainOrder: true }
+          : {}),
       });
     }
     const prior = this.valuesEnding.get(range.end);
@@ -570,6 +577,7 @@ export class Analysis {
         break;
       case "FunctionDeclaration":
         value = this.functionValue(node, flow, limits);
+        this.inspectBody(node, flow, span);
         break;
       case "MemberExpression": {
         const receiver = this.one(node.base, flow, limits);
@@ -962,6 +970,27 @@ export class Analysis {
     return { kind: "function", fn };
   }
 
+  private inspectBody(node: FunctionDeclaration, flow: Flow, span: Span): void {
+    if (!flow.frame) return;
+    this.hasFunctionBodies = true;
+    const header = node.parameters.at(-1) ?? node.identifier;
+    const start = (header && this.syntax.ranges.get(header)?.end) ?? span.start;
+    const child = this.fork(flow, { start, end: span.end - 1 }, span.end);
+    child.uncertainOrder = true;
+    // Definition is not invocation. A later top-level load can precede entry;
+    // loads inside the body then apply in ordinary statement order.
+    for (const request of this.laterRequests ?? []) {
+      if (child.state.loads.requests.has(request)) continue;
+      const loaded = this.runtime.copy(child.state);
+      this.runtime.load(loaded, request);
+      this.join(child, [child, { ...child, state: loaded }], start);
+    }
+    for (const param of node.parameters)
+      if (param.type === "Identifier")
+        this.declare(child, param, unknown, start, undefined);
+    this.block(node.body, child, undefined);
+  }
+
   private summarize(
     fn: LocalFunction,
     args: readonly Value[],
@@ -1086,6 +1115,7 @@ export class Analysis {
       names: new Map(flow.names),
       locals: isolated ? new Map(flow.locals) : flow.locals,
       state: isolated ? this.runtime.copy(flow.state) : flow.state,
+      ...(flow.uncertainOrder ? { uncertainOrder: true } : {}),
     };
     if (flow.frame && span) {
       result.frame = new Frame(span, flow.frame, entry);
@@ -1212,12 +1242,6 @@ export class Analysis {
         case "FunctionDeclaration": {
           const identifier = statement.identifier;
           if (!identifier) break;
-          const nameRange = this.syntax.ranges.get(identifier);
-          const scopeStarts = statement.parameters.at(-1);
-          const start =
-            scopeStarts === undefined
-              ? (nameRange?.end ?? span.start)
-              : (this.syntax.ranges.get(scopeStarts)?.end ?? span.start);
           if (statement.isLocal && identifier.type === "Identifier")
             this.declare(flow, identifier, unknown, span.end, limits);
           const value = this.functionValue(statement, flow, limits);
@@ -1246,17 +1270,7 @@ export class Analysis {
               limits,
             );
           }
-          if (flow.frame) {
-            const child = this.fork(
-              flow,
-              { start, end: span.end - 1 },
-              span.end,
-            );
-            for (const param of statement.parameters)
-              if (param.type === "Identifier")
-                this.declare(child, param, unknown, start, undefined);
-            this.block(statement.body, child, undefined);
-          }
+          this.inspectBody(statement, flow, span);
           break;
         }
         case "CallStatement":
@@ -1286,6 +1300,7 @@ export class Analysis {
               { start: bodyStart, end: bodyEnd },
               bodyStart,
             );
+            if (exhaustive || condition === false) child.uncertainOrder = true;
             if (!limits || (!exhaustive && condition !== false)) {
               const outcome = this.block(clause.body, child, limits);
               if (!exhaustive && condition !== false) {

@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-LuaDraw 3.7 editing support for VS Code on Windows. Get completions, English hover documentation, signature help, and diagnostics inside `luadraw` and `luadraw*` environments in the current TeX document. The extension does not run Lua or TeX, scan other files, or insert package imports.
+LuaDraw 3.7 editing support for VS Code on Windows: completion, English hover documentation, signature help, diagnostics, and Go to Definition for methods. The extension analyzes only `luadraw` and `luadraw*` environments in the current TeX document. It never runs Lua or TeX, scans the workspace, or inserts imports.
 
 ![VS Code showing the documentation and call signature for g:Dpolyline in a LaTeX document](docs/images/dpolyline-hover.png)
 
@@ -28,10 +28,12 @@ g:Dpolyline({0, 1, 2}, "red")
 
 Type `g:` to list methods, accept a completion, and press Tab to move between required arguments. Hover over `Dpolyline` to see both calling forms. In supported option tables, completion suggests fields and values; hover shows field documentation and defaults. APIs that require another module are labeled. Type `require("luadraw_` to see matching module names; the extension never adds a `require` statement for you.
 
+Press **F12** or **Ctrl+click** on `Dpolyline` to open its declaration in your installed LuaDraw source. Before `require "luadraw_decorations"` the target is the core method; after the load it is the extension method. If either implementation can run after a conditional load, VS Code offers both. Navigation requires a trusted workspace, `kpsewhich` on `PATH`, and a matching local declaration. Hover and the other editing features do not need them.
+
 Search for `luadrawLsp` in Settings to configure completion, hover, and signature help independently. Diagnostics have three separate switches; turn off all three to disable diagnostics:
 
 - `diagnosticsEnabled` — Lua syntax errors only. This is not a master switch.
-- `memberDiagnostics` — information about unknown members on known receivers, and an error when a method requires an undeclared extension. A literal `require` anywhere in this document’s LuaDraw code counts, including inside a conditional or through a known dependency. Methods with a core implementation do not need an extension.
+- `memberDiagnostics` — information about unknown members on known receivers. An extension-only method call is an error if no LuaDraw block declares its module, or if the extension is provably loaded too late. The first case suggests adding a `require`; the second suggests moving it. Literal `require` calls and their known unconditional dependencies count as declarations, but merely declaring a module does not activate its methods.
 - `callDiagnostics` — warnings about verified argument or option misuse, including inputs that are ignored or have no effect.
 
 ## Development

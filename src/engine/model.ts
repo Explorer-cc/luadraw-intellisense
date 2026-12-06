@@ -33,6 +33,15 @@ export interface Hover {
   markdown: string;
 }
 
+export interface DefinitionTarget {
+  file: string;
+  module: string;
+  owner: string;
+  name: string;
+  /** Literal module requests returning this exact receiver class. */
+  classRequests: readonly string[];
+}
+
 export interface ParameterHelp {
   label: string;
   documentation: string;

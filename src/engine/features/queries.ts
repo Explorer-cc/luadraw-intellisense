@@ -17,6 +17,7 @@ import {
 import type { BlockQuery } from "../documents";
 import type {
   Completion,
+  DefinitionTarget,
   Diagnostic,
   Hover,
   SignatureHelp,
@@ -75,6 +76,10 @@ function documentation(contracts: Contracts, candidate: ApiCandidate): string {
   const entry = candidate.entry;
   const sections = [entry.description];
   if (entry.summary !== entry.description) sections.unshift(entry.summary);
+  if (!candidate.definite)
+    sections.unshift(
+      "Conditional: this implementation is not guaranteed at this position.",
+    );
   for (const signature of entry.signatures) {
     const params = [...signature.parameters, ...(signature.repeatGroup ?? [])];
     const body = params.map(
@@ -391,6 +396,7 @@ export class Features {
       if (!name.toLowerCase().startsWith(prefix.toLowerCase())) return;
       const primary =
         candidates.find((candidate) => candidate.definite) ?? candidates[0];
+      const ambiguous = candidates.length > 1 && !primary?.definite;
       const kind =
         primary?.entry.kind ??
         fallback ??
@@ -401,20 +407,32 @@ export class Features {
       const requirements = primary
         ? this.contracts.catalog.availability(primary.entry)
         : [];
-      const detail = primary
-        ? `${entryLabel(primary.entry)}${!primary.definite ? ` · ${requirements[0] ?? "Conditional"}` : ""}`
-        : value?.kind === "function"
-          ? `${name}(${value.fn.declaration.parameters.map((param) => (param.type === "Identifier" ? param.name : "...")).join(", ")})`
-          : kind;
+      const detail = ambiguous
+        ? `${name} · Multiple possible implementations`
+        : primary
+          ? `${entryLabel(primary.entry)}${!primary.definite ? ` · ${requirements[0] ?? "Conditional"}` : ""}`
+          : value?.kind === "function"
+            ? `${name}(${value.fn.declaration.parameters.map((param) => (param.type === "Identifier" ? param.name : "...")).join(", ")})`
+            : kind;
       result.push({
         label: name,
         kind,
         detail,
         sortText: `${primary?.definite === false ? "2" : kind === "keyword" ? "3" : "1"}:${name}:${primary?.entry.id ?? ""}`,
         range: localRange(insertRange, block),
-        ...insertion(name, primary, style, hasCall, asValue),
+        ...insertion(
+          name,
+          ambiguous ? undefined : primary,
+          style,
+          hasCall,
+          asValue,
+        ),
         ...(primary
-          ? { documentation: documentation(this.contracts, primary) }
+          ? {
+              documentation: candidates
+                .map((item) => documentation(this.contracts, item))
+                .join("\n\n---\n\n"),
+            }
           : {}),
       });
     };
@@ -458,6 +476,31 @@ export class Features {
     return result.sort((a, b) => order(a.sortText, b.sortText));
   }
 
+  definitions(block: BlockQuery, offset: number): DefinitionTarget[] {
+    const { semantic } = block;
+    const token =
+      semantic.syntax.tokens[tokenIndex(semantic.syntax.tokens, offset)];
+    if (
+      !token ||
+      token.kind !== "identifier" ||
+      offset < token.start ||
+      offset >= token.end
+    )
+      return [];
+    return (semantic.uses.get(token.start)?.member?.targets ?? []).map(
+      (entry) => ({
+        file: entry.source.file,
+        module: entry.module,
+        owner: entry.owner,
+        name: entry.name,
+        classRequests:
+          this.contracts.catalog.classRequests.get(
+            entry.receivers[0] ?? entry.owner,
+          ) ?? [],
+      }),
+    );
+  }
+
   hover(block: BlockQuery, offset: number): Hover | undefined {
     const analysis = block.semantic;
     const options = this.contracts.optionsAt(analysis, offset);
@@ -479,12 +522,9 @@ export class Features {
     if (!use) return undefined;
     const candidates = use.member?.candidates ?? candidateList(use.value);
     if (candidates.length) {
-      // A possible unloaded override is not the current implementation.
-      const known = candidates.filter((candidate) => candidate.definite);
-      const show = known.length ? known : candidates;
       return {
         range: localRange(use.range, block),
-        markdown: show
+        markdown: candidates
           .map((item) => documentation(this.contracts, item))
           .join("\n\n---\n\n"),
       };
@@ -561,13 +601,28 @@ export class Features {
     if (flags.members)
       for (const use of analysis.uses.values()) {
         const required = use.member?.requiredExtension;
-        if (use.called && required && !block.declaresExtension(required)) {
-          result.push({
-            range: use.range,
-            severity: "error",
-            code: "missing-extension",
-            message: `Method '${use.name}' requires the LuaDraw extension '${required}'. Add require("${required}").`,
-          });
+        if (use.called && required) {
+          const status = block.extensionStatus(
+            required,
+            block.start + use.range.start,
+          );
+          if (
+            status === "undeclared" ||
+            (status === "later" && !use.uncertainOrder)
+          ) {
+            result.push({
+              range: use.range,
+              severity: "error",
+              code:
+                status === "undeclared"
+                  ? "missing-extension"
+                  : "extension-load-order",
+              message:
+                status === "undeclared"
+                  ? `Method '${use.name}' requires the LuaDraw extension '${required}'. Add require("${required}").`
+                  : `Method '${use.name}' is called before '${required}' is loaded. Move the require that loads '${required}' before this call.`,
+            });
+          }
           continue;
         }
         if (!use.member?.absent || use.declaration) continue;

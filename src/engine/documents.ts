@@ -25,14 +25,22 @@ export interface BlockQuery {
   end: number;
   text: string;
   semantic: Analysis;
-  declaresExtension: (name: string) => boolean;
+  extensionStatus: (
+    module: string,
+    offset: number,
+  ) => "undeclared" | "later" | "declared";
 }
 
 class Document {
   readonly blocks: CachedBlock[];
   #computed = -1;
   #state: RuntimeState;
-  #declaredExtensions?: Set<string>;
+  #extensions?: {
+    first: Map<string, number>;
+    requests: Set<string>;
+    reachable: Set<string>;
+  };
+  readonly #functionQueries = new WeakMap<Analysis, Analysis>();
 
   constructor(
     readonly snapshot: DocumentSnapshot,
@@ -83,28 +91,61 @@ class Document {
     for (const [i, block] of this.blocks.entries()) yield this.at(i, block);
   }
 
-  private readonly declaresExtension = (name: string): boolean => {
-    if (!this.#declaredExtensions) {
-      const declared = new Set<string>();
-      const include = (module: ModuleRecord | undefined): void => {
-        if (module?.kind !== "extension" || declared.has(module.name)) return;
-        declared.add(module.name);
+  private extensions() {
+    if (!this.#extensions) {
+      const first = new Map<string, number>();
+      const requests = new Set<string>();
+      const reachable = new Set<string>();
+      if (!this.snapshot.text.includes("require"))
+        return (this.#extensions = { first, requests, reachable });
+      const include = (module: ModuleRecord | undefined, at: number): void => {
+        if (module?.kind !== "extension") return;
+        if ((first.get(module.name) ?? Infinity) <= at) return;
+        first.set(module.name, at);
         for (const step of module.steps) {
           if (step.kind === "require" && !step.conditions.length && step.module)
-            include(this.runtime.catalog.modules.get(step.module));
+            include(this.runtime.catalog.modules.get(step.module), at);
         }
       };
+      let previous: RuntimeState["loads"] | undefined;
       for (const [i, block] of this.blocks.entries()) {
-        if (!block.text.includes("require")) continue;
-        for (const request of this.at(i, block).semantic.literalRequests())
-          include(this.runtime.catalog.requests.get(request));
+        const { semantic, output } = this.base(i, block);
+        if (block.text.includes("require"))
+          for (const { request, offset } of semantic.literalRequests())
+            include(
+              this.runtime.catalog.requests.get(request),
+              block.meta.start + offset,
+            );
+        if (output.loads === previous) continue;
+        previous = output.loads;
+        for (const keys of [
+          previous.requests.keys(),
+          previous.possibleRequests.keys(),
+        ]) {
+          for (const key of keys) {
+            const module = this.runtime.catalog.requests.get(key);
+            if (module?.kind !== "extension") continue;
+            requests.add(key);
+            reachable.add(module.name);
+          }
+        }
       }
-      this.#declaredExtensions = declared;
+      this.#extensions = { first, requests, reachable };
     }
-    return this.#declaredExtensions.has(name);
+    return this.#extensions;
+  }
+
+  private readonly extensionStatus: BlockQuery["extensionStatus"] = (
+    module,
+    offset,
+  ) => {
+    const { first, reachable } = this.extensions();
+    const declaration = first.get(module);
+    if (declaration === undefined) return "undeclared";
+    return declaration > offset && reachable.has(module) ? "later" : "declared";
   };
 
-  private at(index: number, block: CachedBlock): BlockQuery {
+  private base(index: number, block: CachedBlock): BlockAnalysis {
     for (let i = this.#computed + 1; i <= index; i++) {
       const current = this.blocks[i];
       if (!current) break;
@@ -112,12 +153,39 @@ class Document {
       this.#computed = i;
     }
     if (!block.analyzed) throw new Error("Block was not analyzed");
+    return block.analyzed;
+  }
+
+  private functionQuery(base: Analysis): Analysis {
+    const cached = this.#functionQueries.get(base);
+    if (cached) return cached;
+    // Only function bodies need a second view: their entry time is unknown.
+    // Use reachable chunk outputs, not the declaration index (which includes dead code).
+    const { requests } = this.extensions();
+    let result = base;
+    for (const key of requests) {
+      if (base.input.loads.requests.has(key)) continue;
+      result = new Analysis(
+        this.runtime,
+        base.input,
+        base.syntax,
+        base.identity,
+        requests,
+      );
+      break;
+    }
+    this.#functionQueries.set(base, result);
+    return result;
+  }
+
+  private at(index: number, block: CachedBlock): BlockQuery {
+    const { semantic: base } = this.base(index, block);
     return {
       start: block.meta.start,
       end: block.meta.end,
       text: block.text,
-      semantic: block.analyzed.semantic,
-      declaresExtension: this.declaresExtension,
+      semantic: base.hasFunctionBodies ? this.functionQuery(base) : base,
+      extensionStatus: this.extensionStatus,
     };
   }
 

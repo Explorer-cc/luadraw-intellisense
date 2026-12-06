@@ -13,6 +13,7 @@ export class CatalogIndex {
   readonly entries = new Map<string, ApiEntry>();
   readonly modules = new Map<string, ModuleRecord>();
   readonly requests = new Map<string, ModuleRecord>();
+  readonly classRequests = new Map<string, string[]>();
   readonly optionSets = new Map<string, OptionSet>();
   readonly types = new Map<string, TypeRecord>();
   readonly runtimeGlobals = new Map<string, ApiEntry>();
@@ -42,6 +43,15 @@ export class CatalogIndex {
       this.modules.set(module.name, module);
       for (const request of module.requestNames)
         this.requests.set(request, module);
+      if (
+        (module.kind === "core2d" || module.kind === "core3d") &&
+        module.returns?.kind === "ref"
+      ) {
+        const type = module.returns.name;
+        const names = this.classRequests.get(type);
+        if (names) names.push(...module.requestNames);
+        else this.classRequests.set(type, [...module.requestNames]);
+      }
     }
     for (const optionSet of catalog.optionSets)
       this.optionSets.set(optionSet.id, optionSet);

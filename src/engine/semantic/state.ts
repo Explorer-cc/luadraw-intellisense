@@ -20,10 +20,39 @@ import {
   unknown,
 } from "./value";
 
+// null leaves this class slot empty, so lookup continues on the base class.
+type Versions = readonly (ApiEntry | null)[];
+interface Installation {
+  versions: Versions;
+  // Only kept when taking a cache hit vs. replaying the loader changes this slot.
+  byRequest?: ReadonlyMap<string, { hit: Versions; miss: Versions }>;
+}
+
+const uninstalled: Installation = { versions: [null] };
+const sameVersions = (a: Versions, b: Versions): boolean =>
+  a === b || (a.length === b.length && a.every((entry) => b.includes(entry)));
+const joinVersions = (sets: readonly Versions[]): Versions => {
+  const first = sets[0] ?? uninstalled.versions;
+  return sets.every((set) => sameVersions(set, first))
+    ? first
+    : [...new Set(sets.flat())];
+};
+const sameInstall = (a: Installation, b: Installation): boolean =>
+  a === b ||
+  (sameVersions(a.versions, b.versions) &&
+    (a.byRequest === b.byRequest ||
+      (a.byRequest !== undefined &&
+        b.byRequest !== undefined &&
+        mapEqual(
+          a.byRequest,
+          b.byRequest,
+          (x, y) => sameVersions(x.hit, y.hit) && sameVersions(x.miss, y.miss),
+        ))));
+
 export interface Loads {
   requests: ReadonlyMap<string, Value>;
   possibleRequests: ReadonlyMap<string, Value>;
-  installed: ReadonlyMap<string, readonly ApiEntry[]>;
+  installed: ReadonlyMap<string, Installation>;
   loaded: ReadonlySet<string>;
   bound: ReadonlyMap<string, Value>;
   external: boolean;
@@ -40,6 +69,7 @@ export interface Member {
   candidates: readonly ApiCandidate[];
   absent: boolean;
   receiver?: string;
+  targets?: readonly ApiEntry[];
   requiredExtension?: string;
 }
 
@@ -120,8 +150,7 @@ export class Runtime {
             mapEqual(
               left.loads.installed,
               right.loads.installed,
-              (a, b) =>
-                a.length === b.length && a.every((entry, i) => entry === b[i]),
+              sameInstall,
             ))))
     );
   }
@@ -154,14 +183,54 @@ export class Runtime {
     firstRequest: string | undefined,
     threeD: boolean,
   ): Value {
-    const loads = state.loads;
-    const requests = new Map(loads.requests);
-    const possibleRequests = new Map(loads.possibleRequests);
-    const installed = new Map(loads.installed);
-    const loaded = new Set(loads.loaded);
-    const bound = new Map(loads.bound);
+    const writable = (source: RuntimeState) => ({
+      globals: source.globals,
+      objects: source.objects,
+      loads: {
+        requests: new Map(source.loads.requests),
+        possibleRequests: new Map(source.loads.possibleRequests),
+        installed: new Map(source.loads.installed),
+        loaded: new Set(source.loads.loaded),
+        bound: new Map(source.loads.bound),
+        external: source.loads.external,
+      },
+    });
+    let frame = writable(state);
     const active = new Set<string>();
-    let objects = state.objects;
+
+    const project = (request: string, side: "hit" | "miss"): void => {
+      for (const [key, slot] of frame.loads.installed) {
+        const versions = slot.byRequest?.get(request)?.[side];
+        if (!versions) continue;
+        const byRequest = new Map(slot.byRequest);
+        byRequest.delete(request);
+        // A transitive require can be cached on exactly the same paths.
+        for (const [other, split] of byRequest) {
+          const cached = frame.loads.possibleRequests.get(other);
+          if (cached === undefined) {
+            byRequest.delete(other);
+            continue;
+          }
+          const hit = split.hit.filter((entry) => versions.includes(entry));
+          const miss = split.miss.filter((entry) => versions.includes(entry));
+          if (!hit.length || !miss.length) {
+            frame.loads.possibleRequests.delete(other);
+            if (hit.length) {
+              frame.loads.requests.set(other, cached);
+              const module = this.catalog.requests.get(other);
+              if (module) frame.loads.loaded.add(module.name);
+            }
+          }
+          if (!hit.length || !miss.length || sameVersions(hit, miss))
+            byRequest.delete(other);
+          else byRequest.set(other, { hit, miss });
+        }
+        frame.loads.installed.set(
+          key,
+          byRequest.size ? { versions, byRequest } : { versions },
+        );
+      }
+    };
 
     function gate(condition: Condition): boolean | undefined {
       switch (condition.kind) {
@@ -169,8 +238,10 @@ export class Runtime {
           return threeD;
         case "bound":
           return truth(
-            objects.get("namespace:luadraw")?.fields.get(condition.name) ??
-              bound.get(condition.name) ??
+            frame.objects
+              .get("namespace:luadraw")
+              ?.fields.get(condition.name) ??
+              frame.loads.bound.get(condition.name) ??
               nil,
           );
         case "host":
@@ -183,52 +254,61 @@ export class Runtime {
     const process = (
       module: ModuleRecord,
       request: string | undefined,
-      optional = false,
     ): Value => {
       if (request !== undefined) {
-        const previous = requests.get(request);
+        const previous = frame.loads.requests.get(request);
         if (previous !== undefined) return previous;
         if (active.has(request)) return unknown;
         active.add(request);
       }
+      let hit: RuntimeState | undefined;
       const cached =
-        request === undefined ? undefined : possibleRequests.get(request);
-      const uncertain = optional || cached !== undefined;
+        request === undefined
+          ? undefined
+          : frame.loads.possibleRequests.get(request);
+      if (request !== undefined && cached !== undefined) {
+        const joined = frame;
+        frame = writable(joined);
+        project(request, "hit");
+        frame.loads.possibleRequests.delete(request);
+        frame.loads.requests.set(request, cached);
+        frame.loads.loaded.add(module.name);
+        hit = frame;
+        frame = joined;
+        project(request, "miss");
+        frame.loads.possibleRequests.delete(request);
+      }
       for (const step of module.steps) {
         const conditions = step.conditions.map(gate);
         if (conditions.includes(false)) continue;
-        const maybe = uncertain || conditions.includes(undefined);
+        const skipped = conditions.includes(undefined) ? frame : undefined;
+        if (skipped) frame = writable(skipped);
         if (step.kind === "install") {
           const entry = this.catalog.entries.get(step.entry);
           if (!entry) continue;
           const owner = entryOwner(entry);
           const key = keyOf(owner, entry.name);
-          if (!maybe || installed.get(key)?.[0] !== entry)
-            installed.set(key, maybe ? [] : [entry]);
+          frame.loads.installed.set(key, { versions: [entry] });
           const target = `${owner === "luadraw" || owner === module.name ? "namespace" : "class"}:${owner}`;
-          const shape = objects.get(target);
+          const shape = frame.objects.get(target);
           const overwritten = shape?.fields.get(entry.name);
           if (shape && overwritten !== undefined) {
-            if (objects === state.objects) objects = new Map(objects);
+            frame.objects = new Map(frame.objects);
             const fields = new Map(shape.fields);
-            if (maybe) fields.set(entry.name, union([overwritten, unknown]));
-            else fields.delete(entry.name);
-            objects.set(target, { ...shape, fields });
+            fields.delete(entry.name);
+            frame.objects.set(target, { ...shape, fields });
           }
         } else {
           const child =
             step.module === undefined
               ? undefined
               : this.catalog.modules.get(step.module);
-          const value = child ? process(child, step.request, maybe) : unknown;
-          if (step.bind !== undefined)
-            bound.set(
-              step.bind,
-              maybe ? union([bound.get(step.bind) ?? nil, value]) : value,
-            );
+          const value = child ? process(child, step.request) : unknown;
+          if (step.bind !== undefined) frame.loads.bound.set(step.bind, value);
         }
+        if (skipped) frame = writable(this.merge([skipped, frame]));
       }
-      if (!optional) loaded.add(module.name);
+      frame.loads.loaded.add(module.name);
       const type = module.returns;
       const value: Value =
         type?.kind === "ref"
@@ -240,32 +320,15 @@ export class Runtime {
             ? fromType(type, `module:${module.name}`)
             : { kind: "boolean", literal: true };
       if (request !== undefined) {
-        if (optional) {
-          possibleRequests.set(
-            request,
-            cached === undefined ? value : union([cached, value]),
-          );
-        } else {
-          requests.set(
-            request,
-            cached === undefined ? value : union([cached, value]),
-          );
-          possibleRequests.delete(request);
-        }
+        frame.loads.requests.set(request, value);
         active.delete(request);
       }
+      if (hit) frame = writable(this.merge([hit, frame]));
       return value;
     };
     const result = process(from, firstRequest);
-    state.objects = objects;
-    state.loads = {
-      requests,
-      possibleRequests,
-      installed,
-      loaded,
-      bound,
-      external: loads.external,
-    };
+    state.objects = frame.objects;
+    state.loads = frame.loads;
     return result;
   }
 
@@ -366,24 +429,40 @@ export class Runtime {
         union(states.map((state) => state.loads.bound.get(key) ?? nil)),
       );
     }
-    const installed = new Map<string, readonly ApiEntry[]>();
+    const installed = new Map<string, Installation>();
     for (const key of new Set(
       states.flatMap((state) => [...state.loads.installed.keys()]),
     )) {
-      const choices = states.map((state) => state.loads.installed.get(key));
-      const start = choices[0];
-      if (
-        start &&
-        choices.every(
-          (choice) =>
-            choice?.length === start.length &&
-            choice.every((entry, i) => entry === start[i]),
-        )
-      ) {
+      const slots = states.map(
+        (state) => state.loads.installed.get(key) ?? uninstalled,
+      );
+      const start = slots[0] ?? uninstalled;
+      if (!start.byRequest && slots.every((slot) => sameInstall(slot, start))) {
         installed.set(key, start);
-      } else {
-        installed.set(key, []);
+        continue;
       }
+      const versions = joinVersions(slots.map((slot) => slot.versions));
+      const byRequest = new Map<string, { hit: Versions; miss: Versions }>();
+      for (const request of possibleRequests.keys()) {
+        const hits: Versions[] = [];
+        const misses: Versions[] = [];
+        for (const [i, state] of states.entries()) {
+          const slot = slots[i] ?? uninstalled;
+          if (state.loads.requests.has(request)) hits.push(slot.versions);
+          else if (state.loads.possibleRequests.has(request)) {
+            const split = slot.byRequest?.get(request);
+            hits.push(split?.hit ?? slot.versions);
+            misses.push(split?.miss ?? slot.versions);
+          } else misses.push(slot.versions);
+        }
+        const hit = joinVersions(hits);
+        const miss = joinVersions(misses);
+        if (!sameVersions(hit, miss)) byRequest.set(request, { hit, miss });
+      }
+      installed.set(
+        key,
+        byRequest.size ? { versions, byRequest } : { versions },
+      );
     }
     result.loads = {
       requests,
@@ -406,8 +485,21 @@ export class Runtime {
       const results = value.values.map((part) =>
         this.member(part, name, loads, shape),
       );
+      const values = results.map((item) => item.value);
+      const methods =
+        results.every((item) => item.targets !== undefined) &&
+        values.every((part) => part.kind === "api")
+          ? values
+          : undefined;
+      const anyPresent = methods?.some((part) => part.presence !== "absent");
       const found = new Map<ApiEntry, number>();
       for (const item of results) {
+        if (
+          anyPresent &&
+          item.value.kind === "api" &&
+          item.value.presence === "absent"
+        )
+          continue;
         for (const candidate of item.candidates)
           found.set(
             candidate.entry,
@@ -418,10 +510,37 @@ export class Runtime {
         entry,
         definite: count === results.length,
       }));
+      const required = results[0]?.requiredExtension;
+      let resolved: Value;
+      if (methods) {
+        resolved = { kind: "api", candidates };
+        if (!anyPresent) resolved.presence = "absent";
+        else if (methods.some((part) => part.presence))
+          resolved.presence = "possible";
+        else if (
+          candidates.length > 1 &&
+          methods.every(
+            (part) =>
+              part.exhaustive || part.candidates.every((item) => item.definite),
+          )
+        )
+          resolved.exhaustive = true;
+      } else resolved = union(values);
       return {
-        value: union(results.map((item) => item.value)),
+        value: resolved,
         candidates,
         absent: results.every((item) => item.absent),
+        ...(required &&
+        results.every((item) => item.requiredExtension === required)
+          ? { requiredExtension: required }
+          : {}),
+        ...(methods
+          ? {
+              targets: [
+                ...new Set(results.flatMap((item) => item.targets ?? [])),
+              ],
+            }
+          : {}),
       };
     }
     if (value.kind === "string" && typeof name === "string") {
@@ -450,6 +569,15 @@ export class Runtime {
         absent: false,
       };
     const candidates = this.catalog.candidates(type, name);
+    const method =
+      candidates.length > 0 &&
+      candidates.every(
+        (entry) =>
+          entry.kind === "method" &&
+          this.catalog.modules.get(entry.module)?.kind !== "stdlib",
+      );
+    const reachable: ApiEntry[] = [];
+    let fallback = true;
     let confirmed: readonly ApiEntry[] | undefined;
     let conditional = custom?.open === true || loads.external;
     for (
@@ -469,14 +597,68 @@ export class Runtime {
           };
         conditional ||= inherited?.open === true;
       }
-      const installed = loads.installed.get(keyOf(owner, name));
-      if (installed) {
-        if (!installed.length) conditional = true;
-        else {
-          confirmed = installed;
+      const installed = loads.installed.get(keyOf(owner, name))?.versions;
+      if (installed && method) {
+        for (const entry of installed)
+          if (entry && !reachable.includes(entry)) reachable.push(entry);
+        fallback = installed.includes(null);
+        if (!fallback) break;
+      } else if (installed) {
+        const entry = installed[0];
+        if (installed.length === 1 && entry) {
+          confirmed = [entry];
           break;
         }
+        conditional = true;
       }
+    }
+    if (method) {
+      let implementations = reachable;
+      // Mode switches can replace methods after their module has loaded.
+      for (const entry of candidates)
+        if (
+          loads.loaded.has(entry.module) &&
+          entry.conditions.some(
+            (guard) => guard.kind === "mode" || guard.kind === "host",
+          ) &&
+          !reachable.includes(entry)
+        ) {
+          if (implementations === reachable) implementations = [...reachable];
+          implementations.push(entry);
+        }
+      const available = implementations.length > 0;
+      const choices = (available ? implementations : candidates).map(
+        (entry) => ({
+          entry,
+          definite: !conditional && !fallback && implementations.length === 1,
+        }),
+      );
+      const callable: Value = { kind: "api", candidates: choices };
+      if (conditional || (available && fallback))
+        callable.presence = "possible";
+      else if (!available) callable.presence = "absent";
+      else if (reachable.length > 1 && implementations === reachable)
+        callable.exhaustive = true;
+      const member: Member = {
+        value: callable,
+        candidates: choices,
+        receiver: type,
+        absent: false,
+      };
+      if (!conditional) member.targets = reachable;
+      const module = this.catalog.modules.get(candidates[0]?.module ?? "");
+      if (
+        !available &&
+        !conditional &&
+        module?.kind === "extension" &&
+        !loads.loaded.has(module.name) &&
+        !module.requestNames.some((request) =>
+          loads.possibleRequests.has(request),
+        ) &&
+        candidates.every((entry) => entry.module === module.name)
+      )
+        member.requiredExtension = module.name;
+      return member;
     }
     const runtime = candidates.filter(
       (entry) => this.catalog.modules.get(entry.module)?.kind === "stdlib",
@@ -561,18 +743,6 @@ export class Runtime {
       absent,
       receiver: type,
     };
-    if (!conditional && !available.length && bound === undefined) {
-      const module = candidates[0]?.module;
-      if (
-        module &&
-        this.catalog.modules.get(module)?.kind === "extension" &&
-        !loads.loaded.has(module) &&
-        candidates.every(
-          (entry) => entry.module === module && entry.kind === "method",
-        )
-      )
-        member.requiredExtension = module;
-    }
     return member;
   }
 

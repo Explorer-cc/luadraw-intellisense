@@ -2,7 +2,7 @@
   "name": "luadraw-intellisense",
   "displayName": "LuaDraw IntelliSense",
   "icon": "docs/images/icon.png",
-  "description": "LuaDraw 3.7 editing support for LaTeX: completion, documentation, signature help and diagnostics.",
+  "description": "LuaDraw 3.7 editing support for LaTeX: completion, documentation, signature help, diagnostics and Go to Definition.",
   "version": "1.0.0",
   "publisher": "explorerqwq",
   "private": true,
@@ -68,7 +68,7 @@
           "type": "boolean",
           "default": true,
           "scope": "resource",
-          "description": "Report unknown members and calls to methods that require an undeclared LuaDraw extension."
+          "description": "Report unknown members and calls to methods whose LuaDraw extension is missing or loaded too late."
         },
         "luadrawLsp.callDiagnostics": {
           "type": "boolean",

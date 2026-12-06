@@ -1,7 +1,9 @@
+import path from "node:path";
 import * as vscode from "vscode";
 import type { Engine } from "../engine/engine";
 import type { Completion } from "../engine/model";
 import { type DocumentSessions, editorRange } from "./documents";
+import { installedLocations } from "./installed";
 
 const selector: vscode.DocumentSelector = [
   { language: "latex", scheme: "file" },
@@ -32,6 +34,59 @@ export function registerProviders(
   documents: DocumentSessions,
 ): vscode.Disposable[] {
   return [
+    vscode.languages.registerDefinitionProvider(selector, {
+      async provideDefinition(document, position, token) {
+        if (!vscode.workspace.isTrusted || token.isCancellationRequested)
+          return undefined;
+        const version = document.version;
+        const uri = documents.synchronize(document);
+        if (uri === undefined) return undefined;
+        const targets = engine.definitions(uri, document.offsetAt(position));
+        if (!targets.length) return undefined;
+        const controller = new AbortController();
+        const subscription = token.onCancellationRequested(() =>
+          controller.abort(),
+        );
+        const directory =
+          document.uri.scheme === "file"
+            ? path.dirname(document.uri.fsPath)
+            : undefined;
+        const excluded = (file: string) => {
+          if (vscode.workspace.getWorkspaceFolder(vscode.Uri.file(file)))
+            return true;
+          if (!directory) return false;
+          const relative = path.relative(directory, file);
+          return (
+            !path.isAbsolute(relative) &&
+            relative !== ".." &&
+            !relative.startsWith(`..${path.sep}`)
+          );
+        };
+        try {
+          const resolved = await installedLocations(
+            targets,
+            vscode.workspace.isTrusted,
+            excluded,
+            controller.signal,
+          );
+          if (
+            token.isCancellationRequested ||
+            document.isClosed ||
+            document.version !== version
+          )
+            return undefined;
+          return resolved.map(
+            ({ file, line, column }) =>
+              new vscode.Location(
+                vscode.Uri.file(file),
+                new vscode.Position(line, column),
+              ),
+          );
+        } finally {
+          subscription.dispose();
+        }
+      },
+    }),
     vscode.languages.registerCompletionItemProvider(
       selector,
       {

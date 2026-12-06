@@ -5,6 +5,7 @@ import { Documents } from "./documents";
 import { Features } from "./features/queries";
 import type {
   Completion,
+  DefinitionTarget,
   Diagnostic,
   DocumentSnapshot,
   Hover,
@@ -42,6 +43,11 @@ export class Engine {
     return block
       ? this.#features.hover(block, offset - block.start)
       : undefined;
+  }
+
+  definitions(uri: string, offset: number): readonly DefinitionTarget[] {
+    const block = this.#documents.get(uri)?.query(offset);
+    return block ? this.#features.definitions(block, offset - block.start) : [];
   }
 
   signature(uri: string, offset: number): SignatureHelp | undefined {

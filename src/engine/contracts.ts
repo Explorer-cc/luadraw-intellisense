@@ -196,7 +196,11 @@ export class Contracts {
           violations: [],
         };
         result.score += this.score(call, result, analysis);
-        if (call.complete && candidate.definite)
+        if (
+          call.complete &&
+          (candidate.definite ||
+            (call.callee.kind === "api" && call.callee.exhaustive))
+        )
           result.violations = this.validate(call, result, analysis);
         signatures.push(result);
       }
