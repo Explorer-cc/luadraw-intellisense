@@ -13,7 +13,14 @@
 
 - `src/engine/` 是语义引擎（TeX 嵌入扫描、Lua 解析、语义分析和编辑查询）；`src/vscode/` 是文档会话、Provider 和本机定义定位；`catalog/` 放模式、维护稿和固定来源；`src/generated/` 是生成目录，不手改；`tools/` 放目录流水线、基准和 VS Code 测试运行器；`tests/` 放引擎、目录和宿主测试。
 - `npm run release:check` 依次运行 `catalog:validate`、`typecheck`、`lint`、`format:check`、`test`。`npm run benchmark` 输出性能指标，`npm run test:vscode` 运行真实编辑器测试，`npm run package:vsix` 生成安装包。
-- 只读目录（`luadraw-src-v3.7/`、`luadraw-v3.8-src/` 和三个 Ref）不得被格式化、修复或被运行时读取。ESLint 和 Prettier 都必须排除它们，不能为通过检查去改动它们。
+- 三个 Ref 和本地上游源码副本只供维护时对照，不提交、不格式化、不修复，也不作为运行时输入。新增或改名时，同步检查 `.gitignore`、`.prettierignore` 和 `eslint.config.mjs` 的排除规则。
+
+## 保持编辑行为一致
+
+- 扩展是否在文档中声明，与它在光标处是否已加载，是两个问题。缺模块诊断检查全文声明；选择当前实现时，按执行顺序、分支和实际接收对象判断。不要在 Provider 里另查 `require` 或默认取第一个候选。具体边界见 [SPEC.md 的编辑行为](SPEC.md#编辑行为)。
+- 核对加载效果时，区分 `require` 当场执行的代码与调用方法后才执行的代码。局部包装函数仅被定义时不产生调用效果；初始化中途失败时保留已经写入的成员，不能当作成功加载。扩展替换或写入的成员属于实际收到写入的表，不凭类名推断。
+- 同一条调用约定供补全、签名和诊断使用。核对 `m.addAtom(...)` 这类接口时，要看源码是否接收隐式 `self`；可选值、重复参数组和末尾参数也按函数体核实，不能仅凭手册签名推断。
+- 改动共用规则时，用同一段用户代码检查受影响的公开功能。例如，条件覆盖时，悬停和定义候选应指向同一组可能实现；本机源码无法定位时，F12 没有目标，但已有悬停仍可用。用户可见行为有变时，同步更新 `SPEC.md`、中英文 README 的对应说明及 `CHANGELOG.md` 的未发布条目。
 
 ## 升级 LuaDraw 基线
 
