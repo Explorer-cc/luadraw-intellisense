@@ -521,7 +521,11 @@ export class Runtime {
       });
       const prior = shapes[0];
       if (!prior) continue;
-      if (shapes.every((shape) => shape === prior)) {
+      const instance = shapes.find((shape) => shape.instance)?.instance;
+      if (
+        (!instance || shapes.length === states.length) &&
+        shapes.every((shape) => shape === prior)
+      ) {
         result.objects.set(id, prior);
         continue;
       }
@@ -544,7 +548,9 @@ export class Runtime {
                     state.objects.get(owner),
                   ).value;
                 })
-              : shapes.map((shape) => shape.fields.get(key) ?? nil),
+              : instance
+                ? states.map((state) => this.fieldValue(instance, key, state))
+                : shapes.map((shape) => shape.fields.get(key) ?? nil),
           ),
         );
       const literal = shapes.every((shape) => shape.literal === prior.literal)
@@ -553,6 +559,7 @@ export class Runtime {
       result.objects.set(id, {
         fields,
         open: shapes.some((shape) => shape.open),
+        ...(instance ? { instance } : {}),
         ...(literal ? { literal } : {}),
       });
     }
@@ -948,6 +955,20 @@ export class Runtime {
       receiver: type,
     };
     return member;
+  }
+
+  fieldValue(
+    object: ObjectValue,
+    key: string | number,
+    state: RuntimeState,
+  ): Value {
+    const member = this.member(object, key, state.loads, (id) =>
+      state.objects.get(id),
+    );
+    return member.absent ||
+      (member.value.kind === "api" && member.value.presence === "absent")
+      ? nil
+      : member.value;
   }
 
   shape(value: ObjectValue, state: RuntimeState): ObjectShape {

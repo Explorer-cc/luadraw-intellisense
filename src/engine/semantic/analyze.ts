@@ -88,11 +88,13 @@ type Flow = {
   locals: Map<string, Value>;
   names: Map<string, string>;
   outerLocals?: Flow;
+  ownedObjects?: RuntimeState["objects"];
   frame?: Frame;
   uncertainOrder?: boolean;
 };
 
 type CachedSummary = {
+  seed: string;
   values: readonly Value[];
   inputs: readonly Value[];
   loads: Loads;
@@ -110,6 +112,7 @@ type Limits = {
   cacheable: boolean;
   heapReads: Map<string, ObjectShape | undefined>;
   freshShapes: Map<string, ObjectShape>;
+  writes?: Map<ObjectValue, Map<string | number, Value>>;
 };
 type FunctionReads = { locals: readonly string[]; globals: readonly string[] };
 
@@ -185,21 +188,9 @@ function localValue(flow: Flow, id: string): Value {
   return unknown;
 }
 
-function heapShape(flow: Flow, id: string, limits: Limits | undefined) {
-  for (let scope = limits; scope; scope = scope.parent) {
-    const shape = scope.freshShapes.get(id);
-    if (shape) return shape;
-  }
-  return flow.state.objects.get(id);
-}
-
-function sameHeap(
-  summary: CachedSummary,
-  flow: Flow,
-  caller: Limits | undefined,
-): boolean {
+function sameHeap(summary: CachedSummary, flow: Flow): boolean {
   for (const [id, shape] of summary.heapReads)
-    if (heapShape(flow, id, caller) !== shape) return false;
+    if (flow.state.objects.get(id) !== shape) return false;
   return true;
 }
 
@@ -422,6 +413,10 @@ export class Analysis {
     shape: ObjectShape,
     offset: number,
   ): void {
+    if (flow.outerLocals && flow.ownedObjects !== flow.state.objects) {
+      flow.ownedObjects = new Map(flow.state.objects);
+      flow.state.objects = flow.ownedObjects;
+    }
     flow.state.objects.set(value.id, shape);
     if (flow.frame) record(flow.frame.heap, value.id, offset, shape);
   }
@@ -506,8 +501,31 @@ export class Analysis {
     limits: Limits | undefined,
   ): void {
     if (limits) {
-      limits.failed = true;
-      return;
+      if (
+        receiver.kind !== "object" ||
+        (receiver.shape !== "instance" && receiver.shape !== "table") ||
+        key === undefined
+      ) {
+        limits.failed = true;
+        return;
+      }
+      // Record possible writes separately from each path's actual heap. If
+      // analysis fails later, only these slots lose their known values.
+      for (
+        let scope: Limits | undefined = limits;
+        scope;
+        scope = scope.parent
+      ) {
+        scope.cacheable = false;
+        scope.writes ??= new Map();
+        let fields = scope.writes.get(receiver);
+        if (!fields) {
+          fields = new Map();
+          scope.writes.set(receiver, fields);
+        }
+        const previous = fields.get(key);
+        fields.set(key, previous ? union([previous, value]) : value);
+      }
     }
     if (receiver.kind === "object" && key !== undefined) {
       if (receiver.type === "_G" && typeof key === "string") {
@@ -529,9 +547,9 @@ export class Analysis {
         flow,
         receiver,
         {
+          ...shape,
           fields,
-          open: shape.open,
-          ...(shape.literal ? { literal: shape.literal } : {}),
+          ...(receiver.shape === "instance" ? { instance: receiver } : {}),
         },
         offset,
       );
@@ -558,8 +576,8 @@ export class Analysis {
       };
     }
     return this.runtime.member(receiver, name, flow.state.loads, (id) => {
-      const shape = heapShape(flow, id, limits);
-      if (limits && !limits.freshShapes.has(id))
+      const shape = flow.state.objects.get(id);
+      if (limits && !id.startsWith(`${limits.seed}:`))
         limits.heapReads.set(id, shape);
       return shape;
     });
@@ -682,8 +700,8 @@ export class Analysis {
           ...(limits ? { fresh: true } : {}),
         };
         const shape = { fields, open: open || affected, literal: node };
-        if (limits) limits.freshShapes.set(object.id, shape);
-        else this.objectWrite(flow, object, shape, span.end);
+        if (limits?.cacheable) limits.freshShapes.set(object.id, shape);
+        this.objectWrite(flow, object, shape, span.end);
         value = object;
         break;
       }
@@ -912,13 +930,16 @@ export class Analysis {
         const branch = this.fork(flow, undefined, call.range.start);
         // An opaque alternative has no known load; it does not erase a load
         // proven on another path. All alternatives share the same work budget.
-        const path = limits && { ...limits };
+        const path = limits && {
+          ...limits,
+          writes: (limits.writes ??= new Map()),
+        };
         const result = this.invoke({ ...call, callee }, branch, path);
         if (limits && path) {
           limits.remaining = path.remaining;
           limits.cacheable &&= path.cacheable && !path.failed;
         }
-        branches.push(path?.failed ? flow : branch);
+        branches.push(branch);
         supported ||= !path?.failed;
         return result;
       });
@@ -994,6 +1015,11 @@ export class Analysis {
         }
         return [unknown];
       }
+    }
+    // A missing slot has no function body that could mutate self or arguments.
+    if (call.callee.kind === "nil") {
+      if (limits) limits.failed = true;
+      return [unknown];
     }
     if (!apis.length) {
       if (limits) limits.failed = true;
@@ -1138,7 +1164,7 @@ export class Analysis {
     if (!this.syntax.ranges.has(fn.declaration)) return [unknown];
     const dependencies = reads.get(fn);
     if (!dependencies) return [unknown];
-    const seed = `summary:${fn.id}`;
+    const seed = `${caller?.seed ?? this.identity}:call:${call.range.start}:${fn.range.start}`;
     const inputs = [
       ...args,
       ...dependencies.locals.map((id) => localValue(flow, id)),
@@ -1151,17 +1177,16 @@ export class Analysis {
       cached &&
       cached.loads === flow.state.loads &&
       inputs.length === cached.inputs.length &&
-      sameHeap(cached, flow, caller) &&
+      sameHeap(cached, flow) &&
       inputs.every((value, i) => {
         const previous = cached.inputs[i];
         return previous !== undefined && equalValue(previous, value);
       })
     )
-      return this.instantiate(cached, seed, call, flow, caller);
+      return this.instantiate(cached, call, flow, caller);
 
     const body: Flow = {
-      // Borrow the heap: new tables live in freshShapes, and known loaders
-      // replace the runtime maps rather than modifying them in place.
+      // Object writes detach the borrowed heap on first use in each path.
       state: { ...flow.state },
       locals: new Map(),
       outerLocals: flow,
@@ -1204,7 +1229,24 @@ export class Analysis {
           );
       }
       const paths = this.block(fn.declaration.body, body, limits);
-      if (limits.failed) return [unknown];
+      if (limits.failed) {
+        for (const [object, fields] of limits.writes ?? []) {
+          if (object.id.startsWith(`${seed}:`)) continue;
+          for (const [key, written] of fields)
+            this.assignMember(
+              flow,
+              object,
+              key,
+              union([
+                this.runtime.fieldValue(object, key, flow.state),
+                written,
+              ]),
+              call.range.end,
+              caller,
+            );
+        }
+        return [unknown];
+      }
       if (paths.continues) {
         paths.returns.push([]);
         limits.exits.push(body.state);
@@ -1216,21 +1258,27 @@ export class Analysis {
       const values = Array.from({ length: count }, (_, i) =>
         union(paths.returns.map((result) => result[i] ?? nil)),
       );
-      const summary: CachedSummary = {
-        inputs,
-        values,
-        loads: flow.state.loads,
-        heapReads: limits.heapReads,
-        freshShapes: limits.freshShapes,
-      };
-      if (limits.cacheable) this.#summaries.set(fn, summary);
-      if (limits.exits.some((state) => state.loads !== flow.state.loads))
-        this.publishState(
-          flow,
-          this.runtime.merge(limits.exits),
-          call.range.end,
-        );
-      return this.instantiate(summary, seed, call, flow, caller);
+      if (limits.cacheable) {
+        const summary: CachedSummary = {
+          seed,
+          inputs,
+          values,
+          loads: flow.state.loads,
+          heapReads: limits.heapReads,
+          freshShapes: limits.freshShapes,
+        };
+        this.#summaries.set(fn, summary);
+        // Only returned tables escape a pure call, not temporary arguments.
+        return this.instantiate(summary, call, flow, caller);
+      }
+      const changed = limits.exits.some(
+        (state) =>
+          state.objects !== flow.state.objects ||
+          state.loads !== flow.state.loads,
+      );
+      const result = changed ? this.runtime.merge(limits.exits) : flow.state;
+      if (changed) this.publishState(flow, result, call.range.end);
+      return values;
     } finally {
       if (caller) {
         caller.remaining = limits.remaining;
@@ -1242,7 +1290,6 @@ export class Analysis {
 
   private instantiate(
     summary: CachedSummary,
-    seed: string,
     call: Invocation,
     flow: Flow,
     caller: Limits | undefined,
@@ -1254,7 +1301,7 @@ export class Analysis {
       if (
         value.kind !== "object" ||
         !value.fresh ||
-        !value.id.startsWith(`${seed}:`)
+        !value.id.startsWith(`${summary.seed}:`)
       )
         return value;
       remapped ??= new Map();
@@ -1271,8 +1318,7 @@ export class Analysis {
         const fields = new Map<string | number, Value>();
         for (const [key, field] of shape.fields) fields.set(key, copy(field));
         const result = { ...shape, fields };
-        if (caller) caller.freshShapes.set(object.id, result);
-        else this.objectWrite(flow, object, result, call.range.end);
+        this.objectWrite(flow, object, result, call.range.end);
       }
       return object;
     };
@@ -1285,6 +1331,8 @@ export class Analysis {
     entry: number,
     isolated = true,
   ): Flow {
+    // Both summary branches now borrow this map until their first write.
+    if (isolated && flow.outerLocals) delete flow.ownedObjects;
     const result: Flow = {
       names: new Map(flow.names),
       locals: isolated ? new Map(flow.locals) : flow.locals,

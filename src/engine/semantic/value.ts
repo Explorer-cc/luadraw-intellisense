@@ -13,6 +13,7 @@ export interface ObjectValue {
 export interface ObjectShape {
   fields: ReadonlyMap<string | number, Value>;
   open: boolean;
+  instance?: ObjectValue;
   literal?: Expression;
 }
 

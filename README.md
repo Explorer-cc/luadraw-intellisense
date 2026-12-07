@@ -34,6 +34,8 @@ Press **F12** or **Ctrl+click** on `Dpolyline` to open its declaration in your i
 
 Both the `kpsewhich` executable and the Lua source must be outside every open workspace folder. For a saved TeX document, neither may be in or below the document’s directory. A matching file reported by `kpsewhich` in one of these locations is not a navigation target.
 
+If a local helper sets `graph.Dhg_line = draw` and you call it with `g`, the editor treats the result like `g.Dhg_line = draw`, including through aliases of `g`. F12 does not jump to `draw`. If the helper might replace `Dhg_line` but the replacement is not certain, a subsequent `g:Dhg_line(...)` does not report a missing extension. Other methods and other graphs are still checked.
+
 Search for `luadrawLsp` in Settings to configure completion, hover, and signature help independently. Diagnostics have three separate switches; turn off all three to disable diagnostics:
 
 - `diagnosticsEnabled` — Lua syntax errors only. This is not a master switch.

@@ -181,6 +181,147 @@ describe("embedded LuaDraw 3.8 editor behavior", () => {
     ).toEqual(["Patched"]);
   });
 
+  it("publishes an anonymous Dcoil replacement only after calling the helper", () => {
+    const sample = fixture(
+      block(
+        [
+          "local g=luadraw.graph:new{}",
+          "local function patch(o) o.Dcoil=function() end end",
+          "g:Dcoil({})",
+          "patch(g)",
+          "g:Dcoil({})",
+        ].join("\n"),
+      ),
+    );
+    const errors = sample
+      .diagnostics()
+      .filter((d) => d.code === "missing-extension");
+    expect(errors.map((d) => d.range.start)).toEqual([
+      sample.text.indexOf("g:Dcoil") + 2,
+    ]);
+  });
+
+  it.each([
+    ["direct assignment", "alias.Dangle=replacement"],
+    [
+      "called helper",
+      'local function patch(target) target["Dangle"]=replacement end\npatch(alias)',
+    ],
+  ])("shows the instance replacement from %s in editor queries", (_, patch) => {
+    const sample = fixture(
+      block(
+        [
+          "local g=luadraw.graph:new{}",
+          "local h=luadraw.graph:new{}",
+          "local alias=g",
+          "local function replacement(patched) end",
+          patch,
+          "g.¦Dangle(1)",
+          "h:Dangle(B,A,C,r)",
+        ].join("\n"),
+      ),
+    );
+    const item = sample.engine
+      .completions(uri, sample.offset)
+      .find(({ label }) => label === "Dangle");
+    expect(item?.detail).toContain("patched");
+    expect(sample.engine.hover(uri, sample.offset)?.markdown).toContain(
+      "patched",
+    );
+    expect(
+      sample.engine
+        .signature(uri, sample.offset + "Dangle(".length)
+        ?.signatures.map((s) => s.label)
+        .join("\n"),
+    ).toContain("patched");
+    expect(sample.engine.definitions(uri, sample.offset)).toEqual([]);
+    expect(
+      sample.engine.definitions(uri, sample.text.lastIndexOf("Dangle")),
+    ).toMatchObject([{ name: "Dangle", module: "luadraw_graph" }]);
+    expect(sample.diagnostics()).toEqual([]);
+  });
+
+  it.each([
+    ["not called", "t.Dhg_line=replacement", "", true],
+    [
+      "conditional call",
+      "t.Dhg_line=replacement",
+      "if flag then patch(g) end",
+      false,
+    ],
+    [
+      "conditional write",
+      "if flag then t.Dhg_line=replacement end",
+      "patch(g)",
+      false,
+    ],
+    [
+      "incomplete analysis",
+      "t.Dhg_line=replacement; while flag do break end",
+      "patch(g)",
+      false,
+    ],
+  ] as const)(
+    "scopes missing-extension diagnostics when a patch is %s",
+    (_, body, call, missing) => {
+      const sample = fixture(
+        block(
+          [
+            "local g=luadraw.graph:new{}",
+            "local h=luadraw.graph:new{}",
+            "local function replacement(custom_argument) end",
+            `local function patch(t) ${body} end`,
+            call,
+            "g:Dhg_line(A,B)",
+            "h:Dhg_line(A,B)",
+            "g:Dcoil({})",
+            "g:Typooo()",
+          ].join("\n"),
+        ),
+      );
+      const codes = (use: string) =>
+        sample
+          .diagnostics()
+          .filter((d) => d.range.start === sample.text.indexOf(use) + 2)
+          .map((d) => d.code);
+      expect(codes("g:Dhg_line").includes("missing-extension")).toBe(missing);
+      expect(codes("h:Dhg_line")).toContain("missing-extension");
+      expect(codes("g:Dcoil")).toContain("missing-extension");
+      expect(codes("g:Typooo")).toContain("unknown-member");
+      if (!missing) {
+        const at = sample.text.indexOf("g:Dhg_line(") + "g:Dhg_line(".length;
+        expect(
+          sample.engine.signature(uri, at)?.signatures.map((s) => s.label) ??
+            [],
+        ).not.toContain("Dhg_line(custom_argument)");
+      }
+    },
+  );
+
+  it("reads a just-written field inside the helper and reapplies it on later calls", () => {
+    const sample = fixture(
+      block(
+        [
+          "local g=luadraw.graph:new{}",
+          "local function replacement(patched) end",
+          "local function patch(t) t.Dhg_line=replacement; return t.Dhg_line end",
+          "local copied=patch(g)",
+          "g.Dhg_line=function(stale) end",
+          "patch(g)",
+          "copied(1)",
+          "g.Dhg_line(1)",
+        ].join("\n"),
+      ),
+    );
+    for (const call of ["copied(", "g.Dhg_line("]) {
+      const at = sample.text.lastIndexOf(call) + call.length;
+      expect(sample.engine.signature(uri, at)?.signatures[0]?.label).toContain(
+        "patched",
+      );
+    }
+    expect(sample.diagnostics()).toEqual([]);
+  });
+
   it("distinguishes real grouping from a function's argument delimiters", () => {
     const setup =
       "local function pair() return luadraw.graph:new{}, luadraw.graph3d:new{} end\n" +
