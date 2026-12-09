@@ -76,9 +76,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options.",
+              "optionSet": "decorations.Dpolyline",
+              "description": "TikZ options string or, with the decorations extension, a Dpolyline options table for the angle marker drawn with a numeric radius.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -145,9 +154,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options.",
+              "optionSet": "decorations.Dpath",
+              "description": "TikZ options string or, with the decorations extension, a Dpath options table.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -226,9 +244,27 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options.",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "In half-plane mode when O is nil or \"inf\", the options style the horizontal line through A."
+                },
+                {
+                  "id": "decorations.Dpath",
+                  "when": "In disk mode, or in half-plane mode with a finite O, the options style the circle through A."
+                }
+              ],
+              "description": "TikZ options string or a decorated options table; the table fields depend on whether the horocycle is drawn as a line or a circle.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -310,9 +346,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options.",
+              "optionSet": "decorations.Dpath",
+              "description": "TikZ options string or, with the decorations extension, a Dpath options table.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -369,9 +414,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options.",
+              "optionSet": "decorations.Dpath",
+              "description": "TikZ options string or, with the decorations extension, a Dpath options table.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -461,9 +515,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options.",
+              "optionSet": "decorations.Dpath",
+              "description": "TikZ options string or, with the decorations extension, a Dpath options table.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -520,9 +583,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options.",
+              "optionSet": "decorations.Dpath",
+              "description": "TikZ options string or, with the decorations extension, a Dpath options table.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -634,9 +706,23 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options for curved segments; omit on straight segments (see limitation).",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "Only when the geodesic segment is a circular arc; on a straight segment this argument goes to the tick-angle slot."
+                }
+              ],
+              "description": "For a circular arc, use a TikZ options string or a decorated Dpolyline options table. Omit on straight segments.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -648,7 +734,7 @@
       ],
       "examples": [],
       "limitations": [
-        "On straight segments the implementation passes draw_options in the angle slot of Dmarkseg; a nonnumeric TikZ option string causes an arithmetic error. Styling is forwarded correctly on arcs."
+        "On straight segments the implementation passes draw_options in the angle slot of Dmarkseg, where a table or nonnumeric TikZ options string causes an arithmetic error. Styling is forwarded correctly on circular arcs."
       ],
       "evidence": [
         {
@@ -681,7 +767,7 @@
     {
       "id": "luadraw_hyperbolicg:graph:method:Dhg_polyline",
       "summary": "Draw a hyperbolic polyline or polygon.",
-      "description": "Draw the path from hg_polyline with g:Dpath. A string in the second position supplies the styling without closing the path.",
+      "description": "Draw the path from hg_polyline with g:Dpath. A string in the second position supplies styling without closing the path. A decorated Dpath options table must be passed in the third position.",
       "signatures": [
         {
           "id": "default",
@@ -750,9 +836,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options.",
+              "optionSet": "decorations.Dpath",
+              "description": "TikZ options string or, with the decorations extension, a Dpath options table.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""

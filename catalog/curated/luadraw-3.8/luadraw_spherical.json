@@ -82,9 +82,27 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options for the queued geometry.",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "When the queued geometry ends in a path-command string, the options style a 3D path projected via Dpath3d."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "When the queued geometry is a 3D polyline or list of polylines, the options reach Dpolyline via Dpolyline3d."
+                }
+              ],
+              "description": "TikZ options string or decorated options table for the queued geometry, not for a separate hidden overlay.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -158,6 +176,12 @@
         },
         {
           "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_spherical.lua",
+          "startLine": 348,
+          "endLine": 361
+        },
+        {
+          "sourceId": "luadraw-3.8",
           "file": "doc/src/body-en/luadraw-doc-en-Ext-spherical.tex",
           "startLine": 347,
           "endLine": 348
@@ -216,9 +240,27 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options for the queued geometry.",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "When the queued geometry ends in a path-command string, the options style a 3D path projected via Dpath3d."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "When the queued geometry is a 3D polyline or list of polylines, the options reach Dpolyline via Dpolyline3d."
+                }
+              ],
+              "description": "TikZ options string or decorated options table for the queued geometry.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -236,6 +278,12 @@
           "file": "files/extensions/luadraw_spherical.lua",
           "startLine": 437,
           "endLine": 440
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_spherical.lua",
+          "startLine": 385,
+          "endLine": 393
         },
         {
           "sourceId": "luadraw-3.8",
@@ -297,9 +345,27 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options for the queued geometry.",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "When the queued geometry ends in a path-command string, the options style a 3D path projected via Dpath3d."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "When the queued geometry is a 3D polyline or list of polylines, the options reach Dpolyline via Dpolyline3d."
+                }
+              ],
+              "description": "TikZ options string or decorated options table for the queued geometry, not for a separate hidden overlay.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -370,6 +436,12 @@
           "file": "files/extensions/luadraw_spherical.lua",
           "startLine": 424,
           "endLine": 435
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_spherical.lua",
+          "startLine": 363,
+          "endLine": 378
         },
         {
           "sourceId": "luadraw-3.8",
@@ -547,7 +619,7 @@
     {
       "id": "luadraw_spherical:graph3d:method:DSaxes",
       "summary": "Queue the coordinate axes with sphere-aware visibility.",
-      "description": "Construct three axis segments using the viewport or supplied limits, then use DSpolyline for occlusion. Optional labels are offset from the positive ends; their baseline offsets use the original viewport extents. No tick marks are drawn.",
+      "description": "Construct three axis segments using the viewport or supplied limits, then use DSpolyline for occlusion and any explicit label. Generated axis legends are offset from the positive ends using the original viewport extents; they use pos=\"center\" and dist=0. No tick marks are drawn.",
       "signatures": [
         {
           "id": "default",
@@ -4166,15 +4238,15 @@
           "type": {
             "kind": "string"
           },
-          "description": "Text to add to the geometry.",
+          "description": "Explicit label added by DSpolyline, independent of the generated axis legends.",
           "optional": true,
           "defaultText": "nil",
           "evidence": [
             {
               "sourceId": "luadraw-3.8",
               "file": "files/extensions/luadraw_spherical.lua",
-              "startLine": 681,
-              "endLine": 683
+              "startLine": 739,
+              "endLine": 741
             }
           ]
         },
@@ -4228,6 +4300,75 @@
               "file": "files/extensions/luadraw_spherical.lua",
               "startLine": 446,
               "endLine": 460
+            }
+          ]
+        },
+        {
+          "name": "pos",
+          "type": {
+            "kind": "string"
+          },
+          "description": "Position of the explicit label relative to its anchor. Generated axis legends always use center.",
+          "optional": true,
+          "defaultText": "\"center\"",
+          "suggestedValues": [
+            "center",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_spherical.lua",
+              "startLine": 463,
+              "endLine": 468
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_spherical.lua",
+              "startLine": 739,
+              "endLine": 741
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_spherical.lua",
+              "startLine": 1547,
+              "endLine": 1553
+            }
+          ]
+        },
+        {
+          "name": "dist",
+          "type": {
+            "kind": "number"
+          },
+          "description": "Distance of the explicit label from its anchor, in centimeters. Generated axis legends always use zero.",
+          "optional": true,
+          "defaultText": "0",
+          "evidence": [
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_spherical.lua",
+              "startLine": 466,
+              "endLine": 468
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_spherical.lua",
+              "startLine": 739,
+              "endLine": 741
+            },
+            {
+              "sourceId": "luadraw-3.8",
+              "file": "files/extensions/luadraw_spherical.lua",
+              "startLine": 1547,
+              "endLine": 1553
             }
           ]
         },
@@ -4419,7 +4560,7 @@
           "type": {
             "kind": "boolean"
           },
-          "description": "Add text labels at the positive ends of the axes.",
+          "description": "Add generated text at the positive ends of the axes, with pos=\"center\" and dist=0.",
           "optional": true,
           "defaultText": "true",
           "evidence": [

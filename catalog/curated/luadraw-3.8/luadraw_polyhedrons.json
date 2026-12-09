@@ -2,7 +2,7 @@
   {
     "id": "luadraw_polyhedrons:luadraw_polyhedrons:function:Octaedre",
     "summary": "Compatibility wrapper for octahedron.",
-    "description": "Forwards all arguments and results to octahedron.",
+    "description": "Compatibility wrapper for octahedron: constructs a regular octahedron with 6 vertices and 8 triangular faces. C and S place its center and one vertex; if either is nil, it uses the canonical solid at the origin. Returns the indexed polyhedron, followed only when all is truthy by the vertex array, edge endpoint pairs, and triangle facets as lists of 3D points.",
     "signatures": [
       {
         "id": "default",
@@ -151,7 +151,7 @@
   {
     "id": "luadraw_polyhedrons:luadraw_polyhedrons:function:Octahemioctaedre",
     "summary": "Compatibility wrapper for octahemioctahedron.",
-    "description": "Forwards all arguments and results to octahemioctahedron.",
+    "description": "Compatibility wrapper for octahemioctahedron(C, S, all): builds an octahemioctahedron with 12 vertices, 8 triangular faces and 4 hexagonal faces. C and S are the center and a vertex; if either is nil, the canonical vertices at the origin are used. If the global concat it calls is supplied and concatenates the facet lists, it returns the indexed polyhedron; with truthy all it additionally returns the vertex array, edge endpoint pairs, coordinate triangles, and coordinate hexagons, in that order.",
     "signatures": [],
     "examples": [],
     "limitations": [
@@ -188,7 +188,7 @@
   {
     "id": "luadraw_polyhedrons:luadraw_polyhedrons:function:PtDodecaedreEt",
     "summary": "Compatibility wrapper for small_stellated_dodecahedron.",
-    "description": "Forwards all arguments and results to small_stellated_dodecahedron.",
+    "description": "Compatibility wrapper for small_stellated_dodecahedron: constructs a small stellated dodecahedron with 12 vertices and 12 pentagram faces. Cter and S place its center and one vertex; if either is nil, it uses the canonical solid at the origin. Returns the indexed polyhedron with pentagram facets. With truthy all it also returns the vertex array, edge endpoint pairs, and drawing facets that split each pentagram into five triangles and a central pentagon.",
     "signatures": [
       {
         "id": "default",
@@ -327,6 +327,12 @@
       },
       {
         "sourceId": "luadraw-3.8",
+        "file": "files/extensions/luadraw_polyhedrons.lua",
+        "startLine": 53,
+        "endLine": 67
+      },
+      {
+        "sourceId": "luadraw-3.8",
         "file": "doc/src/body-en/luadraw-doc-en-Ext-polyhedrons.tex",
         "startLine": 5,
         "endLine": 18
@@ -337,7 +343,7 @@
   {
     "id": "luadraw_polyhedrons:luadraw_polyhedrons:function:Tetraedre",
     "summary": "Compatibility wrapper for tetrahedron.",
-    "description": "Forwards the center and output flag, but uses the global S in place of the vertex argument.",
+    "description": "Compatibility wrapper for tetrahedron: constructs a regular tetrahedron with 4 vertices and 4 triangular faces. It forwards C and all but uses the global S as the vertex, ignoring A. If C or the global S is nil, the solid is the canonical tetrahedron at the origin. Returns the indexed polyhedron, followed only when all is truthy by its vertex array, edge endpoint pairs, and triangle facets as lists of 3D points.",
     "signatures": [
       {
         "id": "default",
@@ -349,7 +355,7 @@
               "kind": "ref",
               "name": "pt3d"
             },
-            "description": "Center of the solid. With either placement argument nil, return the canonical solid centered at the origin.",
+            "description": "Center of the solid. Placement also requires the global S to be non-nil.",
             "optional": true,
             "nil": true,
             "defaultText": "nil"

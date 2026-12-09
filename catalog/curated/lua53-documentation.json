@@ -1,0 +1,226 @@
+{
+  "documentation": [
+    {
+      "id": "lua53-load-mode-env",
+      "markdown": "### Mode and environment\n\n`mode` defaults to `\"bt\"`. Use `\"t\"` for text only, `\"b\"` for precompiled binary only, or `\"bt\"` for either. Lua does not check binary chunks for consistency; malformed binary chunks can crash the interpreter.\n\nIf the loaded function has upvalues, the first receives `env` when supplied (even `nil`), or the global environment when omitted. Other upvalues start as `nil`, and none are shared with another function. A main chunk has exactly one upvalue, `_ENV`, through which free names are resolved. A binary chunk dumped from a function can have any number of upvalues; its first upvalue need not be `_ENV`.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 7393,
+          "endLine": 7429
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 277,
+          "endLine": 295
+        }
+      ]
+    },
+    {
+      "id": "lua53-next-traversal",
+      "markdown": "### Traversal with `next`\n\nThe enumeration order is unspecified, even for numeric keys. You may change or clear fields that already exist, but assigning any value to a field that does not exist during traversal makes `next`'s behavior undefined.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 7468,
+          "endLine": 7480
+        }
+      ]
+    },
+    {
+      "id": "lua53-coroutine-values",
+      "markdown": "### Values passed across a resume\n\nThe first resume passes its arguments to the coroutine's body function. After a yield, the next resume's arguments become the results of the suspended `coroutine.yield` call. A successful resume produces the values passed to `coroutine.yield` if the coroutine suspends, or the values returned by the body function if it finishes.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 7756,
+          "endLine": 7774
+        }
+      ]
+    },
+    {
+      "id": "lua53-debug-stack-levels",
+      "markdown": "### Stack levels\n\nThe optional leading `thread` selects a thread; if omitted, the current thread is used. Level `0` is the function currently running in the selected thread (the debug function itself when inspecting the current thread), level `1` is its caller, and higher levels continue outward. Tail calls do not count on the stack.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 10197,
+          "endLine": 10203
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 10244,
+          "endLine": 10255
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 5694,
+          "endLine": 5707
+        }
+      ]
+    },
+    {
+      "id": "lua53-debug-local-indices",
+      "markdown": "### Local variable indices\n\nIndex `1` is the first parameter or local variable. Positive indices follow declaration order and count only variables active in the function's current scope. Negative indices address varargs (`-1` is the first). Names starting with `(` indicate variables whose names are not known, including temporaries and variables from chunks stripped of debug information.\n\nFor stack-level access, a missing local index returns `nil`, but an out-of-range stack level raises an error. Use `debug.getinfo` to check whether a level exists.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 10287,
+          "endLine": 10310
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 10418,
+          "endLine": 10430
+        }
+      ]
+    },
+    {
+      "id": "lua53-read-formats",
+      "markdown": "### Read formats\n\nFormats are read in order from the file's current position. Each produces a string or a number, or `nil` if the format cannot read data; subsequent formats are not read after such a failure. With no formats, the default is `\"l\"`. For compatibility, a leading `*` on a format name is accepted and ignored (for example, `\"*l\"`).\n\n- `\"n\"`: reads a Lua numeral as an integer or float, allowing leading spaces and a sign. It consumes the longest prefix that could start a numeral; if that prefix is not a complete numeral (for example, `0x` or `3.4e-`), it is discarded and the result is `nil`.\n- `\"a\"`: reads all remaining data; at end of file it returns the empty string.\n- `\"l\"`: reads the next line without its line ending; returns `nil` at end of file.\n- `\"L\"`: reads the next line with its end-of-line character if present; returns `nil` at end of file. Use `\"l\"` and `\"L\"` only with text files.\n- A byte count: reads up to that many bytes, returning `nil` at end of file. The count `0` consumes nothing and returns the empty string unless already at end of file, where it returns `nil`.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 9750,
+          "endLine": 9807
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 10803,
+          "endLine": 10806
+        }
+      ]
+    },
+    {
+      "id": "lua53-write-values-results",
+      "markdown": "Each argument must be a string or a number. On success the destination file handle is returned; on write failure the results are `nil` and an error message, with a system-dependent error code under the I/O library's usual failure convention.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 9881,
+          "endLine": 9891
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 9508,
+          "endLine": 9513
+        }
+      ]
+    },
+    {
+      "id": "lua53-file-close-results",
+      "markdown": "### Closing a file\n\nClosing an ordinary file returns a non-`nil` success result, or `nil`, an error message, and a system-dependent error code on failure. Lua does not close the predefined handles `io.stdin`, `io.stdout`, or `io.stderr`. Other handles are automatically closed when garbage collected, but the timing is unpredictable.\n\nClosing an `io.popen` handle reports process termination like `os.execute(command)`.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 9501,
+          "endLine": 9513
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 9693,
+          "endLine": 9706
+        }
+      ]
+    },
+    {
+      "id": "lua53-process-status",
+      "markdown": "### Process termination results\n\nThe first result is `true` if the command succeeded, or `nil` otherwise. The next two results are `\"exit\"` and the exit status for normal termination, or `\"signal\"` and the signal number if a signal terminated the command.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 9988,
+          "endLine": 10008
+        }
+      ]
+    },
+    {
+      "id": "lua53-file-flush-results",
+      "markdown": "Returns a non-`nil` result on success. On failure it returns `nil`, an error message, and a system-dependent error code.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 9508,
+          "endLine": 9513
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 9712,
+          "endLine": 9716
+        }
+      ]
+    },
+    {
+      "id": "lua53-string-range",
+      "markdown": "### Index correction\n\nThe first byte is at index `1`. Negative indices count back from the end (`-1` is the last byte); translate a negative index `k` to `#s + k + 1`. Then raise `i` to `1` if it is smaller and lower `j` to `#s` if it is larger. If `i > j` after these corrections, the range is empty.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 8187,
+          "endLine": 8194
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 8549,
+          "endLine": 8571
+        }
+      ]
+    },
+    {
+      "id": "lua53-pack-formats",
+      "markdown": "### Binary format strings\n\nA format is a sequence of options. Each value option consumes one argument when packing and yields one value when unpacking, in order. Spaces, configuration, padding and alignment options do not consume or yield values. Brackets below denote an optional integer numeral, not literal brackets.\n\n| Option | Layout |\n| --- | --- |\n| `<`, `>`, `=` | Set little-endian, big-endian, or native byte order, respectively. |\n| `![n]` | Set maximum alignment to `n`; bare `!` selects native alignment. |\n| `b`, `B` | Signed or unsigned byte (`char`). |\n| `h`, `H` | Signed or unsigned `short`, native size. |\n| `l`, `L` | Signed or unsigned `long`, native size. |\n| `j`, `J` | `lua_Integer` or `lua_Unsigned`. |\n| `T` | `size_t`, native size. |\n| `i[n]`, `I[n]` | Signed or unsigned integer of `n` bytes, defaulting to native `int` size. |\n| `f`, `d`, `n` | Native `float`, native `double`, or `lua_Number`. |\n| `cn` | Fixed-size string of exactly `n` bytes in the layout. |\n| `z` | Zero-terminated string. |\n| `s[n]` | String preceded by its length as an unsigned integer of `n` bytes, defaulting to `size_t`. |\n| `x` | One byte of padding. |\n| `Xop` | Empty item aligned as option `op`, which is otherwise ignored. |\n| Space | Ignored. |\n\nFormats start as if prefixed by `!1=`: native byte order and maximum alignment 1 (no alignment). For `!n`, `sn`, `in`, and `In`, `n` is between 1 and 16. Alignment adds padding until the data starts at a multiple of the smaller of the option size and the maximum alignment; that smaller value must be a power of two. `c` and `z` are not aligned; `s` uses its length prefix's alignment. Packing fills all padding with zeros; unpacking skips it. Integer options check for overflow: packing checks that the value fits the selected size, and unpacking checks that the decoded value fits in a Lua integer.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 8814,
+          "endLine": 8895
+        }
+      ]
+    },
+    {
+      "id": "lua53-patterns",
+      "markdown": "### Lua patterns\n\nPatterns are ordinary Lua strings interpreted as sequences of pattern items. They work on bytes, not Unicode characters.\n\n**Character classes.** An ordinary character matches itself. The magic characters are `^$()%.[]*+-?`; use `%` before a non-alphanumeric character to match it literally (for example, `%.` or `%%`). A bare `.` matches any single character.\n\n| Class | Matches |\n| --- | --- |\n| `%a` | Letters |\n| `%c` | Control characters |\n| `%d` | Digits |\n| `%g` | Printable characters except space |\n| `%l` | Lowercase letters |\n| `%p` | Punctuation |\n| `%s` | Space characters |\n| `%u` | Uppercase letters |\n| `%w` | Alphanumeric characters |\n| `%x` | Hexadecimal digits |\n\nThe uppercase form of each class matches its complement (`%S` means non-space). Character groups depend on the current locale; `[a-z]` need not equal `%l`. `[set]` matches the union of its literals, ascending ranges such as `0-7`, and `%` classes; `[^set]` matches the complement. To include `]`, place it first in the set or escape it. To include `-`, place it first or last or escape it. Mixing a range with a class or escape as an endpoint (such as `[%a-z]` or `[a-%%]`) has no defined meaning.\n\n**Pattern items.** A class alone matches one character. Suffixes apply to a single class: `*` matches zero or more and `+` one or more (longest possible); `-` matches zero or more (shortest possible); `?` matches zero or one, preferring one. `%1` through `%9` match the same substring as the corresponding capture. `%bxy`, with distinct bytes `x` and `y`, matches a balanced sequence starting at `x` and ending at the first `y` where the count of opening minus closing bytes returns to zero (for example, `%b()`). `%f[set]` matches an empty position where the next byte belongs to the set and the previous byte does not; it treats the subject boundaries as zero bytes.\n\n**Anchors and captures.** A leading `^` anchors at the beginning of the subject, except in `string.gmatch`, where it does not anchor. A trailing `$` anchors at the end. In other positions `^` and `$` are literal. Parentheses capture the matched substring, numbered by opening parenthesis. The special capture `()` returns the current 1-based byte position as a number.",
+      "evidence": [
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 8187,
+          "endLine": 8208
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 8602,
+          "endLine": 8806
+        },
+        {
+          "sourceId": "lua53-manual",
+          "file": "lua53-manual.html",
+          "startLine": 8381,
+          "endLine": 8383
+        }
+      ]
+    }
+  ]
+}

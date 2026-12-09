@@ -1,6 +1,9 @@
 import type {
   ApiEntry,
+  Constraint,
+  Literal,
   OptionField,
+  OptionReference,
   Parameter,
   Signature,
   TypeExpr,
@@ -43,34 +46,163 @@ function typeLabel(type: TypeExpr): string {
     case "union":
       return type.types.map(typeLabel).join(" | ");
     case "array":
-      return `list of ${typeLabel(type.element)}`;
-    case "tuple":
-      return `{${type.items.map(typeLabel).join(", ")}}`;
+      return `list of ${typeLabel(type.element)}${type.minLength ? ` (at least ${type.minLength} items)` : ""}`;
+    case "tuple": {
+      const required = type.items.length - (type.optionalTail ?? 0);
+      const items = type.items.map((item, index) => {
+        const label = typeLabel(item);
+        return index < required ? label : `[${label}]`;
+      });
+      if (type.allowExtra) items.push("...");
+      return `{${items.join(", ")}}`;
+    }
     default:
       return type.kind;
   }
 }
 
-function fieldDetail(field: OptionField): string {
-  return `${typeLabel(field.type)}${field.defaultText === undefined ? "" : ` · default ${field.defaultText}`}`;
+function fieldDetail(field: OptionField, markdown = false): string {
+  const value = field.defaultText;
+  return `${typeLabel(field.type)}${value === undefined ? "" : ` · default ${markdown ? markdownCode(value) : value}`}`;
 }
 
-function fieldMarkdown(field: OptionField): string {
-  const values = field.suggestedValues
-    ?.map((value) => markdownCode(formatLiteral(value)))
-    .join(", ");
-  return [
-    `**${markdownCode(field.name)}** — ${fieldDetail(field)}`,
-    field.description,
-    values ? `Suggested values: ${values}.` : "",
-  ]
-    .filter(Boolean)
-    .join("\n\n");
+function valueNote(label: string, values: readonly Literal[]): string {
+  return `${label}: ${values.map((value) => markdownCode(formatLiteral(value))).join(", ")}.`;
+}
+
+function constraintDetail(rule: Constraint): string | undefined {
+  switch (rule.kind) {
+    case "allowed":
+      return valueNote("Allowed literal values", rule.values);
+    case "ignored": {
+      const label =
+        rule.effect === "error"
+          ? "Rejected values"
+          : rule.effect === "no-effect"
+            ? "Values with no effect"
+            : "Ignored values";
+      return valueNote(label, rule.values);
+    }
+    case "bounds":
+      return `Numeric bounds: ${rule.min ?? "no lower limit"} to ${rule.max ?? "no upper limit"} (inclusive).`;
+    case "required":
+    case "type":
+      return undefined;
+  }
+}
+
+function addConstraintNotes(
+  notes: string[],
+  constraints: readonly Constraint[] | undefined,
+): void {
+  for (const rule of constraints ?? []) {
+    const detail = constraintDetail(rule);
+    if (detail && !notes.includes(detail)) notes.push(detail);
+    if (!notes.some((note) => note.includes(rule.message)))
+      notes.push(rule.message);
+  }
+}
+
+function fieldHeading(field: OptionField): string {
+  return `**${markdownCode(field.name)}** — ${fieldDetail(field, true)} · ${field.optional ? "optional" : "required"}`;
+}
+
+function fieldNotes(field: OptionField): string[] {
+  const notes = [field.description];
+  if (field.allowedValues?.length)
+    notes.push(valueNote("Allowed literal values", field.allowedValues));
+  if (field.ignoredValues?.length)
+    notes.push(valueNote("Ignored values", field.ignoredValues));
+  const suggested =
+    field.allowedValues?.length || field.ignoredValues?.length
+      ? field.suggestedValues?.filter(
+          (value) =>
+            !field.allowedValues?.includes(value) &&
+            !field.ignoredValues?.includes(value),
+        )
+      : field.suggestedValues;
+  if (suggested?.length) notes.push(valueNote("Suggested values", suggested));
+  addConstraintNotes(notes, field.constraints);
+  return notes;
+}
+
+function escapeTableCell(value: string): string {
+  return value.replaceAll("|", "\\|").replace(/\r?\n/g, " ");
+}
+
+function addOptionDocumentation(
+  contracts: Contracts,
+  sections: string[],
+  reference: OptionReference,
+  path: string,
+): void {
+  for (const { set, when } of contracts.catalog.optionTables(reference)) {
+    const name = markdownCode(path);
+    const section = when ? [when, ""] : [];
+    if (set.fields.length) {
+      section.push(
+        `**${name} fields**${set.closed ? " (unlisted keys are ignored)" : ""}`,
+        "",
+        "| Field | Type and default | Description |",
+        "| --- | --- | --- |",
+      );
+      for (const field of set.fields) {
+        const detail = `${fieldDetail(field, true)} · ${field.optional ? "optional" : "required"}`;
+        const notes = fieldNotes(field).join(" ");
+        const cells = [markdownCode(field.name), detail, notes];
+        section.push(`| ${cells.map(escapeTableCell).join(" | ")} |`);
+      }
+      sections.push(section.join("\n"));
+      for (const field of set.fields)
+        if (field.nestedOptionSet)
+          addOptionDocumentation(
+            contracts,
+            sections,
+            field.nestedOptionSet,
+            `${path}.${field.name}`,
+          );
+    } else if (set.closed) {
+      section.push(`All keys in ${name} are ignored.`);
+      sections.push(section.join("\n"));
+    }
+  }
+}
+
+type FieldVariants = OptionContext["fields"][number]["variants"];
+
+function optionDetail(variants: FieldVariants): string {
+  const detail = fieldDetail(variants[0].field);
+  return variants.every(
+    ({ field }, i) => i === 0 || fieldDetail(field) === detail,
+  )
+    ? detail
+    : "Varies by drawing branch";
+}
+
+function fieldMarkdown(contracts: Contracts, variants: FieldVariants): string {
+  return variants
+    .map(({ field, when }) => {
+      const sections = [fieldHeading(field), ...fieldNotes(field)];
+      if (when) sections.unshift(when);
+      if (field.nestedOptionSet)
+        addOptionDocumentation(
+          contracts,
+          sections,
+          field.nestedOptionSet,
+          field.name,
+        );
+      return sections.join("\n\n");
+    })
+    .join("\n\n---\n\n");
 }
 
 function parameterDoc(parameter: Parameter): string {
   if (!parameter.description) return "";
-  return `${typeLabel(parameter.type)}${parameter.optional ? ", optional" : ""}${parameter.nil ? ", accepts nil" : ""}. ${parameter.description}${parameter.defaultText === undefined ? "" : ` Default: ${markdownCode(parameter.defaultText)}.`}`;
+  const text = `${typeLabel(parameter.type)}${parameter.optional ? ", optional" : ""}${parameter.nil ? ", accepts nil" : ""}. ${parameter.description}${parameter.defaultText === undefined ? "" : ` Default: ${markdownCode(parameter.defaultText)}.`}`;
+  if (!parameter.constraints?.length) return text;
+  const notes = [text];
+  addConstraintNotes(notes, parameter.constraints);
+  return notes.join(" ");
 }
 
 function displayParameters(
@@ -104,6 +236,14 @@ function documentation(contracts: Contracts, candidate: ApiCandidate): string {
     sections.push(
       [`\`\`\`lua\n${signature.label}\n\`\`\``, ...body].join("\n"),
     );
+    for (const parameter of params)
+      if (parameter.optionSet)
+        addOptionDocumentation(
+          contracts,
+          sections,
+          parameter.optionSet,
+          parameter.name,
+        );
   }
   if (!entry.signatures.length)
     sections.unshift(`\`\`\`lua\n${entryLabel(entry)}\n\`\`\``);
@@ -332,7 +472,21 @@ function insertion(
 }
 
 export class Features {
+  readonly #definiteDocumentation = new WeakMap<ApiEntry, string>();
+  readonly #conditionalDocumentation = new WeakMap<ApiEntry, string>();
+
   constructor(private readonly contracts: Contracts) {}
+
+  private describeCandidate(candidate: ApiCandidate): string {
+    const cache = candidate.definite
+      ? this.#definiteDocumentation
+      : this.#conditionalDocumentation;
+    const existing = cache.get(candidate.entry);
+    if (existing !== undefined) return existing;
+    const rendered = documentation(this.contracts, candidate);
+    cache.set(candidate.entry, rendered);
+    return rendered;
+  }
 
   completions(block: BlockQuery, offset: number): Completion[] {
     const analysis = block.semantic;
@@ -449,7 +603,7 @@ export class Features {
         ...(primary
           ? {
               documentation: candidates
-                .map((item) => documentation(this.contracts, item))
+                .map((item) => this.describeCandidate(item))
                 .join("\n\n---\n\n"),
             }
           : {}),
@@ -524,13 +678,11 @@ export class Features {
     const analysis = block.semantic;
     const options = this.contracts.optionsAt(analysis, offset);
     if (options?.key && options.mode === "field") {
-      const field = options.fields.find(
-        (field) => field.field.name === options.key,
-      )?.field;
-      if (field)
+      const option = options.fields.find(({ name }) => name === options.key);
+      if (option)
         return {
           range: localRange(options.range, block),
-          markdown: fieldMarkdown(field),
+          markdown: fieldMarkdown(this.contracts, option.variants),
         };
     }
     const tokens = analysis.syntax.tokens;
@@ -544,7 +696,7 @@ export class Features {
       return {
         range: localRange(use.range, block),
         markdown: candidates
-          .map((item) => documentation(this.contracts, item))
+          .map((item) => this.describeCandidate(item))
           .join("\n\n---\n\n"),
       };
     }
@@ -566,7 +718,7 @@ export class Features {
       if (classEntry)
         return {
           range: localRange(use.range, block),
-          markdown: documentation(this.contracts, {
+          markdown: this.describeCandidate({
             entry: classEntry,
             definite: true,
           }),
@@ -598,7 +750,7 @@ export class Features {
       signatures: signatures.map((item) => ({
         label: item.label,
         documentation: item.candidate
-          ? documentation(this.contracts, item.candidate)
+          ? this.describeCandidate(item.candidate)
           : "",
         parameters: (item === head
           ? display
@@ -680,50 +832,63 @@ export class Features {
   ): Completion[] {
     const range = localRange(options.range, block);
     if (options.mode === "value") {
-      const field = options.fields.find(
-        (item) => item.field.name === options.key,
-      )?.field;
-      if (!field) return [];
-      return (field.suggestedValues ?? [])
-        .filter((value) => String(value).startsWith(options.prefix))
-        .map((value) => {
-          const full = formatLiteral(value, options.quoted);
-          const label = String(value);
-          return {
-            kind: "constant",
-            label,
-            detail: fieldDetail(field),
-            documentation: fieldMarkdown(field),
-            sortText: label,
-            range,
-            insertText:
-              options.quoted && typeof value === "string"
-                ? full.slice(1, -1)
-                : full,
-            snippet: false,
-          };
+      const option = options.fields.find(({ name }) => name === options.key);
+      if (!option) return [];
+      const { variants } = option;
+      const values =
+        variants.length === 1
+          ? (variants[0].field.suggestedValues ?? [])
+          : new Set(
+              variants.flatMap(({ field }) => field.suggestedValues ?? []),
+            );
+      const detail = optionDetail(variants);
+      let documentation: string | undefined;
+      const result: Completion[] = [];
+      for (const value of values) {
+        const label = String(value);
+        if (!label.startsWith(options.prefix)) continue;
+        const full = formatLiteral(value, options.quoted);
+        result.push({
+          kind: "constant",
+          label,
+          detail,
+          documentation: (documentation ??= fieldMarkdown(
+            this.contracts,
+            variants,
+          )),
+          sortText: label,
+          range,
+          insertText:
+            options.quoted && typeof value === "string"
+              ? full.slice(1, -1)
+              : full,
+          snippet: false,
         });
+      }
+      return result;
     }
     const result: Completion[] = [];
-    for (const { field, sets } of options.fields) {
+    for (const { name, variants } of options.fields) {
       if (
-        !field.name.startsWith(options.prefix) ||
-        (options.used.has(field.name) && field.name !== options.key)
+        !name.startsWith(options.prefix) ||
+        (options.used.has(name) && name !== options.key)
       )
         continue;
       const plain = options.existingAssignment || options.quoted !== undefined;
+      const seed = variants[0].field.insertDefault;
       const initial =
-        field.insertDefault === undefined
-          ? ""
-          : `:${escapeSnippet(formatLiteral(field.insertDefault))}`;
+        seed !== undefined &&
+        variants.every(({ field }) => field.insertDefault === seed)
+          ? `:${escapeSnippet(formatLiteral(seed))}`
+          : "";
       result.push({
-        label: field.name,
+        label: name,
         kind: "field",
-        detail: `${fieldDetail(field)} · ${sets.join(", ")}`,
-        documentation: fieldMarkdown(field),
-        sortText: field.name,
+        detail: optionDetail(variants),
+        documentation: fieldMarkdown(this.contracts, variants),
+        sortText: name,
         range,
-        insertText: plain ? field.name : `${field.name} = \${1${initial}}`,
+        insertText: plain ? name : `${name} = \${1${initial}}`,
         snippet: !plain,
       });
     }

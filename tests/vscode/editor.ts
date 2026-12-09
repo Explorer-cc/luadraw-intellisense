@@ -305,6 +305,11 @@ export async function settings(): Promise<void> {
     await hoverText(document, methodPosition),
     /Cartesian function/i,
   );
+  assert.match(await hoverText(document, methodPosition), fieldHover);
+  assert.match(
+    await hoverText(document, methodPosition),
+    /`options\.draw_options` fields[\s\S]*\| `anchor1d` \|[\s\S]*\| `node_options` \|/,
+  );
   assert.match(await hoverText(document, fieldPosition), fieldHover);
   assert.ok(await hints(), "Missing method signature help");
   assert.equal(

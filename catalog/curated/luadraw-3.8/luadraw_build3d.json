@@ -3500,8 +3500,8 @@
     {
       "id": "luadraw_build3d:luadraw:function:planeEqn",
       "review": "verified",
-      "summary": "Legacy name of luadraw.planeEq (same behavior, old interface).",
-      "description": "Legacy spelling of planeEq without an inequality argument. Uses (a,b,c) as the normal.",
+      "summary": "Constructs a plane from four equation coefficients using the legacy call.",
+      "description": "Calls planeEq(a, b, c, d) without an inequality argument for ax + by + cz + d = 0. Returns {anchor, normal}: the normal is the unnormalized vector (a, b, c), and the anchor is (-d/a, 0, 0), (0, -d/b, 0), or (0, 0, -d/c), using the first nonzero coefficient in a, b, c order. If they are all zero, it returns no value.",
       "signatures": [
         {
           "id": "luadraw_build3d:luadraw:function:planeEqn#1",
@@ -3579,7 +3579,7 @@
         {
           "sourceId": "luadraw-3.8",
           "file": "files/luadraw_build3d.lua",
-          "startLine": 68,
+          "startLine": 52,
           "endLine": 70
         },
         {

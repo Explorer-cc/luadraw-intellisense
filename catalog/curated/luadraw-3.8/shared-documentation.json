@@ -1,0 +1,64 @@
+{
+  "documentation": [
+    {
+      "id": "luadraw.path-commands",
+      "markdown": "**Path commands.** Supply a sequence of points (LuaDraw complex values or real numbers on the x-axis), real numeric operands, and command strings. Operands precede their command. Below, `last` is the point a piece starts from. To start a component, put that point before the first piece's operands, or use `p, \"m\"`; on an ordinary continuation, omit it. Use `\"m\"` to begin a separate component after a closed piece. For example, `{0, 1, Z(1, 1), \"l\", \"cl\"}` closes a triangle.\n\n| Form | Effect |\n| --- | --- |\n| `p, \"m\"` | Start a new component at `p`. |\n| `p1, ..., pn, \"l\"` | Draw straight segments from `last` through the listed points. |\n| `c1, c2, p, \"b\"` | Draw a cubic Bézier from `last` to `p` with control points `c1` and `c2`. |\n| `p1, ..., pn, \"s\"` | Draw a natural cubic spline through `last` and the listed points. |\n| `center, \"c\"` or `p, q, \"c\"` | Draw a circle with the given center through `last`, or specify a circle through `last`, `p` and `q` (subject to the decorated implementation's limitation). |\n| `center, p, r, sens, \"ca\"` | Draw a circular arc of positive radius `r`, from the ray through `last` to the ray through `p`. |\n| `center, p, rx, ry, sens, inclin, \"ea\"` | Draw an elliptical arc between the same two rays, with positive semiaxes `rx` and `ry`. The trailing `inclin` and `sens` may be omitted. |\n| `center, rx, ry, inclin, \"e\"` | Draw a full ellipse with positive semiaxes, starting on the ray through `last`. `inclin` may be omitted. |\n| `p1, ..., pn, r, \"la\"` or `p1, ..., pn, r, \"cla\"` | Draw an open or closed polyline through `last` and the listed points, rounding the corners with positive radius `r`. |\n| `\"cl\"` | Close the current component. |\n\nRadii are in coordinate units. Use `sens = 1` for counterclockwise and `sens = -1` for clockwise; an elliptical arc defaults to `1`. Inclination is in degrees from the horizontal and defaults to `0`. Arc and ellipse endpoints lie on the specified curve, not necessarily at the points defining the rays. The drawing command connects an already emitted endpoint to the start of such a curve when necessary. Use only the listed command strings; an unknown string can cause an error.",
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph.lua",
+          "startLine": 1559,
+          "endLine": 1768
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/extensions/luadraw_decorations.lua",
+          "startLine": 78,
+          "endLine": 292
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_lines.lua",
+          "startLine": 1585,
+          "endLine": 1840
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_lines.lua",
+          "startLine": 137,
+          "endLine": 185
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_lines.lua",
+          "startLine": 379,
+          "endLine": 435
+        }
+      ]
+    },
+    {
+      "id": "luadraw.facet-sort",
+      "markdown": "For two or more facets, the sort key is `g:Observer_distance` of the facet centroid, in increasing order (farthest to closest in the base projection). A nonidentity 3D matrix is applied before computing the key and testing visibility, but the result contains the original, untransformed points. With `backculling` enabled, only facets that pass `g:Isvisible` are kept; if none pass, the result is an empty list. A single facet is returned without culling. An empty input list gives no return value. Drawing in result order is a simple painter's algorithm and can misorder large or elongated facets.",
+      "evidence": [
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph3d.lua",
+          "startLine": 822,
+          "endLine": 832
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph3d.lua",
+          "startLine": 850,
+          "endLine": 873
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "doc/src/body-en/luadraw-doc3d-en-section-4-Faceted-Solids.tex",
+          "startLine": 750,
+          "endLine": 799
+        }
+      ]
+    }
+  ]
+}

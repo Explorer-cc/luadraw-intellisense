@@ -1,10 +1,12 @@
-import type {
-  ApiEntry,
-  Catalog,
-  Condition,
-  ModuleRecord,
-  OptionSet,
-  TypeRecord,
+import {
+  optionChoices,
+  type ApiEntry,
+  type Catalog,
+  type Condition,
+  type ModuleRecord,
+  type OptionReference,
+  type OptionSet,
+  type TypeRecord,
 } from "../../catalog/schema";
 
 const emptyEntries: readonly ApiEntry[] = Object.freeze([]);
@@ -86,6 +88,15 @@ export class CatalogIndex {
         (entry) => this.modules.get(entry.module)?.kind === "stdlib",
       );
       if (runtime) this.runtimeGlobals.set(name, runtime);
+    }
+  }
+
+  *optionTables(
+    reference: OptionReference,
+  ): IterableIterator<{ set: OptionSet; when: string | undefined }> {
+    for (const { id, when } of optionChoices(reference)) {
+      const set = this.optionSets.get(id);
+      if (set) yield { set, when };
     }
   }
 

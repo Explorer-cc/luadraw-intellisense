@@ -559,7 +559,8 @@
   {
     "id": "lua53:_G:function:load",
     "summary": "Loads a chunk from a string or a piece-returning function and returns it as a function.",
-    "description": "If the resulting function has upvalues, the first is set to env if given, or to the global environment; other upvalues are initialized with nil. All upvalues are fresh, not shared with any other function. A main chunk always has exactly one upvalue (_ENV); a binary chunk created from a dumped function can have an arbitrary number of upvalues.",
+    "description": "Compiles a chunk supplied as a string or by a reader function. Returns the compiled function, or `nil` and an error message.",
+    "includeDocumentation": ["lua53-load-mode-env"],
     "signatures": [
       {
         "id": "lua53:_G:function:load:1",
@@ -647,21 +648,13 @@
       }
     ],
     "examples": [],
-    "limitations": [
-      "Lua does not check the consistency of binary chunks; maliciously crafted binary chunks can crash the interpreter."
-    ],
+    "limitations": [],
     "evidence": [
       {
         "sourceId": "lua53-manual",
         "file": "lua53-manual.html",
         "startLine": 7371,
-        "endLine": 7434
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 275,
-        "endLine": 326
+        "endLine": 7390
       }
     ],
     "review": "verified"
@@ -669,7 +662,8 @@
   {
     "id": "lua53:_G:function:loadfile",
     "summary": "Loads a chunk from a file (or stdin) and returns it as a function, like load.",
-    "description": "Similar to load, but gets the chunk from file filename or from the standard input if no file name is given. See load for the semantics of mode, env, and upvalues.",
+    "description": "Reads and compiles the named file, or standard input if no filename is given. Like `load`, it returns the compiled function without running it, or `nil` and an error message on failure.",
+    "includeDocumentation": ["lua53-load-mode-env"],
     "signatures": [
       {
         "id": "lua53:_G:function:loadfile:1",
@@ -689,7 +683,7 @@
             "type": {
               "kind": "string"
             },
-            "description": "\"b\", \"t\", or \"bt\", as in load.",
+            "description": "Accepted chunk types: binary, text, or both.",
             "optional": true,
             "nil": true,
             "defaultText": "\"bt\""
@@ -739,21 +733,19 @@
       }
     ],
     "examples": [],
-    "limitations": [
-      "Binary chunks are not checked for consistency; maliciously crafted binary chunks can crash the interpreter."
-    ],
+    "limitations": [],
     "evidence": [
       {
         "sourceId": "lua53-manual",
         "file": "lua53-manual.html",
         "startLine": 7435,
-        "endLine": 7447
+        "endLine": 7442
       },
       {
         "sourceId": "lua53-manual",
         "file": "lua53-manual.html",
-        "startLine": 7371,
-        "endLine": 7434
+        "startLine": 7387,
+        "endLine": 7390
       }
     ],
     "review": "verified"
@@ -761,7 +753,8 @@
   {
     "id": "lua53:_G:function:next",
     "summary": "Allows a program to traverse all fields of a table, returning the next key–value pair.",
-    "description": "When called with nil as its second argument, next returns an initial index and its associated value. The order in which the indices are enumerated is not specified, even for numeric indices (use a numerical for to traverse in numerical order).",
+    "description": "Returns the next key and its value. With no index or a `nil` index, starts the traversal; returns `nil` after the last key or for an empty table.",
+    "includeDocumentation": ["lua53-next-traversal"],
     "signatures": [
       {
         "id": "lua53:_G:function:next:1",
@@ -805,15 +798,13 @@
       }
     ],
     "examples": [],
-    "limitations": [
-      "The behavior of next is undefined if, during the traversal, you assign any value to a non-existent field in the table; modifying existing fields (including clearing them) is allowed."
-    ],
+    "limitations": [],
     "evidence": [
       {
         "sourceId": "lua53-manual",
         "file": "lua53-manual.html",
         "startLine": 7448,
-        "endLine": 7485
+        "endLine": 7465
       }
     ],
     "review": "verified"
@@ -821,7 +812,8 @@
   {
     "id": "lua53:_G:function:pairs",
     "summary": "Iterator over all key–value pairs of a table (or a custom iterator via __pairs).",
-    "description": "The iteration order is unspecified. See next for the caveats of modifying the table during its traversal.",
+    "description": "If `t` has a `__pairs` metamethod, calls it with `t` and returns its first three results. Otherwise returns `next`, `t`, and `nil`, so a generic `for` traverses all key–value pairs using the rules below.",
+    "includeDocumentation": ["lua53-next-traversal"],
     "signatures": [
       {
         "id": "lua53:_G:function:pairs:1",
@@ -867,13 +859,7 @@
         "sourceId": "lua53-manual",
         "file": "lua53-manual.html",
         "startLine": 7486,
-        "endLine": 7513
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 7448,
-        "endLine": 7485
+        "endLine": 7508
       }
     ],
     "review": "verified"
@@ -1674,7 +1660,8 @@
   {
     "id": "lua53:coroutine:function:resume",
     "summary": "Starts or continues the execution of a coroutine, passing values in and getting results back.",
-    "description": "The first time you resume a coroutine it starts running its body; if the coroutine has yielded, resume restarts it and the val1, ... become the results of the yield. Unlike coroutine.wrap, errors are reported as return values instead of being propagated.",
+    "description": "Returns `true` followed by any yielded or returned values on success. On error it returns `false` and the error object, rather than raising the error as `coroutine.wrap` does.",
+    "includeDocumentation": ["lua53-coroutine-values"],
     "signatures": [
       {
         "id": "lua53:coroutine:function:resume:1",
@@ -1818,7 +1805,8 @@
   {
     "id": "lua53:coroutine:function:wrap",
     "summary": "Creates a coroutine and returns a function that resumes it on each call.",
-    "description": "Any arguments passed to the returned function behave as the extra arguments to resume. Errors inside the coroutine propagate (are raised) instead of being returned as false plus message; wrap pcall around the call to catch them.",
+    "description": "The returned function takes resume arguments and returns just the yielded or returned values, with no boolean status. On failure it raises the error instead of returning `false` and an error object.",
+    "includeDocumentation": ["lua53-coroutine-values"],
     "signatures": [
       {
         "id": "lua53:coroutine:function:wrap:1",
@@ -1839,16 +1827,14 @@
             "type": {
               "kind": "function"
             },
-            "description": "A function that resumes the coroutine each time it is called. It returns the same values returned by coroutine.resume, except the first boolean. In case of error, it propagates the error."
+            "description": "A function that takes resume arguments and either returns the coroutine's values or raises an error."
           }
         ],
         "preferred": true
       }
     ],
     "examples": [],
-    "limitations": [
-      "Errors are propagated (raised) rather than returned; unlike coroutine.resume there is no boolean status result."
-    ],
+    "limitations": [],
     "evidence": [
       {
         "sourceId": "lua53-manual",
@@ -2082,7 +2068,8 @@
   {
     "id": "lua53:debug:function:getinfo",
     "summary": "Returns a table with information about a function or the function running at a stack level.",
-    "description": "You should exert care when using the debug library: several of its functions violate basic assumptions about Lua code (e.g., that local variables cannot be accessed from outside) and therefore can compromise otherwise secure code; some functions may be slow. All functions that operate over a thread have an optional first argument for the thread, defaulting to the current thread.",
+    "description": "Inspects a function directly or by stack level. A numeric level beyond the call stack returns `nil`. Use the debug library with care: it can violate Lua's usual access rules, and some operations are slow.",
+    "includeDocumentation": ["lua53-debug-stack-levels"],
     "signatures": [
       {
         "id": "lua53:debug:function:getinfo:1",
@@ -2101,7 +2088,7 @@
                 }
               ]
             },
-            "description": "The function directly, or a number meaning the function running at that level of the call stack: level 0 is the current function (getinfo itself), level 1 is the function that called getinfo (except for tail calls, which do not count on the stack), and so on.",
+            "description": "A function, or a numeric level in the current call stack.",
             "optional": false,
             "nil": false
           },
@@ -2160,7 +2147,7 @@
                 }
               ]
             },
-            "description": "The function directly, or a number meaning the function running at that level of the call stack: level 0 is the current function (getinfo itself), level 1 is the function that called getinfo (except for tail calls, which do not count on the stack), and so on.",
+            "description": "A function, or a numeric level in the given thread's call stack.",
             "optional": false,
             "nil": false
           },
@@ -2217,7 +2204,11 @@
   {
     "id": "lua53:debug:function:getlocal",
     "summary": "Returns the name and value of a local variable (by index) of a function or stack level.",
-    "description": "You should exert care when using the debug library: several of its functions violate basic assumptions about Lua code (e.g., that local variables cannot be accessed from outside) and therefore can compromise otherwise secure code; some functions may be slow. All functions that operate over a thread have an optional first argument for the thread, defaulting to the current thread. This function accesses not only explicit local variables but also parameters, temporaries, etc. Variable names starting with '(' (open parenthesis) represent variables with no known names (internal variables such as loop control variables, and variables from chunks saved without debug information). When f is a function, getlocal returns only the name of function parameters.",
+    "description": "With a numeric stack level, returns the name and value of the selected local, which can be a parameter, local variable or temporary. With a function instead, returns only the name of the selected parameter, not its value.",
+    "includeDocumentation": [
+      "lua53-debug-stack-levels",
+      "lua53-debug-local-indices"
+    ],
     "signatures": [
       {
         "id": "lua53:debug:function:getlocal:1",
@@ -2236,7 +2227,7 @@
                 }
               ]
             },
-            "description": "Function, or stack level as in debug.getinfo.",
+            "description": "A function, or a numeric level in the current call stack.",
             "optional": false,
             "nil": false
           },
@@ -2245,7 +2236,7 @@
             "type": {
               "kind": "number"
             },
-            "description": "Index of the local variable: the first parameter or local variable has index 1, and so on, in declaration order, counting only variables active in the current scope of the function; negative indices refer to vararg arguments, -1 being the first vararg argument.",
+            "description": "Index of the parameter, local variable, or vararg, as described below.",
             "optional": false,
             "nil": false
           }
@@ -2263,7 +2254,7 @@
                 }
               ]
             },
-            "description": "The name and the value of the local variable with the given index, or nil if there is no variable with that index. Raises an error when called with a level out of range (you can call debug.getinfo to check whether the level is valid)."
+            "description": "The selected name, or nil if no entry has that index."
           },
           {
             "type": {
@@ -2300,7 +2291,7 @@
                 }
               ]
             },
-            "description": "Function, or stack level as in debug.getinfo.",
+            "description": "A function, or a numeric level in the given thread's call stack.",
             "optional": false,
             "nil": false
           },
@@ -2309,7 +2300,7 @@
             "type": {
               "kind": "number"
             },
-            "description": "Index of the local variable: the first parameter or local variable has index 1, and so on, in declaration order, counting only variables active in the current scope of the function; negative indices refer to vararg arguments, -1 being the first vararg argument.",
+            "description": "Index of the parameter, local variable, or vararg, as described below.",
             "optional": false,
             "nil": false
           }
@@ -2327,7 +2318,7 @@
                 }
               ]
             },
-            "description": "The name and the value of the local variable with the given index, or nil if there is no variable with that index. Raises an error when called with a level out of range (you can call debug.getinfo to check whether the level is valid)."
+            "description": "The selected name, or nil if no entry has that index."
           },
           {
             "type": {
@@ -2345,14 +2336,8 @@
       {
         "sourceId": "lua53-manual",
         "file": "lua53-manual.html",
-        "startLine": 10284,
-        "endLine": 10320
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 10181,
-        "endLine": 10206
+        "startLine": 10313,
+        "endLine": 10315
       }
     ],
     "review": "verified"
@@ -2703,7 +2688,11 @@
   {
     "id": "lua53:debug:function:setlocal",
     "summary": "Assigns a value to a local variable of a function at a stack level.",
-    "description": "Assigns a value to a local variable of a function at a stack level.",
+    "description": "Assigns a new value to a local variable at a stack level and returns the variable's name if the assignment succeeds.",
+    "includeDocumentation": [
+      "lua53-debug-stack-levels",
+      "lua53-debug-local-indices"
+    ],
     "signatures": [
       {
         "id": "lua53:debug:function:setlocal:1",
@@ -2714,7 +2703,7 @@
             "type": {
               "kind": "number"
             },
-            "description": "Stack level of the function whose local is set (as in debug.getinfo).",
+            "description": "Level of the function in the current call stack.",
             "optional": false,
             "nil": false
           },
@@ -2723,7 +2712,7 @@
             "type": {
               "kind": "number"
             },
-            "description": "Index of the local variable: the first parameter or local variable has index 1, and so on, in declaration order, counting only variables active in the current scope of the function; negative indices refer to vararg arguments, -1 being the first vararg argument.",
+            "description": "Index of the parameter, local variable, or vararg, as described below.",
             "optional": false,
             "nil": false
           },
@@ -2750,7 +2739,7 @@
                 }
               ]
             },
-            "description": "The name of the local variable, or nil if there is no local variable with the given index. Raises an error when called with a level out of range (you can call debug.getinfo to check whether the level is valid)."
+            "description": "The selected variable's name, or nil if no variable has that index."
           }
         ],
         "preferred": true
@@ -2773,7 +2762,7 @@
             "type": {
               "kind": "number"
             },
-            "description": "Stack level of the function whose local is set (as in debug.getinfo).",
+            "description": "Level of the function in the given thread's call stack.",
             "optional": false,
             "nil": false
           },
@@ -2782,7 +2771,7 @@
             "type": {
               "kind": "number"
             },
-            "description": "Index of the local variable: the first parameter or local variable has index 1, and so on, in declaration order, counting only variables active in the current scope of the function; negative indices refer to vararg arguments, -1 being the first vararg argument.",
+            "description": "Index of the parameter, local variable, or vararg, as described below.",
             "optional": false,
             "nil": false
           },
@@ -2809,7 +2798,7 @@
                 }
               ]
             },
-            "description": "The name of the local variable, or nil if there is no local variable with the given index. Raises an error when called with a level out of range (you can call debug.getinfo to check whether the level is valid)."
+            "description": "The selected variable's name, or nil if no variable has that index."
           }
         ],
         "preferred": false
@@ -2823,12 +2812,6 @@
         "file": "lua53-manual.html",
         "startLine": 10415,
         "endLine": 10435
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 10284,
-        "endLine": 10320
       }
     ],
     "review": "verified"
@@ -3230,7 +3213,11 @@
   {
     "id": "lua53:file:method:close",
     "summary": "Closes a file handle.",
-    "description": "Files are automatically closed when their handles are garbage collected, but that takes an unpredictable amount of time to happen, so close explicitly when possible. io.close([file]) is equivalent for the default output file or a given handle.",
+    "description": "Closes this handle. `io.close(file)` performs the same operation.",
+    "includeDocumentation": [
+      "lua53-file-close-results",
+      "lua53-process-status"
+    ],
     "signatures": [
       {
         "id": "lua53:file:method:close:1",
@@ -3241,7 +3228,7 @@
             "type": {
               "kind": "unknown"
             },
-            "description": "The results of the underlying close operation; when closing a handle created with io.popen, returns the same values returned by os.execute."
+            "description": "The close result (ordinary file) or process success status (io.popen handle)."
           },
           {
             "type": {
@@ -3255,7 +3242,7 @@
                 }
               ]
             },
-            "description": "Error message on failure, when returned."
+            "description": "Error message for an ordinary close failure, or process termination kind for an io.popen handle."
           },
           {
             "type": {
@@ -3269,7 +3256,7 @@
                 }
               ]
             },
-            "description": "System-dependent error code on failure, when returned."
+            "description": "System-dependent I/O error code, process exit status, or signal number, when returned."
           }
         ],
         "preferred": true
@@ -3296,7 +3283,8 @@
   {
     "id": "lua53:file:method:flush",
     "summary": "Saves any written data to file.",
-    "description": "Saves any written data to file.",
+    "description": "Saves any written data to the file.",
+    "includeDocumentation": ["lua53-file-flush-results"],
     "signatures": [
       {
         "id": "lua53:file:method:flush:1",
@@ -3315,7 +3303,7 @@
                 }
               ]
             },
-            "description": "A value different from nil on success; nil plus an error message and error code on failure."
+            "description": "Success result, or nil on failure."
           },
           {
             "type": {
@@ -3364,7 +3352,8 @@
   {
     "id": "lua53:file:method:lines",
     "summary": "Iterator over the file contents using the given read formats.",
-    "description": "In case of errors this function raises the error instead of returning an error code.",
+    "description": "Returns an iterator that reads from the current file position using the given formats. The iterator does not close the handle when the loop ends. I/O errors are raised instead of returned as error codes.",
+    "includeDocumentation": ["lua53-read-formats"],
     "signatures": [
       {
         "id": "lua53:file:method:lines:1",
@@ -3383,7 +3372,7 @@
                 }
               ]
             },
-            "description": "Read formats, as in file:read; \"l\" is used as the default when no format is given.",
+            "description": "Read formats for each iteration.",
             "optional": true,
             "nil": true,
             "variadic": true
@@ -3394,7 +3383,7 @@
             "type": {
               "kind": "function"
             },
-            "description": "An iterator function that, each time it is called, reads the file according to the given formats. Unlike io.lines, this function does not close the file when the loop ends."
+            "description": "An iterator function that reads the next values from the file."
           }
         ],
         "preferred": true
@@ -3423,7 +3412,8 @@
   {
     "id": "lua53:file:method:read",
     "summary": "Reads the file according to the given formats.",
-    "description": "The formats \"l\" and \"L\" should be used only for text files. For compatibility with previous versions, a starting '*' in option names (e.g. \"*l\") is accepted and ignored.",
+    "description": "Reads from this file using the supplied formats.",
+    "includeDocumentation": ["lua53-read-formats"],
     "signatures": [
       {
         "id": "lua53:file:method:read:1",
@@ -3442,7 +3432,7 @@
                 }
               ]
             },
-            "description": "Read formats: \"n\" (reads a numeral and returns it as a float or an integer, following the lexical conventions of Lua; the numeral may have leading spaces and a sign; the longest valid numeral prefix is read, and if it does not form a valid numeral it is discarded and nil returned), \"a\" (reads the whole file from the current position; on end of file returns the empty string), \"l\" (reads the next line skipping the end of line, returning nil on end of file; this is the default format), \"L\" (reads the next line keeping the end-of-line character if present, returning nil on end of file), or a number (reads a string with up to that many bytes, returning nil on end of file; zero reads nothing and returns an empty string, or nil on end of file).",
+            "description": "Formats to read, in order.",
             "optional": true,
             "nil": true,
             "variadic": true
@@ -3464,7 +3454,7 @@
                 }
               ]
             },
-            "description": "For each format, a string or a number with the characters read, or nil if it cannot read data with the specified format (in this latter case, the function does not read subsequent formats)."
+            "description": "The data read for each format, as a string or number, or nil when the format cannot read data."
           }
         ],
         "preferred": true
@@ -3478,12 +3468,6 @@
         "file": "lua53-manual.html",
         "startLine": 9750,
         "endLine": 9812
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 10781,
-        "endLine": 10842
       }
     ],
     "review": "verified"
@@ -3654,7 +3638,8 @@
   {
     "id": "lua53:file:method:write",
     "summary": "Writes the value of each argument to file.",
-    "description": "Writes the value of each argument to file.",
+    "description": "Writes each argument to this file.",
+    "includeDocumentation": ["lua53-write-values-results"],
     "signatures": [
       {
         "id": "lua53:file:method:write:1",
@@ -3673,7 +3658,7 @@
                 }
               ]
             },
-            "description": "Values to write; the arguments must be strings or numbers.",
+            "description": "String or numeric values to write.",
             "optional": true,
             "nil": true,
             "variadic": true
@@ -3693,7 +3678,7 @@
                 }
               ]
             },
-            "description": "The destination file handle on success, or nil and an error message on failure."
+            "description": "The destination file handle on success, or nil on failure."
           },
           {
             "type": {
@@ -3815,7 +3800,11 @@
   {
     "id": "lua53:io:function:close",
     "summary": "Closes a file; without an argument, closes the default output file.",
-    "description": "Equivalent to file:close(). Without a file, closes the default output file.",
+    "description": "Equivalent to `file:close()`. Without a file argument, closes the default output file.",
+    "includeDocumentation": [
+      "lua53-file-close-results",
+      "lua53-process-status"
+    ],
     "signatures": [
       {
         "id": "lua53:io:function:close:1",
@@ -3838,7 +3827,7 @@
             "type": {
               "kind": "unknown"
             },
-            "description": "The results of file:close(). When closing a handle created with io.popen, returns the same values returned by os.execute."
+            "description": "The close result (ordinary file) or process success status (io.popen handle)."
           },
           {
             "type": {
@@ -3852,7 +3841,7 @@
                 }
               ]
             },
-            "description": "Error message on failure, when returned."
+            "description": "Error message for an ordinary close failure, or process termination kind for an io.popen handle."
           },
           {
             "type": {
@@ -3866,7 +3855,7 @@
                 }
               ]
             },
-            "description": "System-dependent error code on failure, when returned."
+            "description": "System-dependent I/O error code, process exit status, or signal number, when returned."
           }
         ],
         "preferred": true
@@ -3893,7 +3882,8 @@
   {
     "id": "lua53:io:function:flush",
     "summary": "Flushes the default output file.",
-    "description": "Equivalent to io.output():flush(); saves any written data to the default output file.",
+    "description": "Equivalent to `io.output():flush()`: saves any written data to the default output file.",
+    "includeDocumentation": ["lua53-file-flush-results"],
     "signatures": [
       {
         "id": "lua53:io:function:flush:1",
@@ -3912,7 +3902,7 @@
                 }
               ]
             },
-            "description": "The results of io.output():flush()."
+            "description": "Success result, or nil on failure."
           },
           {
             "type": {
@@ -4019,7 +4009,8 @@
   {
     "id": "lua53:io:function:lines",
     "summary": "Iterator over the lines (or read formats) of a file or the default input.",
-    "description": "With no file name, iterates over the lines of the default input without closing it. With a file name, opens it in read mode and closes it at end of file. Errors are raised rather than returned as error codes.",
+    "description": "With a filename, opens the file in read mode and returns an iterator using the supplied formats. When that iterator detects end of file, it returns no values and closes the file. `io.lines()` with no arguments reads the default input line by line without closing it. I/O errors are raised instead of returned as error codes.",
+    "includeDocumentation": ["lua53-read-formats"],
     "signatures": [
       {
         "id": "lua53:io:function:lines:1",
@@ -4047,7 +4038,7 @@
                 }
               ]
             },
-            "description": "Read formats, as in file:read, used by the iterator over the opened file.",
+            "description": "Read formats for each iteration.",
             "optional": true,
             "nil": true,
             "variadic": true
@@ -4335,7 +4326,8 @@
   {
     "id": "lua53:io:function:read",
     "summary": "Reads from the default input file with the given formats.",
-    "description": "Equivalent to io.input():read(...).",
+    "description": "Reads from the default input file, equivalent to `io.input():read(...)`.",
+    "includeDocumentation": ["lua53-read-formats"],
     "signatures": [
       {
         "id": "lua53:io:function:read:1",
@@ -4354,7 +4346,7 @@
                 }
               ]
             },
-            "description": "Read formats, as in file:read; the default (when no format is given) reads the next line.",
+            "description": "Formats to read, in order.",
             "optional": true,
             "nil": true,
             "variadic": true
@@ -4376,7 +4368,7 @@
                 }
               ]
             },
-            "description": "For each format, a string or a number with the data read, or nil if it cannot read data with the specified format; see file:read for the exact format semantics."
+            "description": "The data read for each format, as a string or number, or nil when the format cannot read data."
           }
         ],
         "preferred": true
@@ -4390,12 +4382,6 @@
         "file": "lua53-manual.html",
         "startLine": 9647,
         "endLine": 9656
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 9750,
-        "endLine": 9812
       }
     ],
     "review": "verified"
@@ -4522,7 +4508,8 @@
   {
     "id": "lua53:io:function:write",
     "summary": "Writes values to the default output file.",
-    "description": "Equivalent to io.output():write(...).",
+    "description": "Writes each argument to the default output file, equivalent to `io.output():write(...)`.",
+    "includeDocumentation": ["lua53-write-values-results"],
     "signatures": [
       {
         "id": "lua53:io:function:write:1",
@@ -4541,7 +4528,7 @@
                 }
               ]
             },
-            "description": "Values to write; see file:write.",
+            "description": "String or numeric values to write.",
             "optional": true,
             "nil": true,
             "variadic": true
@@ -4561,7 +4548,7 @@
                 }
               ]
             },
-            "description": "The destination file handle on success, or nil and an error message on failure."
+            "description": "The default output file handle on success, or nil on failure."
           },
           {
             "type": {
@@ -5804,7 +5791,7 @@
   {
     "id": "lua53:os:function:date",
     "summary": "Returns a date/time string or table, formatted from the current time or a given time.",
-    "description": "Returns a date/time string or table, formatted from the current time or a given time.",
+    "description": "Formats `time` as returned by `os.time`, or the current time if omitted. The default format is `%c`. Formatting uses local time unless the format begins with `!`, which selects UTC.\n\nAfter the optional `!`, `*t` returns a table with `year`, `month` (1–12), `day` (1–31), `hour` (0–23), `min` (0–59), `sec` (0–61), `wday` (1–7, Sunday is 1), `yday` (1–366), and `isdst` (a boolean, absent if daylight saving information is unavailable).\n\n### String format\n\nOther formats follow ISO C `strftime` rules: literal text is copied and `%` directives format parts of the date and time. The core directives include `%Y`/`%y` (year), `%m`/`%d` (month/day), `%H`/`%I`/`%M`/`%S` (time), `%j` (day of year), `%w` (weekday, Sunday is 0), `%U`/`%W` (week number with Sunday/Monday as the first day), `%a`/`%A` and `%b`/`%B` (weekday and month names), `%p` (AM/PM), `%c`/`%x`/`%X` (locale date/time, date, and time), `%Z` (timezone name or abbreviation, if available), and `%%` (literal percent). The text produced by locale-sensitive directives depends on the host and locale. Do not assume a directive or modifier offered by a particular C runtime or platform is accepted on every Lua build.",
     "signatures": [
       {
         "id": "lua53:os:function:date:1",
@@ -5815,7 +5802,7 @@
             "type": {
               "kind": "string"
             },
-            "description": "Format string; if it starts with \"!\", the date is formatted in Coordinated Universal Time. After this optional character, \"*t\" selects a table result; any other format string returns the date formatted according to the same rules as the ISO C function strftime.",
+            "description": "Date format: an optional UTC prefix followed by the table selector or a date/time format.",
             "optional": true,
             "nil": true,
             "defaultText": "\"%c\""
@@ -5844,7 +5831,7 @@
                 }
               ]
             },
-            "description": "With format \"*t\" (optionally after \"!\"): a table with fields year, month (1–12), day (1–31), hour (0–23), min (0–59), sec (0–61), wday (weekday, 1–7, Sunday is 1), yday (day of the year, 1–366), and isdst (daylight saving flag, a boolean, absent when the information is not available). Otherwise: the date as a string. Called without arguments, returns a reasonable date and time representation depending on the host system and locale (equivalent to os.date(\"%c\"))."
+            "description": "A date/time table for *t, or a formatted string otherwise."
           }
         ],
         "preferred": true
@@ -5918,7 +5905,8 @@
   {
     "id": "lua53:os:function:execute",
     "summary": "Passes a command to the operating system shell and returns its termination status.",
-    "description": "This function is equivalent to the ISO C function system.",
+    "description": "Runs a command through the operating system shell, as with ISO C `system`. When called without a command, returns a boolean indicating whether a shell is available.",
+    "includeDocumentation": ["lua53-process-status"],
     "signatures": [
       {
         "id": "lua53:os:function:execute:1",
@@ -5947,7 +5935,7 @@
                 }
               ]
             },
-            "description": "Without a command: a boolean that is true if a shell is available. With a command: true if the command terminated successfully, or nil otherwise, followed by a string plus a number: \"exit\" (the command terminated normally; the number is its exit status) or \"signal\" (the command was terminated by a signal; the number is the signal)."
+            "description": "Command success status, or a shell-availability boolean when no command is given."
           },
           {
             "type": {
@@ -5961,7 +5949,7 @@
                 }
               ]
             },
-            "description": "Termination kind: \"exit\" or \"signal\"; absent when just testing for a shell."
+            "description": "Process termination kind, absent when just testing for a shell."
           },
           {
             "type": {
@@ -6716,7 +6704,8 @@
   {
     "id": "lua53:string:function:byte",
     "summary": "Returns the internal numeric codes of characters s[i..j] of a string.",
-    "description": "String indices are 1-based; negative indices count from the end of the string (last character at -1). As with all string functions, this function can also be called in method form (e.g. s:byte(i)) because the string metatable indexes the string table. The string library assumes one-byte character encodings.",
+    "description": "Returns one numeric code for each byte in the inclusive range `i..j`, or no values for an empty range. `i` defaults to `1`; `j` defaults to `i`. These codes are not necessarily portable across platforms. This function can also be called as `s:byte(i, j)`.",
+    "includeDocumentation": ["lua53-string-range"],
     "signatures": [
       {
         "id": "lua53:string:function:byte:1",
@@ -6736,7 +6725,7 @@
             "type": {
               "kind": "number"
             },
-            "description": "Position of the first character; corrected following the same rules as string.sub.",
+            "description": "Position of the first byte.",
             "optional": true,
             "nil": true,
             "defaultText": "1"
@@ -6772,9 +6761,7 @@
       }
     ],
     "examples": [],
-    "limitations": [
-      "Numeric codes are not necessarily portable across platforms."
-    ],
+    "limitations": [],
     "evidence": [
       {
         "sourceId": "lua53-manual",
@@ -6892,7 +6879,8 @@
   {
     "id": "lua53:string:function:find",
     "summary": "Finds the first match of a pattern in a string; returns start and end indices plus captures.",
-    "description": "String indices are 1-based; negative indices count from the end of the string (last character at -1). As with all string functions, this function can also be called in method form (e.g. s:byte(i)) because the string metatable indexes the string table. The string library assumes one-byte character encodings.",
+    "description": "Searches for the first match in `s`, starting at byte position `init` (default `1`; negative positions count back from the end). A match returns the inclusive start and end indices followed by any captures; no match returns `nil`. To search for a literal substring instead, supply `init` and set `plain` to true; in that mode no character in `pattern` is special.",
+    "includeDocumentation": ["lua53-patterns"],
     "signatures": [
       {
         "id": "lua53:string:function:find:1",
@@ -6985,12 +6973,6 @@
         "file": "lua53-manual.html",
         "startLine": 8269,
         "endLine": 8297
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 8602,
-        "endLine": 8813
       }
     ],
     "review": "verified"
@@ -6998,7 +6980,7 @@
   {
     "id": "lua53:string:function:format",
     "summary": "Returns a formatted version of its arguments, following ISO C sprintf rules.",
-    "description": "Supports the sprintf-style numeric formats and %s. The %q option writes strings, booleans, nil and numbers as Lua literals. With a modifier, %s requires a string without embedded zeros. Check the format documentation for supported conversion and modifier combinations.",
+    "description": "The format string follows ISO C `sprintf` rules, with Lua-specific restrictions. Literal text is copied, `%%` writes a literal percent, and each other conversion formats the next argument. For conversions that allow them, the syntax permits flags (such as `-`, `+`, space, `#`, or `0`), a numeric field width, and a precision introduced by `.`. Lua does not support `*`, `h`, `L`, `l`, `%n`, or `%p`.\n\n- `%c`, `%d`, `%i`, `%o`, `%u`, `%x`, and `%X` take integers: a character code, decimal, octal, unsigned decimal, or hexadecimal, as appropriate.\n- `%e`/`%E`, `%f`, `%g`/`%G`, and `%a`/`%A` take numbers: scientific, fixed-point, general, or hexadecimal floating-point notation, respectively. On C89 builds, `%a` and `%A` do not accept modifiers.\n- `%s` takes a string or converts its argument using `tostring` rules. When a modifier is present, the string should not contain embedded zeros.\n- `%q` is Lua's additional conversion. For a string it produces a double-quoted Lua literal, escaping characters as needed so Lua can read it back.\n\nDo not assume extensions provided by a particular C runtime are accepted by Lua.",
     "signatures": [
       {
         "id": "lua53:string:function:format:1",
@@ -7052,7 +7034,8 @@
   {
     "id": "lua53:string:function:gmatch",
     "summary": "Returns an iterator over all matches of a pattern in a string.",
-    "description": "String indices are 1-based; negative indices count from the end of the string (last character at -1). As with all string functions, this function can also be called in method form (e.g. s:byte(i)) because the string metatable indexes the string table. The string library assumes one-byte character encodings. For this function, a caret '^' at the start of a pattern does not work as an anchor, as this would prevent the iteration.",
+    "description": "Each call to the iterator returns the captures from the next match, or the whole match when there are no captures.",
+    "includeDocumentation": ["lua53-patterns"],
     "signatures": [
       {
         "id": "lua53:string:function:gmatch:1",
@@ -7098,12 +7081,6 @@
         "file": "lua53-manual.html",
         "startLine": 8350,
         "endLine": 8388
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 8602,
-        "endLine": 8813
       }
     ],
     "review": "verified"
@@ -7111,7 +7088,8 @@
   {
     "id": "lua53:string:function:gsub",
     "summary": "Global substitution: replaces pattern matches in a string, returning the new string and match count.",
-    "description": "If the pattern specifies no captures, it behaves as if the whole pattern was inside a capture. If the value returned by the table query or the function call is a string or a number, it is used as the replacement string; if it is false or nil, there is no replacement (the original match is kept). The name gsub comes from Global SUBstitution.",
+    "description": "Returns a copy of `s` with all matches (or the first `n`) replaced, plus the number of matches processed, including those left unchanged. A replacement string uses `%1` through `%9` for captures, `%0` for the whole match, and `%%` for a literal percent. A replacement table is indexed by the first capture; a replacement function is called with the captures in order. If there are no captures, the whole match acts as the first capture. A string or number returned by a table lookup or function call is used as replacement text; `false` or `nil` keeps the original match.",
+    "includeDocumentation": ["lua53-patterns"],
     "signatures": [
       {
         "id": "lua53:string:function:gsub:1",
@@ -7151,7 +7129,7 @@
                 }
               ]
             },
-            "description": "Replacement: a string (where %d stands for the d-th captured substring, %0 for the whole match, and %% for a single \"%\"), a table (queried for every match using the first capture as the key), or a function (called every time a match occurs with all captured substrings as arguments).",
+            "description": "Replacement string, lookup table, or function.",
             "optional": false,
             "nil": false
           },
@@ -7193,12 +7171,6 @@
         "file": "lua53-manual.html",
         "startLine": 8389,
         "endLine": 8464
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 8602,
-        "endLine": 8813
       }
     ],
     "review": "verified"
@@ -7292,7 +7264,8 @@
   {
     "id": "lua53:string:function:match",
     "summary": "Looks for the first match of a pattern in a string and returns its captures.",
-    "description": "Looks for the first match of a pattern in a string and returns its captures.",
+    "description": "Searches from byte position `init` (default `1`; negative positions count back from the end). Returns the captures from the first match, or the whole match when there are no captures. Returns `nil` if there is no match.",
+    "includeDocumentation": ["lua53-patterns"],
     "signatures": [
       {
         "id": "lua53:string:function:match:1",
@@ -7346,12 +7319,6 @@
         "file": "lua53-manual.html",
         "startLine": 8485,
         "endLine": 8500
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 8602,
-        "endLine": 8813
       }
     ],
     "review": "verified"
@@ -7359,7 +7326,8 @@
   {
     "id": "lua53:string:function:pack",
     "summary": "Packs values into a binary string according to a format string.",
-    "description": "Integral options check overflows: string.pack checks whether the given value fits in the given size. For options \"!n\", \"sn\", \"in\", and \"In\", n can be any integer between 1 and 16. Alignment pads each option until its data starts at an offset that is a multiple of the minimum between the option size and the maximum alignment (a power of 2); options c and z are not aligned, and s follows the alignment of its starting integer.",
+    "description": "Serializes the supplied values into a binary string according to `fmt`.",
+    "includeDocumentation": ["lua53-pack-formats"],
     "signatures": [
       {
         "id": "lua53:string:function:pack:1",
@@ -7370,7 +7338,7 @@
             "type": {
               "kind": "string"
             },
-            "description": "Format string: a sequence of conversion options such as \"<\"/\">\"/\"=\" (endianness), \"![n]\" (max alignment), b/B/h/H/l/L/j/J/T/i[n]/I[n] (integers), f/d/n (floats), cn/z/s[n] (strings), x/Xop (padding/alignment), and spaces (ignored). Each non-configuration option consumes one value. Formats start as if prefixed by \"!1=\" (no alignment, native endianness); padding is zero-filled.",
+            "description": "Binary format string defining the serialized layout.",
             "optional": false,
             "nil": false
           },
@@ -7379,7 +7347,7 @@
             "type": {
               "kind": "unknown"
             },
-            "description": "One value for each conversion option in fmt, in order.",
+            "description": "One value per format option that stores data, in order.",
             "optional": true,
             "nil": true,
             "variadic": true
@@ -7404,12 +7372,6 @@
         "file": "lua53-manual.html",
         "startLine": 8501,
         "endLine": 8512
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 8814,
-        "endLine": 8902
       }
     ],
     "review": "verified"
@@ -7417,7 +7379,8 @@
   {
     "id": "lua53:string:function:packsize",
     "summary": "Returns the size of the binary string that string.pack would produce with the given format.",
-    "description": "Returns the size of the binary string that string.pack would produce with the given format.",
+    "description": "Returns the total size in bytes of the binary string `string.pack` would produce, including padding. The format must be fixed-size; it cannot use the variable-length `s[n]` or `z` string options.",
+    "includeDocumentation": ["lua53-pack-formats"],
     "signatures": [
       {
         "id": "lua53:string:function:packsize:1",
@@ -7428,7 +7391,7 @@
             "type": {
               "kind": "string"
             },
-            "description": "Format string, as accepted by string.pack.",
+            "description": "Fixed-size binary format string.",
             "optional": false,
             "nil": false
           }
@@ -7445,21 +7408,13 @@
       }
     ],
     "examples": [],
-    "limitations": [
-      "The format string cannot have the variable-length options \"s\" or \"z\" (their size is data-dependent)."
-    ],
+    "limitations": [],
     "evidence": [
       {
         "sourceId": "lua53-manual",
         "file": "lua53-manual.html",
         "startLine": 8513,
         "endLine": 8525
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 8814,
-        "endLine": 8902
       }
     ],
     "review": "verified"
@@ -7572,7 +7527,8 @@
   {
     "id": "lua53:string:function:sub",
     "summary": "Returns the substring of s from position i to j, with negative-index correction.",
-    "description": "Returns the substring of s from position i to j, with negative-index correction.",
+    "description": "Returns the substring in the inclusive range `i..j`, or the empty string if the corrected range is empty. `j` defaults to `-1` (the last byte).",
+    "includeDocumentation": ["lua53-string-range"],
     "signatures": [
       {
         "id": "lua53:string:function:sub:1",
@@ -7592,7 +7548,7 @@
             "type": {
               "kind": "number"
             },
-            "description": "Start position; can be negative (counts from the end). After translating negative indices, values less than 1 are corrected to 1.",
+            "description": "Position of the first byte.",
             "optional": false,
             "nil": false
           },
@@ -7601,7 +7557,7 @@
             "type": {
               "kind": "number"
             },
-            "description": "End position; can be negative. Values greater than the string length are corrected to the length.",
+            "description": "Position of the last byte.",
             "optional": true,
             "nil": true,
             "defaultText": "-1"
@@ -7633,7 +7589,8 @@
   {
     "id": "lua53:string:function:unpack",
     "summary": "Reads values from a binary string according to a format string.",
-    "description": "Integral options check overflows: string.unpack checks whether the read value fits in a Lua integer.",
+    "description": "Reads the values described by `fmt` from the binary string `s`, beginning at byte position `pos` (default `1`). After the decoded values, it returns the index of the first unread byte.",
+    "includeDocumentation": ["lua53-pack-formats"],
     "signatures": [
       {
         "id": "lua53:string:function:unpack:1",
@@ -7644,7 +7601,7 @@
             "type": {
               "kind": "string"
             },
-            "description": "Format string, as accepted by string.pack; each non-configuration option produces one result.",
+            "description": "Binary format string defining the serialized layout.",
             "optional": false,
             "nil": false
           },
@@ -7687,12 +7644,6 @@
         "file": "lua53-manual.html",
         "startLine": 8577,
         "endLine": 8591
-      },
-      {
-        "sourceId": "lua53-manual",
-        "file": "lua53-manual.html",
-        "startLine": 8814,
-        "endLine": 8902
       }
     ],
     "review": "verified"

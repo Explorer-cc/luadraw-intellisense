@@ -707,12 +707,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded; when fill is enabled, the table is used on both the filled shape and the outline."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -901,12 +915,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded; when fill is enabled, the table is used on both the filled sector and the arc."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -1189,12 +1217,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -1287,12 +1329,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string placed in the interior slot: a non-boolean is shifted here and interior defaults to nil (interior bisector).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. Pass it in the `interior` slot to draw the interior bisector.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -1327,7 +1383,7 @@
       ],
       "examples": [],
       "limitations": [
-        "When supplying a scale in the shorthand form, give the drawing-options string explicitly (use an empty string for no local changes)."
+        "Without the decorations extension, pass the options string explicitly when supplying a scale in the shorthand form (use an empty string for no local styling)."
       ],
       "evidence": [
         {
@@ -1462,12 +1518,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -1534,12 +1604,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -1624,12 +1708,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -1640,7 +1738,7 @@
         "g:Dcircle(0, 3, \"Crimson\")      -- centre 0, radius 3\ng:Dcircle(A, B, C)             -- circle through points A, B, C\ng:Dcircle({0, 2, Z(0,2)}, \"blue\") -- table form, circle through 0, 2 and i*2"
       ],
       "limitations": [
-        "For a center and radius, give the options string directly in the third argument; passing nil third and an options string fourth drops the string."
+        "For a center and radius, pass the drawing options directly in the third argument. An explicit nil third argument discards any options in the fourth argument."
       ],
       "evidence": [
         {
@@ -2244,12 +2342,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -2458,12 +2570,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -2557,12 +2683,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string placed in the inclin slot: detected as a string and shifted; inclin defaults to 0.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. Pass it in the `inclin` slot to use the default inclination of 0.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -2571,7 +2711,7 @@
       ],
       "examples": [],
       "limitations": [
-        "When omitting inclination, put the options string in its place. An explicit nil inclination discards a following options string."
+        "When omitting inclination, put the drawing options in its place. An explicit nil inclination discards any options in the following argument."
       ],
       "evidence": [
         {
@@ -2636,12 +2776,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and the transformed ray origin is outside the viewport. An explicit positional `scale` overrides the table’s `scale`."
+                },
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and the transformed ray origin is inside or on the viewport. Pass a numeric positional `scale` (such as `1`) to forward the table; its `scale` field takes precedence."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -2716,12 +2874,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and the transformed ray origin is outside the viewport. An explicit positional `scale` overrides the table’s `scale`."
+                },
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and the transformed ray origin is inside or on the viewport. Pass a numeric positional `scale` (such as `1`) to forward the table; its `scale` field takes precedence."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -2757,7 +2933,7 @@
       "examples": [],
       "limitations": [
         "When the ray starts outside the active viewport, the implementation draws the corresponding full clipped line.",
-        "When supplying a scale in the shorthand form, give the drawing-options string explicitly (use an empty string for no local changes)."
+        "Without the decorations extension, pass the options string explicitly when supplying a scale in the shorthand form (use an empty string for no local styling)."
       ],
       "evidence": [
         {
@@ -3290,12 +3466,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -3370,12 +3560,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -3411,7 +3615,7 @@
       "examples": [],
       "limitations": [
         "When both stroke and fill are disabled, the implementation can try to concatenate a missing TikZ command.",
-        "When supplying a scale in the shorthand form, give the drawing-options string explicitly (use an empty string for no local changes)."
+        "Without the decorations extension, pass the options string explicitly when supplying a scale in the shorthand form (use an empty string for no local styling)."
       ],
       "evidence": [
         {
@@ -3503,12 +3707,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -3782,12 +4000,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -3900,12 +4132,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -3977,12 +4223,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -4057,12 +4317,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -4097,7 +4371,7 @@
       ],
       "examples": [],
       "limitations": [
-        "When supplying a scale in the shorthand form, give the drawing-options string explicitly (use an empty string for no local changes)."
+        "Without the decorations extension, pass the options string explicitly when supplying a scale in the shorthand form (use an empty string for no local styling)."
       ],
       "evidence": [
         {
@@ -4189,7 +4463,7 @@
                   }
                 ]
               },
-              "description": "nil (default) draws the whole line; a number draws a segment of that length centered on the contact point (a non-number value in this slot is shifted into draw_options).",
+              "description": "Use nil for the whole line, a number for a centered segment, or a pair for the lengths on the two sides of the contact point. Only a string in this slot is shifted into `draw_options`.",
               "optional": true,
               "nil": true,
               "defaultText": "nil"
@@ -4197,12 +4471,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and `length` is `nil`."
+                },
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and a segment `length` is supplied. The table’s `scale` overrides the positional scale of `1` passed to `Dseg`."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -4235,7 +4527,7 @@
               "type": {
                 "kind": "string"
               },
-              "description": "TikZ options string placed in the length slot: detected as a non-number and shifted; length becomes nil so the whole line is drawn.",
+              "description": "TikZ options string in the `length` slot. Only a string is shifted into `draw_options` here; to pass an options table for the whole line, use `nil, options` instead.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -4349,7 +4641,7 @@
                   }
                 ]
               },
-              "description": "nil (default) draws the whole line; a number draws a segment of that length centered on the contact point (a non-number value in this slot is shifted into draw_options).",
+              "description": "Use nil for the whole line, a number for a centered segment, or a pair for the lengths on the two sides of the contact point. Only a string in this slot is shifted into `draw_options`.",
               "optional": true,
               "nil": true,
               "defaultText": "nil"
@@ -4357,12 +4649,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and `length` is `nil`."
+                },
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and a segment `length` is supplied. The table’s `scale` overrides the positional scale of `1` passed to `Dseg`."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -4395,7 +4705,7 @@
               "type": {
                 "kind": "string"
               },
-              "description": "TikZ options string placed in the length slot: detected as a non-number and shifted; length becomes nil so the whole line is drawn.",
+              "description": "TikZ options string in the `length` slot. Only a string is shifted into `draw_options` here; to pass an options table for the whole line, use `nil, options` instead.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -4527,7 +4837,7 @@
                   }
                 ]
               },
-              "description": "nil (default) draws the whole line; a number draws a segment of that length centered on the contact point (a non-number value in this slot is shifted into draw_options).",
+              "description": "Use nil for the whole line, a number for a centered segment, or a pair for the lengths on the two sides of the contact point. Only a string in this slot is shifted into `draw_options`.",
               "optional": true,
               "nil": true,
               "defaultText": "nil"
@@ -4535,12 +4845,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and `length` is `nil`."
+                },
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and a segment `length` is supplied. The table’s `scale` overrides the positional scale of `1` passed to `Dseg`."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -4582,7 +4910,7 @@
               "type": {
                 "kind": "string"
               },
-              "description": "TikZ options string placed in the length slot: detected as a non-number and shifted; length becomes nil so the whole line is drawn.",
+              "description": "TikZ options string in the `length` slot. Only a string is shifted into `draw_options` here; to pass an options table for the whole line, use `nil, options` instead.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -4994,12 +5322,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -5034,7 +5376,7 @@
       ],
       "examples": [],
       "limitations": [
-        "When supplying a scale in the shorthand form, give the drawing-options string explicitly (use an empty string for no local changes)."
+        "Without the decorations extension, pass the options string explicitly when supplying a scale in the shorthand form (use an empty string for no local styling)."
       ],
       "evidence": [
         {
@@ -5194,12 +5536,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -5259,12 +5615,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -5368,7 +5738,8 @@
     {
       "id": "luadraw_graph:graph:method:Dpath",
       "summary": "Draws a path: a mixed table of complex points and string instructions describing moveto/lineto/Bézier/spline/circle/arc/ellipse/rounded-line pieces.",
-      "description": "Piece syntax with \"last\" = last point of the previous piece: z1,\"m\" starts a new component; z1..zn,\"l\" draws the polyline {last,z1..zn}; c1,c2,z2,\"b\" draws the cubic Bézier {last,c1,c2,z2}; z1..zn,\"s\" the natural cubic spline through {last,z1..zn}; z1,\"c\" the circle of centre z1 through last, or z1,z2,\"c\" the circle through last,z1,z2; z1,z2,r,sens,\"ca\" the circular arc of centre z1, radius r (user units), from last to z2, counterclockwise when sens=1; z1,z2,rx,ry,sens,inclin,\"ea\" an elliptic arc (inclin in degrees, optional, default 0); z1,rx,ry,inclin,\"e\" the ellipse of centre z1 through last (a connecting segment is drawn when last is not on the ellipse); z1..zn,r,\"la\" the polyline with corners replaced by arcs of radius r; the same with \"cla\" closes it; \"cl\" closes the current component. Points pass through the current matrix (identity excepted); arcs, circles, ellipses and splines are converted to Bézier curves. When the path needs clipping and the graph has a bbox, a \\clip scope wraps the command automatically. With clip=true the command becomes \\clip and no draw_options are emitted.",
+      "description": "Applies the current 2D matrix to path coordinates and emits arcs, circles, ellipses and splines as Bézier curves. If the path needs clipping and the graph has a bounding box, it automatically wraps the drawing in a viewport clipping scope. With positional clip=true, it instead emits a \\clip command without draw_options.",
+      "includeDocumentation": ["luadraw.path-commands"],
       "signatures": [
         {
           "id": "luadraw_graph:graph:method:Dpath/form-1",
@@ -5399,26 +5770,40 @@
                   ]
                 }
               },
-              "description": "Sequence of real or complex data and path commands, such as m, l, b and cl.",
+              "description": "Sequence of complex or real points, real numeric operands, and command strings.",
               "optional": false,
               "nil": false
             },
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             },
             {
               "name": "clip",
               "type": {
                 "kind": "boolean"
               },
-              "description": "Emit a TikZ clipping command instead of drawing; local drawing options are then ignored.",
+              "description": "Emit a TikZ clipping command instead of drawing. Local TikZ styling is ignored, but the decorations extension can still draw a label from the options table.",
               "optional": true,
               "nil": true,
               "defaultText": "false"
@@ -5431,9 +5816,7 @@
       "examples": [
         "local L = { Z(-3,2),\"m\", -3,-2,\"l\", 0,2,2,-1,\"ca\", 3,Z(3,3), 0.5,\"la\", 1,Z(-1,5),Z(-3,2),\"b\" }\ng:Dpath(L, \"line width=0.8pt, blue\")"
       ],
-      "limitations": [
-        "An unknown command string is not dispatched safely. Use the documented path commands only."
-      ],
+      "limitations": [],
       "evidence": [
         {
           "sourceId": "luadraw-3.8",
@@ -5699,12 +6082,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "scale",
@@ -5739,7 +6136,7 @@
       ],
       "examples": [],
       "limitations": [
-        "When supplying a scale in the shorthand form, give the drawing-options string explicitly (use an empty string for no local changes)."
+        "Without the decorations extension, pass the options string explicitly when supplying a scale in the shorthand form (use an empty string for no local styling)."
       ],
       "evidence": [
         {
@@ -5793,12 +6190,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. With a table, use its `clip` field instead of the separate 2D clipping argument.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -6038,12 +6449,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ drawing options for this call.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. With a table, use its `clip` field instead of the separate 2D clipping argument.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -6165,12 +6590,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ drawing options for this call.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. With a table, use its `clip` field instead of the separate 2D clipping argument.",
               "optional": false,
               "nil": false,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -6528,12 +6967,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -6600,12 +7053,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -6742,12 +7209,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -6901,12 +7382,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and the positional `scale` is a number. The table’s `scale` overrides the positional scale."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -6954,11 +7449,25 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": false,
-              "nil": false
+              "nil": false,
+              "optionSet": [
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded. The table’s `scale` overrides the fallback scale of `1`."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -7059,12 +7568,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -7161,12 +7684,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -7295,12 +7832,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -7349,12 +7900,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string placed in the sens slot: detected as a string and shifted; sens defaults to 1.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. Pass it in the `sens` slot to use the default orientation.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -7531,7 +8096,7 @@
                   }
                 ]
               },
-              "description": "nil (default) draws the whole line; a number draws a segment of that length centered on the contact point (a non-number value in this slot is shifted into draw_options).",
+              "description": "Use nil for the whole line, a number for a centered segment, or a pair for the lengths on the two sides of the contact point. Only a string in this slot is shifted into `draw_options`.",
               "optional": true,
               "nil": true,
               "defaultText": "nil"
@@ -7539,12 +8104,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and `length` is `nil`."
+                },
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and a segment `length` is supplied. The table’s `scale` overrides the positional scale of `1` passed to `Dseg`."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -7577,7 +8160,7 @@
               "type": {
                 "kind": "string"
               },
-              "description": "TikZ options string placed in the length slot: detected as a non-number and shifted; length becomes nil so the whole line is drawn.",
+              "description": "TikZ options string in the `length` slot. Only a string is shifted into `draw_options` here; to pass an options table for the whole line, use `nil, options` instead.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -7691,7 +8274,7 @@
                   }
                 ]
               },
-              "description": "nil (default) draws the whole line; a number draws a segment of that length centered on the contact point (a non-number value in this slot is shifted into draw_options).",
+              "description": "Use nil for the whole line, a number for a centered segment, or a pair for the lengths on the two sides of the contact point. Only a string in this slot is shifted into `draw_options`.",
               "optional": true,
               "nil": true,
               "defaultText": "nil"
@@ -7699,12 +8282,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and `length` is `nil`."
+                },
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and a segment `length` is supplied. The table’s `scale` overrides the positional scale of `1` passed to `Dseg`."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -7737,7 +8338,7 @@
               "type": {
                 "kind": "string"
               },
-              "description": "TikZ options string placed in the length slot: detected as a non-number and shifted; length becomes nil so the whole line is drawn.",
+              "description": "TikZ options string in the `length` slot. Only a string is shifted into `draw_options` here; to pass an options table for the whole line, use `nil, options` instead.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -7869,7 +8470,7 @@
                   }
                 ]
               },
-              "description": "nil (default) draws the whole line; a number draws a segment of that length centered on the contact point (a non-number value in this slot is shifted into draw_options).",
+              "description": "Use nil for the whole line, a number for a centered segment, or a pair for the lengths on the two sides of the contact point. Only a string in this slot is shifted into `draw_options`.",
               "optional": true,
               "nil": true,
               "defaultText": "nil"
@@ -7877,12 +8478,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and `length` is `nil`."
+                },
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and a segment `length` is supplied. The table’s `scale` overrides the positional scale of `1` passed to `Dseg`."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -7924,7 +8543,7 @@
               "type": {
                 "kind": "string"
               },
-              "description": "TikZ options string placed in the length slot: detected as a non-number and shifted; length becomes nil so the whole line is drawn.",
+              "description": "TikZ options string in the `length` slot. Only a string is shifted into `draw_options` here; to pass an options table for the whole line, use `nil, options` instead.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -8084,12 +8703,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "out",
@@ -8183,12 +8816,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string placed in the dp slot: a non-function is shifted and dp becomes nil (numerical derivative).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. Pass it in the `dp` slot to use a numerical derivative.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded. An explicit positional `scale` overrides the table’s `scale`."
+                }
+              ]
             },
             {
               "name": "out",
@@ -8424,12 +9071,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string (empty by default).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -8505,12 +9166,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ options applied only to this drawing instruction. Use an empty string, not nil, before scale in this shortened form.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded and `showpath = true`."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -10446,7 +11121,13 @@
             }
           ],
           "defaultText": "\"\"",
-          "insertDefault": ""
+          "insertDefault": "",
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded. Use the nested `clip` field instead of the outer `clip` field."
+            }
+          ]
         },
         {
           "name": "clip",
@@ -10721,7 +11402,13 @@
             }
           ],
           "defaultText": "\"\"",
-          "insertDefault": ""
+          "insertDefault": "",
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded. Use the nested `clip` field instead of the outer `clip` field."
+            }
+          ]
         },
         {
           "name": "clip",
@@ -10905,9 +11592,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "TikZ options passed to the line drawing method.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "insertDefault": "",
@@ -10923,6 +11618,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 274,
               "endLine": 304
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dline",
+              "when": "With the decorations extension loaded. The outer `scale` is always passed (default `1`), so it overrides the nested table’s `scale`."
             }
           ]
         },
@@ -11152,9 +11853,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -11169,6 +11878,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 755,
               "endLine": 791
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         }
@@ -11296,9 +12011,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -11313,6 +12036,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 824,
               "endLine": 839
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         }
@@ -11440,9 +12169,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -11457,6 +12194,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 840,
               "endLine": 855
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         }
@@ -11584,9 +12327,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -11601,6 +12352,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 856,
               "endLine": 892
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         }
@@ -11903,9 +12660,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -11920,6 +12685,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 729,
               "endLine": 754
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         },
@@ -12000,9 +12771,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -12017,6 +12796,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 924,
               "endLine": 960
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         },
@@ -12111,9 +12896,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -12128,6 +12921,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 893,
               "endLine": 923
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         },
@@ -12748,9 +13547,17 @@
         {
           "name": "border_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "TikZ drawing options for an optional outline of the target parallelogram.",
+          "description": "Drawing options for the optional outline: a TikZ string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "nil",
           "evidence": [
@@ -12765,6 +13572,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 1642,
               "endLine": 1682
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         }
@@ -12953,9 +13766,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. With a table, use its `clip` field instead of the outer `clip` field.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -12976,6 +13797,12 @@
               "file": "files/luadraw_graph.lua",
               "startLine": 588,
               "endLine": 635
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded; `DplotXY` forwards the table to `Dpolyline`."
             }
           ]
         },
@@ -13069,9 +13896,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "TikZ options passed to the tangent drawing method.",
+          "description": "A TikZ options string. With `len` set and the decorations extension loaded, a table is also accepted. Without `len`, the shorthand `Dtangent` call accepts only a string.",
           "optional": true,
           "defaultText": "\"\"",
           "insertDefault": "",
@@ -13087,6 +13922,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 306,
               "endLine": 319
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dseg",
+              "when": "With the decorations extension loaded and `len` is set. The table’s `scale` overrides the positional scale of `1` passed to `Dseg`."
             }
           ]
         },
@@ -13593,9 +14434,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. With a table, use its `clip` field instead of the outer `clip` field.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -13616,6 +14465,12 @@
               "file": "files/luadraw_graph.lua",
               "startLine": 588,
               "endLine": 635
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         },
@@ -13868,7 +14723,13 @@
             }
           ],
           "defaultText": "\"\"",
-          "insertDefault": ""
+          "insertDefault": "",
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded. Use the nested `clip` field instead of the outer `clip` field."
+            }
+          ]
         },
         {
           "name": "clip",
@@ -14004,9 +14865,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. With a table, use its `clip` field instead of the outer `clip` field.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -14027,6 +14896,12 @@
               "file": "files/luadraw_graph.lua",
               "startLine": 588,
               "endLine": 635
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "With the decorations extension loaded."
             }
           ]
         },
@@ -14128,9 +15003,17 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options applied only to this drawing instruction.",
+          "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -14145,6 +15028,12 @@
               "file": "doc/src/body-en/luadraw-doc2d-en-section-2-Graphics-Methods.tex",
               "startLine": 1094,
               "endLine": 1156
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpath",
+              "when": "With the decorations extension loaded; applies to the curve path, not to chord, control-point, or vertex overlays."
             }
           ]
         }

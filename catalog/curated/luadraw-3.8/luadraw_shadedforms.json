@@ -346,7 +346,8 @@
     {
       "id": "luadraw_shadedforms:graph:method:Dshadedregion",
       "summary": "Fills the region enclosed by a path with a palette gradient: clips the drawing to the path and runs Dshadedrectangle over the path's bounding box.",
-      "description": "Computes the path bounds, runs Dshadedrectangle on that rectangle, and clips the result to the path. The palette range is sampled over the bounding rectangle, not just inside the path.",
+      "description": "Samples the path to compute its bounds, explicitly opens a clipping scope for the path, then runs Dshadedrectangle over the bounding rectangle. The palette range is sampled over that rectangle, not just inside the path. The clip is emitted by the active Dpath implementation; with decorations loaded, use a center and point for a circle unless a callable global med is available for the three-point form.",
+      "includeDocumentation": ["luadraw.path-commands"],
       "signatures": [
         {
           "id": "luadraw_shadedforms:graph:method:Dshadedregion:1",
@@ -358,7 +359,7 @@
               "type": {
                 "kind": "table"
               },
-              "description": "Clipping path, in the mixed point and instruction format accepted by Dpath.",
+              "description": "Clipping path: a sequence of complex or real points, real numeric operands, and command strings.",
               "optional": false,
               "nil": false
             },
@@ -411,6 +412,12 @@
           "file": "files/extensions/luadraw_shadedforms.lua",
           "startLine": 276,
           "endLine": 283
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_graph.lua",
+          "startLine": 1772,
+          "endLine": 1790
         },
         {
           "sourceId": "luadraw-3.8",

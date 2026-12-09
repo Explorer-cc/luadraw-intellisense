@@ -461,9 +461,23 @@
         {
           "name": "tabs_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "TikZ drawing options for the glue tabs.",
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "When tabs is true, the options style the glue tabs in the flattened net."
+            }
+          ],
+          "description": "TikZ options string or, with the decorations extension, a Dpolyline options table for the glue tabs.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -488,7 +502,17 @@
               }
             ]
           },
-          "description": "TikZ options string for 2D facets, or a Dfacet options table for 3D facets. Nil uses the called drawing method’s defaults.",
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpolyline",
+              "when": "When to2d or tabs is true, the options style the flattened facets."
+            },
+            {
+              "id": "luadraw_graph3d:graph3d:method:Dfacet/options",
+              "when": "When neither to2d nor tabs is true, the options style the 3D facets."
+            }
+          ],
+          "description": "For 2D facets, use a TikZ options string or a decorated Dpolyline options table. For 3D facets, use a Dfacet options table. Nil uses the called drawing method’s defaults.",
           "optional": true,
           "defaultText": "nil",
           "evidence": [

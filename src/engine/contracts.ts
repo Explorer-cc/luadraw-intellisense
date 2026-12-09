@@ -37,10 +37,14 @@ export interface ResolvedCall {
   builtinRequire: boolean;
 }
 
-type TableUse = { range: Span; shape?: ObjectShape; sets: OptionSet[] };
+type OptionTable = { set: OptionSet; when: string | undefined };
+type TableUse = { range: Span; shape?: ObjectShape; tables: OptionTable[] };
+type FieldVariant = { field: OptionField; when: string | undefined };
+
+type FieldVariants = [FieldVariant, ...FieldVariant[]];
 
 export interface OptionContext {
-  fields: readonly { field: OptionField; sets: readonly string[] }[];
+  fields: readonly { name: string; variants: Readonly<FieldVariants> }[];
   used: ReadonlySet<string>;
   key?: string;
   prefix: string;
@@ -299,33 +303,42 @@ export class Contracts {
     const add = (
       span: Span,
       shape: ObjectShape | undefined,
-      set: OptionSet,
+      { set, when }: OptionTable,
     ): void => {
       if (offset <= span.start || offset > span.end) return;
       const previous = sites.get(span.start);
       if (previous) {
-        if (previous.sets.includes(set)) return;
-        previous.sets.push(set);
+        if (
+          previous.tables.some(
+            (table) => table.set === set && table.when === when,
+          )
+        )
+          return;
+        previous.tables.push({ set, when });
       } else {
         sites.set(span.start, {
           range: span,
           ...(shape ? { shape } : {}),
-          sets: [set],
+          tables: [{ set, when }],
         });
       }
       for (const field of set.fields) {
         if (!field.nestedOptionSet) continue;
         const value = shape?.fields.get(field.name);
-        const nested = this.catalog.optionSets.get(field.nestedOptionSet);
-        const child =
-          value?.kind === "object"
-            ? analysis.shapeAt(value.id, span.end)
-            : undefined;
+        if (value?.kind !== "object") continue;
+        const child = analysis.shapeAt(value.id, span.end);
         const location = child?.literal
           ? analysis.syntax.ranges.get(child.literal)
           : undefined;
-        if (nested && location && location.start > span.start)
-          add(location, child, nested);
+        if (!location || location.start <= span.start) continue;
+        for (const nested of this.catalog.optionTables(field.nestedOptionSet))
+          add(location, child, {
+            set: nested.set,
+            when:
+              when && nested.when
+                ? `${when} ${nested.when}`
+                : (when ?? nested.when),
+          });
       }
     };
     for (const call of analysis.invocations) {
@@ -349,10 +362,10 @@ export class Contracts {
           );
         }
         for (const signature of plausible) {
-          const id = parameterAt(signature, i)?.optionSet;
-          const set =
-            id === undefined ? undefined : this.catalog.optionSets.get(id);
-          if (set) add(span, argument.shape, set);
+          const reference = parameterAt(signature, i)?.optionSet;
+          if (reference)
+            for (const table of this.catalog.optionTables(reference))
+              add(span, argument.shape, table);
         }
       }
     }
@@ -361,16 +374,19 @@ export class Contracts {
       if (!table || use.range.start > table.range.start) table = use;
     }
     if (!table) return undefined;
-    const fields = new Map<string, { field: OptionField; sets: string[] }>();
-    for (const set of table.sets)
+    const fields = new Map<string, FieldVariants>();
+    for (const { set, when } of table.tables)
       for (const field of set.fields) {
-        const prior = fields.get(field.name);
-        if (prior) prior.sets.push(set.id);
-        else fields.set(field.name, { field, sets: [set.id] });
+        const variants = fields.get(field.name);
+        if (!variants) fields.set(field.name, [{ field, when }]);
+        else if (
+          !variants.some((item) => item.field === field && item.when === when)
+        )
+          variants.push({ field, when });
       }
     return fieldContext(
       table,
-      [...fields.values()],
+      Array.from(fields, ([name, variants]) => ({ name, variants })),
       analysis.syntax.tokens,
       offset,
     );
@@ -437,9 +453,11 @@ export class Contracts {
         });
         break;
       }
-      const optionSet = parameter.optionSet
-        ? this.catalog.optionSets.get(parameter.optionSet)
-        : undefined;
+      // Conditional links do not prove which downstream method receives the table.
+      const optionSet =
+        typeof parameter.optionSet === "string"
+          ? this.catalog.optionSets.get(parameter.optionSet)
+          : undefined;
       if (arg && optionSet)
         this.checkOptions(
           optionSet,
@@ -510,7 +528,7 @@ export class Contracts {
         });
         break;
       }
-      if (field.nestedOptionSet) {
+      if (typeof field.nestedOptionSet === "string") {
         const nested = this.catalog.optionSets.get(field.nestedOptionSet);
         if (nested)
           this.checkOptions(

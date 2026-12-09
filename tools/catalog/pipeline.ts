@@ -7,6 +7,7 @@ import {
 } from "node:fs";
 import { dirname, join } from "node:path";
 import {
+  optionChoices,
   parseCatalog,
   type Catalog,
   type SourceRef,
@@ -91,10 +92,12 @@ function curate(root: string): {
   entries: Map<string, Record<string, unknown>>;
   optionSets: Map<string, Record<string, unknown>>;
   types: Map<string, Record<string, unknown>>;
+  documentation: Map<string, Record<string, unknown>>;
 } {
   const entries = new Map<string, Record<string, unknown>>();
   const optionSets = new Map<string, Record<string, unknown>>();
   const types = new Map<string, Record<string, unknown>>();
+  const documentation = new Map<string, Record<string, unknown>>();
   const curated = join(root, "catalog", "curated");
   if (!existsSync(curated))
     throw new Error("Missing catalog/curated review records");
@@ -107,21 +110,69 @@ function curate(root: string): {
     if (
       typeof data !== "object" ||
       data === null ||
-      !("entries" in data) ||
+      (!("entries" in data) && !("documentation" in data)) ||
       Object.keys(data).some(
-        (key) => !["entries", "optionSets", "types"].includes(key),
+        (key) =>
+          !["entries", "optionSets", "types", "documentation"].includes(key),
       )
     ) {
       throw new Error(
-        `${file}: expected entries and optional optionSets or types`,
+        `${file}: expected entries or documentation, with optional optionSets or types`,
       );
     }
-    indexRecords(data.entries, entries, `${file}.entries`);
+    if ("entries" in data)
+      indexRecords(data.entries, entries, `${file}.entries`);
     if ("optionSets" in data)
       indexRecords(data.optionSets, optionSets, `${file}.optionSets`);
     if ("types" in data) indexRecords(data.types, types, `${file}.types`);
+    if ("documentation" in data)
+      indexRecords(data.documentation, documentation, `${file}.documentation`);
   }
-  return { entries, optionSets, types };
+  return { entries, optionSets, types, documentation };
+}
+
+function withDocumentation(
+  review: Record<string, unknown>,
+  fragments: ReadonlyMap<string, Record<string, unknown>>,
+  unused: Set<string>,
+): Record<string, unknown> {
+  if (review.includeDocumentation === undefined) return review;
+  const { includeDocumentation, description, evidence, ...entry } = review;
+  const name = String(entry.id);
+  if (
+    !Array.isArray(includeDocumentation) ||
+    !includeDocumentation.length ||
+    typeof description !== "string" ||
+    !Array.isArray(evidence)
+  )
+    throw new Error(`${name}: invalid documentation inclusion`);
+  const sections = [description];
+  const refs: unknown[] = [...evidence];
+  for (const id of includeDocumentation) {
+    if (typeof id !== "string")
+      throw new Error(`${name}: expected a documentation fragment id`);
+    const fragment = fragments.get(id);
+    if (
+      !fragment ||
+      typeof fragment.markdown !== "string" ||
+      !fragment.markdown.trim() ||
+      !Array.isArray(fragment.evidence) ||
+      !fragment.evidence.length
+    )
+      throw new Error(
+        `${name}: missing or invalid documentation fragment ${id}`,
+      );
+    unused.delete(id);
+    sections.push(fragment.markdown);
+    refs.push(...fragment.evidence);
+  }
+  return {
+    ...entry,
+    description: sections.join("\n\n"),
+    evidence: [
+      ...new Map(refs.map((ref) => [JSON.stringify(ref), ref])).values(),
+    ],
+  };
 }
 
 function assertCurrent(root: string, path: string, expected: string): void {
@@ -162,7 +213,9 @@ function checkEvidence(catalog: Catalog, sources: Sources): void {
         ...(signature.repeatGroup ?? []),
         ...(signature.trailingParameter ? [signature.trailingParameter] : []),
       ]) {
-        if (param.optionSet) usedOptions.add(param.optionSet);
+        if (param.optionSet)
+          for (const { id } of optionChoices(param.optionSet))
+            usedOptions.add(id);
         param.constraints?.forEach((rule) => check(rule.evidence));
       }
     }
@@ -177,8 +230,9 @@ function checkEvidence(catalog: Catalog, sources: Sources): void {
   const sets = new Map(catalog.optionSets.map((set) => [set.id, set]));
   for (const id of usedOptions) {
     for (const field of sets.get(id)?.fields ?? []) {
-      if (field.nestedOptionSet !== undefined)
-        usedOptions.add(field.nestedOptionSet);
+      if (field.nestedOptionSet)
+        for (const { id: nested } of optionChoices(field.nestedOptionSet))
+          usedOptions.add(nested);
     }
   }
   for (const set of catalog.optionSets)
@@ -194,6 +248,7 @@ function assembleCatalog(
   inventory: Inventory,
 ): Catalog {
   const curated = curate(root);
+  const unusedDocumentation = new Set(curated.documentation.keys());
   const missing: string[] = [];
   const entries = inventory.entries.map((structure) => {
     const review = curated.entries.get(structure.id);
@@ -209,7 +264,10 @@ function assembleCatalog(
       throw new Error(
         `${structure.id}: curated record must not duplicate structural key ${duplicated}`,
       );
-    return { ...structure, ...review };
+    return {
+      ...structure,
+      ...withDocumentation(review, curated.documentation, unusedDocumentation),
+    };
   });
   if (missing.length)
     throw new Error(
@@ -218,6 +276,10 @@ function assembleCatalog(
   if (curated.entries.size)
     throw new Error(
       `Orphaned curation: ${[...curated.entries.keys()].join(", ")}`,
+    );
+  if (unusedDocumentation.size)
+    throw new Error(
+      `Orphaned documentation: ${[...unusedDocumentation].join(", ")}`,
     );
   const result = parseCatalog({
     schemaVersion: inventory.schemaVersion,

@@ -27,6 +27,19 @@ function fixture(
   return { engine, text, offset, diagnostics, labels };
 }
 
+function displayedOptionTables(
+  markdown: string | undefined,
+  path: string,
+): string[][] {
+  const blocks = markdown?.split("\n\n") ?? [];
+  const title = `**\`${path}\` fields**`;
+  return blocks.flatMap((block, index) => {
+    if (!block.startsWith(title)) return [];
+    const table = blocks[index + 1]?.split("\n") ?? [];
+    return table[0]?.startsWith("| Field |") ? [table.slice(2)] : [];
+  });
+}
+
 describe("embedded LuaDraw 3.8 editor behavior", () => {
   it("resolves hyperbolic methods only after loading their extension", () => {
     const graph = "local g=luadraw.graph:new{}\n";
@@ -118,6 +131,262 @@ describe("embedded LuaDraw 3.8 editor behavior", () => {
     ).toBe(true);
     expect(sample.diagnostics()).toEqual([]);
   });
+
+  it("shows the shared gradient field options without hovering over another method", () => {
+    const sample = fixture(
+      block(
+        [
+          'require "luadraw_fields"',
+          'require "luadraw_decorations"',
+          "local g=luadraw.graph:new{}",
+          "g:Dgradient¦field(f, {})",
+        ].join("\n"),
+      ),
+    );
+    const nameHover = sample.engine.hover(uri, sample.offset)?.markdown;
+    expect(nameHover).toMatch(/`grid`[^\n]*default `\{25,25\}`/);
+    expect(nameHover).toContain("samples are taken between adjacent nodes");
+    expect(nameHover).toContain("Sampling rectangle {x1,x2,y1,y2}");
+    expect(displayedOptionTables(nameHover, "args.draw_options")[0]).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("| `anchor1d` |"),
+        expect.stringContaining("| `showanchor` |"),
+      ]),
+    );
+    const item = sample.engine
+      .completions(uri, sample.offset)
+      .find((completion) => completion.label === "Dgradientfield");
+    expect(item?.documentation).toMatch(/`grid`[^\n]*default `\{25,25\}`/);
+    expect(item?.documentation).toContain("`args.draw_options` fields");
+    const signature = sample.engine.signature(
+      uri,
+      sample.offset + "field(f, ".length,
+    );
+    expect(signature?.signatures[0]?.documentation).toMatch(
+      /`grid`[^\n]*default `\{25,25\}`/,
+    );
+    expect(signature?.signatures[0]?.documentation).toContain(
+      "`args.draw_options` fields",
+    );
+  });
+
+  it("shows nested option fields and their defaults under the full table path", () => {
+    const sample = fixture(
+      block(
+        'require "luadraw_shadedforms"\nlocal g=luadraw.graph:new{}\ng:Dshaded¦rectangle(0, 1, 0, 1, palette, {baroptions={digits=3}})',
+      ),
+    );
+    const nameHover = sample.engine.hover(uri, sample.offset)?.markdown;
+    expect(nameHover).toMatch(
+      /`options\.baroptions` fields[\s\S]*`digits`[^\n]*default `2`/,
+    );
+    expect(nameHover).toContain("Endpoints are inserted into this list.");
+    const keyOffset = sample.text.indexOf("baroptions") + 1;
+    expect(sample.engine.hover(uri, keyOffset)?.markdown).toMatch(
+      /`baroptions` fields[\s\S]*`digits`[^\n]*default `2`/,
+    );
+  });
+
+  it("shows the complete shared decoration table for each forwarding method", () => {
+    const sample = fixture(
+      block(
+        [
+          'require "luadraw_decorations"',
+          "local g=luadraw.graph:new{}",
+          "g:Dpolyline(L, {label='A'})",
+          "g:Dcartesian(f, {draw_options={label='B'}})",
+          "g:Dperiodic(f, {0,1}, {draw_options={label='C'}})",
+          "g:Dparametric(p, {draw_options='red'})",
+        ].join("\n"),
+      ),
+    );
+    const hover = (name: string) =>
+      sample.engine.hover(uri, sample.text.indexOf(`${name}(`) + 1)?.markdown;
+    const [polyline] = displayedOptionTables(hover("Dpolyline"), "options");
+    expect(polyline).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("| `close` |"),
+        expect.stringContaining("| `clip` | boolean \\|"),
+        expect.stringContaining("| `node_options` |"),
+      ]),
+    );
+    for (const name of ["Dcartesian", "Dperiodic"])
+      expect(
+        displayedOptionTables(hover(name), "options.draw_options"),
+      ).toEqual([polyline]);
+    expect(hover("Dparametric")).not.toContain("`options.draw_options` fields");
+  });
+
+  it("keeps path and polyline tables separate in 3D calls", () => {
+    const sample = fixture(
+      block(
+        [
+          'require "luadraw_decorations"',
+          "local g=luadraw.graph3d:new{}",
+          "g:D¦path3d(P, {label='A'})",
+        ].join("\n"),
+      ),
+      "3d",
+    );
+    const markdown = sample.engine.hover(uri, sample.offset)?.markdown;
+    const tables = displayedOptionTables(markdown, "draw_options");
+    expect(tables).toHaveLength(2);
+    const clipped = tables.find((rows) =>
+      rows.some((row) => row.startsWith("| `close` |")),
+    );
+    const path = tables.find((rows) => rows !== clipped);
+    expect(clipped).toEqual(
+      expect.arrayContaining([expect.stringContaining("| `clip` |")]),
+    );
+    expect(path).toEqual(
+      expect.arrayContaining([expect.stringContaining("| `label` |")]),
+    );
+    expect(path?.some((row) => row.startsWith("| `clip` |"))).toBe(false);
+  });
+
+  it("exposes both facet option tables and the tab table without rejecting an alternative", () => {
+    const sample = fixture(
+      block(
+        [
+          'require "luadraw_cvx_polyhedra_nets"',
+          'require "luadraw_decorations"',
+          "local g=luadraw.graph3d:new{}",
+          "g:Dpolyhedron_net(P, {facet_options={¦contrast=2}})",
+          "g:Dpolyhedron_net(P, {to2d=true, facet_options={label='A'}})",
+        ].join("\n"),
+      ),
+      "3d",
+    );
+    const markdown = sample.engine.hover(
+      uri,
+      sample.text.indexOf("Dpolyhedron_net") + 1,
+    )?.markdown;
+    expect(displayedOptionTables(markdown, "options.facet_options")).toEqual(
+      expect.arrayContaining([
+        expect.arrayContaining([expect.stringContaining("| `contrast` |")]),
+        expect.arrayContaining([expect.stringContaining("| `label` |")]),
+      ]),
+    );
+    expect(displayedOptionTables(markdown, "options.tabs_options")[0]).toEqual(
+      expect.arrayContaining([expect.stringContaining("| `showanchor` |")]),
+    );
+    expect(sample.labels()).toEqual(
+      expect.arrayContaining(["contrast", "label"]),
+    );
+    expect(sample.diagnostics()).toEqual([]);
+  });
+
+  it("keeps different POV-Ray options with their own calling forms", () => {
+    const sample = fixture(
+      block(
+        'require "luadraw_povray"\nlocal g=luadraw.graph3d:new{}\ng:Pov_¦surface(f, 0, 1, 0, 1, {})',
+      ),
+      "3d",
+    );
+    const [, sampled, expressions] = (
+      sample.engine.hover(uri, sample.offset)?.markdown ?? ""
+    ).split("```lua\n");
+    expect(sampled).toMatch(/`grid`[^\n]*default `\{25,25\}`/);
+    expect(sampled).not.toContain("`containedby`");
+    expect(expressions).toMatch(/`containedby`[^\n]*current 3D viewport/);
+    expect(expressions).not.toContain("`grid`");
+  });
+
+  it("shows ignored option values without presenting them as accepted controls", () => {
+    const sample = fixture(
+      block(
+        'require "luadraw_coils_chains"\nlocal g=luadraw.graph:new{}\ng:Dchain¦2(L, 1, {direction=-1})',
+      ),
+    );
+    const nameHover = sample.engine.hover(uri, sample.offset)?.markdown;
+    expect(nameHover).toMatch(/`direction`[^\n]*Ignored values: `1`, `-1`\./);
+    expect(nameHover).not.toContain("Suggested values: `1`, `-1`.");
+  });
+
+  it("distinguishes feasible-region options from objective line options", () => {
+    const sample = fixture(
+      block(
+        'require "luadraw_linprog"\nlocal g=luadraw.graph:new{}\ng:Dlinprog¦Region({}, {close=false}, {}, {sense="max"})',
+      ),
+    );
+    const [polygon, objective] = (
+      sample.engine.hover(uri, sample.offset)?.markdown ?? ""
+    ).split("**`objectives_options` fields**");
+    expect(polygon).toMatch(/`close`[^\n]*Ignored values: `false`/);
+    expect(polygon).not.toContain("`sense`");
+    expect(objective).toMatch(
+      /`sense`[^\n]*Allowed literal values: `"min"`, `"max"`, `"minmax"`/,
+    );
+  });
+
+  it("spells out path commands in each hover and retains the decoration-specific limit", () => {
+    const sample = fixture(
+      block(
+        [
+          "local g=luadraw.graph:new{}",
+          'g:D¦path({0, 1, "l"})',
+          'require "luadraw_decorations"',
+          'g:Dpath({0, 1, "l"})',
+          'require "luadraw_shadedforms"',
+          'g:Dshadedregion({0, 1, "l"}, palette, {})',
+        ].join("\n"),
+      ),
+    );
+    const core = sample.engine.hover(uri, sample.offset)?.markdown;
+    const decorated = sample.engine.hover(
+      uri,
+      sample.text.lastIndexOf("g:Dpath") + 3,
+    )?.markdown;
+    const region = sample.engine.hover(
+      uri,
+      sample.text.indexOf("g:Dshadedregion") + 3,
+    )?.markdown;
+    for (const hover of [core, decorated, region]) {
+      expect(hover).toContain('`center, p, r, sens, "ca"`');
+      expect(hover).toContain('`p1, ..., pn, r, "cla"`');
+    }
+    expect(core).not.toContain("calls the global med");
+    expect(decorated).toMatch(
+      /calls the global med[^\n]*errors if no callable med/,
+    );
+    expect(region).toContain("callable global med");
+  });
+
+  it.each([
+    ["load¦file(name)", /Other upvalues start as `nil`/],
+    ["pa¦irs(t)", /Otherwise returns `next`[\s\S]*field that does not exist/],
+    [
+      "coroutine.wr¦ap(f)",
+      /no boolean status[\s\S]*arguments become the results of the suspended `coroutine.yield`/,
+    ],
+    ["debug.getlo¦cal(1, 1)", /Tail calls do not count on the stack/],
+    [
+      'io.li¦nes(name, "n")',
+      /detects end of file[^\n]*closes the file[\s\S]*`"n"`: reads a Lua numeral/,
+    ],
+    ["string.by¦te(s, -99, 99)", /raise `i` to `1`[\s\S]*the range is empty/],
+    [
+      'string.pack¦size("z")',
+      /cannot use the variable-length `s\[n\]` or `z`[\s\S]*### Binary format strings/,
+    ],
+    [
+      'string.fi¦nd(s, "abc", 1, true)',
+      /no character in `pattern` is special[\s\S]*### Lua patterns[\s\S]*magic characters/,
+    ],
+    [
+      'string.for¦mat("%q", s)',
+      /`%q` is Lua's additional conversion[^\n]*double-quoted Lua literal/,
+    ],
+    ['os.da¦te("!*t")', /selects UTC[\s\S]*`%Z`[\s\S]*host and locale/],
+  ] as const)(
+    "spells out the Lua contract when hovering over %s",
+    (call, details) => {
+      const sample = fixture(block(call));
+      expect(sample.engine.hover(uri, sample.offset)?.markdown).toMatch(
+        details,
+      );
+    },
+  );
 
   it("infers constructor helpers and parameter passthrough without inventing a 3D receiver", () => {
     const sample = fixture(
@@ -687,7 +956,7 @@ g:Dpolyline(42)`),
       block("local g=luadraw.graph:new{}; g:Dcartesian(math.sin,{nb¦div=4})"),
     );
     expect(hover.engine.hover(uri, hover.offset)?.markdown).toMatch(
-      /default 4\b/i,
+      /default `?4\b/i,
     );
     const labels = fixture(
       block('local g=luadraw.graph:new{}; g:Dlabel("A", 0, {}, "B", 1, {po¦})'),

@@ -2300,9 +2300,23 @@
         {
           "name": "visibletrace",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "TikZ drawing options for the visible intersection arc. An empty string suppresses the arc.",
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpath",
+              "when": "When drawing the visible intersection arc or, if outline is true, the clipping outline."
+            }
+          ],
+          "description": "TikZ options string or decorated Dpath options table for the visible intersection arc. An empty string suppresses the arc, but outline can still request the clipping outline.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -2323,9 +2337,23 @@
         {
           "name": "hiddentrace",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "TikZ drawing options for the hidden intersection arc. An empty string suppresses the arc.",
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpath",
+              "when": "When drawing the hidden intersection arc."
+            }
+          ],
+          "description": "TikZ options string or decorated Dpath options table for the hidden intersection arc. An empty string suppresses the arc.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -2372,7 +2400,7 @@
           "type": {
             "kind": "boolean"
           },
-          "description": "When truthy, draw the full circular section if it faces the observer. Pass TikZ drawing options separately in section_options.",
+          "description": "When truthy, draw the full circular section if it faces the observer. Pass its drawing options separately in section_options.",
           "optional": true,
           "defaultText": "false",
           "evidence": [
@@ -2394,9 +2422,23 @@
         {
           "name": "section_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "TikZ drawing options passed to the visible section circle.",
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpath",
+              "when": "When section is truthy and the full circular section faces the observer."
+            }
+          ],
+          "description": "TikZ options string or decorated Dpath options table for the projected circular section.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [

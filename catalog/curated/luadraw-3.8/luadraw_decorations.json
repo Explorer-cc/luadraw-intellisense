@@ -1968,8 +1968,9 @@
     },
     {
       "id": "luadraw_decorations:graph:method:Dpath",
-      "summary": "Extension replacement of graph:Dpath: same path instruction language as the core, plus an options-table form that can place a label on the path.",
-      "description": "Draws a mixed point-and-command path and can label it at an explicit anchor, a point along the path, or a relative position in its bounds. The positional clip flag emits a clipping path.",
+      "summary": "Extension replacement for graph:Dpath that draws or clips a path and optionally places a label.",
+      "description": "Applies the current 2D matrix to path coordinates. A label can use an explicit anchor, a position along the first component, or a relative position in that component's bounds. For drawing, a path that needs clipping is wrapped in a viewport clipping scope when the graph has a bounding box. The positional clip flag instead emits a \\clip command without drawing options; a nonempty label is still processed.",
+      "includeDocumentation": ["luadraw.path-commands"],
       "signatures": [
         {
           "id": "luadraw_decorations:graph:method:Dpath:1",
@@ -2001,7 +2002,7 @@
                   ]
                 }
               },
-              "description": "Mixed sequence of complex points, numeric operands, and path commands such as m, l, b, c, ca, e, ea, s, la, cla, and cl.",
+              "description": "Sequence of complex or real points, real numeric operands, and command strings.",
               "optional": false,
               "nil": false
             },
@@ -2059,7 +2060,7 @@
                   ]
                 }
               },
-              "description": "Mixed sequence of complex points, numeric operands, and path commands such as m, l, b, c, ca, e, ea, s, la, cla, and cl.",
+              "description": "Sequence of complex or real points, real numeric operands, and command strings.",
               "optional": false,
               "nil": false
             },
@@ -2090,7 +2091,7 @@
       "examples": [],
       "limitations": [
         "The options-table keys close and clip are not used. Use path commands to close the path and the positional clip argument to request a clipping command.",
-        "The three-point circle command calls an unqualified med helper in the decorated path implementation. Use an explicit center or another circle method if that helper is not supplied."
+        "The three-point circle form calls the global med, not luadraw.med, and errors if no callable med is supplied. The center-and-point form does not call med."
       ],
       "evidence": [
         {

@@ -770,12 +770,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. The positional `clip` controls clipping before projection.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -828,12 +842,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction (shifted form taken when the fourth argument is not a number).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. The positional `clip` controls clipping before projection.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -939,12 +967,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded; the unclipped 3D branch (`clip = false` or omitted) draws a projected path."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded; `clip = true` samples and clips a 3D polyline before projection."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -1230,12 +1276,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. For a nonzero radius, both clipping branches forward these options; the point-only case ignores them.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded and the radius is nonzero; the unclipped 3D branch (`clip = false` or omitted) draws a projected path."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded and the radius is nonzero; `clip = true` samples and clips a 3D polyline before projection."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -1280,12 +1344,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string; shifts right if R-position holds a non-number.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. For a nonzero radius, both clipping branches forward these options; the point-only case ignores them.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded and the radius is nonzero; the unclipped 3D branch (`clip = false` or omitted) draws a projected path."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded and the radius is nonzero; `clip = true` samples and clips a 3D polyline before projection."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -1706,12 +1788,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. For at least one nonzero semi-axis, both clipping branches forward these options; the point-only case ignores them.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded and at least one semi-axis is nonzero; the unclipped 3D branch (`clip = false` or omitted) draws a projected path."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded and at least one semi-axis is nonzero; `clip = true` samples and clips a 3D polyline before projection."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -1836,12 +1936,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded; the unclipped 3D branch (`clip = false` or omitted) draws a projected path."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded; `clip = true` samples and clips a 3D polyline before projection."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -2227,12 +2345,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and `clip` is false or omitted; the projected line is drawn in the 2D view."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded and `clip = true`; the 3D line is clipped to the 3D box and drawn as a projected polyline."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -2275,12 +2411,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ options string.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dline",
+                  "when": "With the decorations extension loaded and `clip` is false or omitted; the projected line is drawn in the 2D view."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded and `clip = true`; the 3D line is clipped to the 3D box and drawn as a projected polyline."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -2410,7 +2564,13 @@
               "description": "TikZ drawing options for the strokes.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -2703,12 +2863,30 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpath",
+                  "when": "With the decorations extension loaded; the unclipped 3D branch (`clip = false` or omitted) draws a projected path."
+                },
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded; `clip = true` samples and clips a 3D polyline before projection."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -2820,12 +2998,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -2885,12 +3077,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction (shifted form taken when the mode position is not a number; mode then defaults to ld.all).",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. Pass it in the `mode` slot to select all four edges by default.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -3031,12 +3237,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction; empty by default.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. The positional `clip` still controls clipping before projection; the table’s `clip` applies to the projected polyline.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -3087,12 +3307,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded. The positional `clip` still controls clipping before projection; the table’s `clip` applies to the projected polyline.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dpolyline",
+                  "when": "With the decorations extension loaded."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -3300,7 +3534,7 @@
               "type": {
                 "kind": "number"
               },
-              "description": "Multiplies the natural length of the segment (about its first point, via the 2D Dseg scale behavior); 1 by default.",
+              "description": "Rescales the projected segment about its midpoint (default 1). Supply a number here to pass a decoration table in the following `draw_options` slot.",
               "optional": true,
               "nil": true,
               "defaultText": "1"
@@ -3308,12 +3542,26 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "String passed as-is to the TikZ \\\\draw instruction.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": true,
               "nil": true,
-              "defaultText": "\"\""
+              "defaultText": "\"\"",
+              "optionSet": [
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded and the positional `scale` is a number. The table’s `scale` overrides the positional scale."
+                }
+              ]
             },
             {
               "name": "clip",
@@ -3355,11 +3603,25 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "TikZ drawing options. The scale is 1.",
+              "description": "A TikZ options string, or a decoration options table when the decorations extension is loaded.",
               "optional": false,
-              "nil": false
+              "nil": false,
+              "optionSet": [
+                {
+                  "id": "decorations.Dseg",
+                  "when": "With the decorations extension loaded. The table’s `scale` overrides the fallback scale of `1`."
+                }
+              ]
             }
           ],
           "returns": [],
@@ -5008,7 +5270,7 @@
     {
       "id": "luadraw_graph3d:graph3d:method:Screenpos",
       "summary": "Returns the spatial point with a given screen position and (algebraic) distance from the screen plane.",
-      "description": "Maps a screen position to a 3D point displaced along the observer normal. The base implementation uses the screen basis vectors and inverse 3D matrix; central projection installs a separate implementation.",
+      "description": "The base implementation takes a LuaDraw complex value or a real Lua number (treated as the horizontal coordinate, with vertical coordinate zero). It forms re × ScreenX() + im × ScreenY() and adds d times the observer normal, mapping that normal through the inverse 3D matrix when the matrix is not the identity. The signed offset d defaults to 500. Central projection installs a separate implementation.",
       "signatures": [
         {
           "id": "luadraw_graph3d:graph3d:method:Screenpos/1",
@@ -5028,7 +5290,7 @@
                   }
                 ]
               },
-              "description": "Complex number (or value accepted by cpx.toComplex) giving the position on the screen plane.",
+              "description": "LuaDraw complex screen coordinates, or a real Lua number giving the horizontal coordinate with vertical coordinate zero.",
               "optional": false,
               "nil": false
             },
@@ -5063,6 +5325,12 @@
           "file": "files/luadraw_graph3d.lua",
           "startLine": 442,
           "endLine": 454
+        },
+        {
+          "sourceId": "luadraw-3.8",
+          "file": "files/luadraw_complex.lua",
+          "startLine": 30,
+          "endLine": 42
         },
         {
           "sourceId": "luadraw-3.8",
@@ -5329,7 +5597,8 @@
     {
       "id": "luadraw_graph3d:graph3d:method:Sortfacet",
       "summary": "Sorts a list of facets from farthest to closest to the observer (painter's algorithm order).",
-      "description": "Distance is g:Observer_distance of the facet centroid, computed on the matrix-transformed copy; the returned facets are the original ones. Displaying the sorted list from first to last implements the (naive) painter's technique, which is not always correct for large or elongated facets.",
+      "description": "Sorts a list of coordinate facets. A one-facet result is the input list itself; nil input gives no return value.",
+      "includeDocumentation": ["luadraw.facet-sort"],
       "signatures": [
         {
           "id": "luadraw_graph3d:graph3d:method:Sortfacet/1",
@@ -5384,7 +5653,7 @@
                   }
                 ]
               },
-              "description": "The facets of F sorted by increasing distance of their centroid to the observer (original, untransformed coordinates); F itself when it contains a single facet. Returns no value for nil or an empty list."
+              "description": "Sorted facet list with the original coordinates, or no value for nil or an empty list."
             }
           ],
           "preferred": true
@@ -5413,7 +5682,8 @@
     {
       "id": "luadraw_graph3d:graph3d:method:Sortpolyfacet",
       "summary": "Sorts the facets of a polyhedron from farthest to closest to the observer.",
-      "description": "Converts an indexed polyhedron to coordinate facets, then sorts them by projected centroid depth. The result contains the original vertices, not their transformed positions.",
+      "description": "Converts an indexed polyhedron {vertices, facets} to lists of 3D vertex coordinates, then delegates to Sortfacet. Each converted facet preserves the order of its vertex indices.",
+      "includeDocumentation": ["luadraw.facet-sort"],
       "signatures": [
         {
           "id": "luadraw_graph3d:graph3d:method:Sortpolyfacet/1",
@@ -5442,17 +5712,25 @@
           "returns": [
             {
               "type": {
-                "kind": "array",
-                "element": {
-                  "kind": "array",
-                  "element": {
-                    "kind": "ref",
-                    "name": "pt3d"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "array",
+                    "element": {
+                      "kind": "array",
+                      "element": {
+                        "kind": "ref",
+                        "name": "pt3d"
+                      },
+                      "minLength": 3
+                    }
                   },
-                  "minLength": 3
-                }
+                  {
+                    "kind": "nil"
+                  }
+                ]
               },
-              "description": "List of the polyhedron's facets (with 3D points, untransformed) sorted as in g:Sortfacet."
+              "description": "Sorted coordinate facets with the original points, or no value if the polyhedron has no facets."
             }
           ],
           "preferred": true
@@ -5471,15 +5749,9 @@
         },
         {
           "sourceId": "luadraw-3.8",
-          "file": "doc/src/body-en/luadraw-doc3d-en-section-4-Faceted-Solids.tex",
-          "startLine": 750,
-          "endLine": 799
-        },
-        {
-          "sourceId": "luadraw-3.8",
-          "file": "files/luadraw_graph3d.lua",
-          "startLine": 850,
-          "endLine": 873
+          "file": "files/luadraw_build3d.lua",
+          "startLine": 230,
+          "endLine": 244
         }
       ],
       "review": "verified"
@@ -8813,9 +9085,17 @@
         {
           "name": "border_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Raw TikZ options for the border.",
+          "description": "Border drawing options: a TikZ string, or a decoration options table when the decorations extension is loaded.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -8830,6 +9110,12 @@
               "file": "doc/src/body-en/luadraw-doc3d-en-section-3-Graphics-Methods.tex",
               "startLine": 291,
               "endLine": 363
+            }
+          ],
+          "nestedOptionSet": [
+            {
+              "id": "decorations.Dpath",
+              "when": "With the decorations extension loaded and `border = true`."
             }
           ]
         },

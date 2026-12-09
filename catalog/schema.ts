@@ -101,6 +101,11 @@ const constraint = z.discriminatedUnion("kind", [
       "invalid numeric bounds",
     ),
 ]);
+const optionReference = z.union([
+  text,
+  z.array(z.strictObject({ id: text, when: text })).min(1),
+]);
+
 const parameter = z.strictObject({
   name: z.union([identifier, z.literal("...")]),
   type: typeExpr,
@@ -108,7 +113,7 @@ const parameter = z.strictObject({
   optional: z.boolean(),
   nil: z.boolean(),
   variadic: z.boolean().optional(),
-  optionSet: text.optional(),
+  optionSet: optionReference.optional(),
   defaultText: text.optional(),
   constraints: z.array(constraint).optional(),
 });
@@ -132,7 +137,7 @@ const optionField = z.strictObject({
   suggestedValues: z.array(literal).optional(),
   allowedValues: z.array(literal).optional(),
   ignoredValues: z.array(literal).optional(),
-  nestedOptionSet: text.optional(),
+  nestedOptionSet: optionReference.optional(),
   constraints: z.array(constraint).optional(),
   evidence,
 });
@@ -241,6 +246,7 @@ export type Signature = z.infer<typeof signature>;
 export type Parameter = z.infer<typeof parameter>;
 export type OptionSet = z.infer<typeof optionSet>;
 export type OptionField = z.infer<typeof optionField>;
+export type OptionReference = z.infer<typeof optionReference>;
 export type Constraint = z.infer<typeof constraint>;
 export type Condition = z.infer<typeof condition>;
 export type ModuleRecord = z.infer<typeof moduleRecord>;
@@ -266,6 +272,13 @@ export type CuratedEntry = Omit<
 > & {
   review: "pending" | "verified";
 };
+
+export function* optionChoices(
+  reference: OptionReference,
+): IterableIterator<{ id: string; when?: string }> {
+  if (typeof reference === "string") yield { id: reference };
+  else yield* reference;
+}
 
 function fail(path: string, message: string): never {
   throw new Error(`Catalog ${path}: ${message}`);
@@ -335,9 +348,18 @@ export function parseCatalog(input: unknown): Catalog {
     });
   }
 
+  function checkOptionReference(
+    reference: OptionReference | undefined,
+    path: string,
+  ): void {
+    if (typeof reference === "string") ref(options, reference, path);
+    else
+      reference?.forEach(({ id }, i) => ref(options, id, `${path}[${i}].id`));
+  }
+
   function checkParameter(parameter: Parameter, path: string): void {
     checkContract(parameter, path);
-    ref(options, parameter.optionSet, `${path}.optionSet`);
+    checkOptionReference(parameter.optionSet, `${path}.optionSet`);
   }
 
   result.entries.forEach((entry, i) => {
@@ -391,9 +413,30 @@ export function parseCatalog(input: unknown): Catalog {
     index(set.fields, (field) => field.name, path);
     set.fields.forEach((field, j) => {
       checkContract(field, `${path}[${j}]`);
-      ref(options, field.nestedOptionSet, `${path}[${j}].nestedOptionSet`);
+      checkOptionReference(
+        field.nestedOptionSet,
+        `${path}[${j}].nestedOptionSet`,
+      );
     });
   });
+  const visitedOptions = new Set<string>();
+  const visitingOptions = new Set<string>();
+  function checkNesting(set: OptionSet): void {
+    if (visitedOptions.has(set.id)) return;
+    if (visitingOptions.has(set.id))
+      fail("$.optionSets", `cyclic nesting at ${set.id}`);
+    visitingOptions.add(set.id);
+    for (const field of set.fields) {
+      if (!field.nestedOptionSet) continue;
+      for (const { id } of optionChoices(field.nestedOptionSet)) {
+        const nested = options.get(id);
+        if (nested) checkNesting(nested);
+      }
+    }
+    visitingOptions.delete(set.id);
+    visitedOptions.add(set.id);
+  }
+  result.optionSets.forEach(checkNesting);
   result.types.forEach((type, i) => {
     const visited = new Set([type.id]);
     for (

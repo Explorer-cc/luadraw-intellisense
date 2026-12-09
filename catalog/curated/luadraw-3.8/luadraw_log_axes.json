@@ -98,7 +98,7 @@
       ],
       "limitations": [
         "Logarithmic axis bounds must be positive. State is stored in the extension, not independently per graph; do not interleave log views.",
-        "The options table is modified by Dlogaxes."
+        "For a recognized view type, the supplied options table is modified in place by Dlogaxes. It fills defaults and overwrites arrows with \"-\"; in logx and logy views it also replaces several paired fields (such as nbsubdiv, legend and tickpos) with the single value for the linear axis. Use a fresh table if you need the original pairs for another call."
       ],
       "evidence": [
         {
@@ -508,9 +508,27 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ drawing options.",
+              "optionSet": [
+                {
+                  "id": "decorations.Dseg",
+                  "when": "When log-view clipping is enabled, the options style the segment clipped to the log-view box."
+                },
+                {
+                  "id": "decorations.Dline",
+                  "when": "When log-view clipping is disabled, the options style the line through the converted points."
+                }
+              ],
+              "description": "TikZ options string or a decorated options table; the available fields depend on whether log-view clipping is enabled.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -612,9 +630,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ drawing options.",
+              "optionSet": "decorations.Dpolyline",
+              "description": "TikZ options string or, with the decorations extension, a Dpolyline options table. The table form uses its own clip field rather than the log-view rectangle.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -674,9 +701,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ drawing options; this shorthand does not preserve the log clip rectangle with the standard Dpolyline.",
+              "optionSet": "decorations.Dpolyline",
+              "description": "TikZ options string or a decorated Dpolyline options table. This shorthand does not preserve the positional log-view rectangle.",
               "optional": false,
               "nil": false
             }
@@ -686,7 +722,7 @@
       ],
       "examples": ["g:Dlogpolyline(L, false, \"blue\")"],
       "limitations": [
-        "A nonpositive sample is removed rather than creating a break. Use the explicit boolean argument to keep the passed log clip rectangle with standard Dpolyline. A prior view’s clip rectangle can persist after Beginlogview(..., {clip=false})."
+        "A nonpositive sample is removed rather than creating a break. With a TikZ options string, supply an explicit boolean before it to preserve the log-view rectangle. With a decorated options table, supply the rectangle in its clip field. A prior view’s clip rectangle can persist after Beginlogview(..., {clip=false})."
       ],
       "evidence": [
         {

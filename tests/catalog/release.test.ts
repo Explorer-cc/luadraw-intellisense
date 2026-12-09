@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { unzipSync } from "fflate";
 import { describe, expect, it } from "vitest";
+import { parseCatalog } from "../../catalog/schema";
 import {
   generateCatalog,
   generateInventory,
@@ -111,6 +112,35 @@ describe("offline catalogue release", () => {
         endLine: 6,
       }),
     ).toThrow(/Blank source evidence/);
+  });
+
+  it("rejects unavailable or cyclic nested option table references", () => {
+    const catalog = parseCatalog(JSON.parse(readFileSync(generated, "utf8")));
+    const vectorFields = "fields.vector";
+    const withReference = (id: string) => ({
+      ...catalog,
+      optionSets: catalog.optionSets.map((set) =>
+        set.id === vectorFields
+          ? {
+              ...set,
+              fields: set.fields.map((field) =>
+                field.name === "draw_options"
+                  ? {
+                      ...field,
+                      nestedOptionSet: [{ id, when: "A drawing branch." }],
+                    }
+                  : field,
+              ),
+            }
+          : set,
+      ),
+    });
+    expect(() => parseCatalog(withReference("missing.option.table"))).toThrow(
+      /unknown reference missing\.option\.table/,
+    );
+    expect(() => parseCatalog(withReference(vectorFields))).toThrow(
+      /cyclic nesting at fields\.vector/,
+    );
   });
 
   it("rejects duplicate and pending records instead of shadowing or omitting them", () => {

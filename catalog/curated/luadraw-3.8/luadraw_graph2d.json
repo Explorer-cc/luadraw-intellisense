@@ -173,7 +173,7 @@
     {
       "id": "luadraw_graph2d:graph:method:Daxes",
       "summary": "Draw Cartesian axes or a graduated frame.",
-      "description": "Draws the x and y axes with optional ticks, tick labels, legends, and a grid. Fields with two values are ordered x then y, except grid uses {vertical, horizontal}. Daxes fills in defaults on the supplied options table.",
+      "description": "Draws the x and y axes with optional ticks, tick labels, legends, and a grid. Fields with two values are ordered x then y, except grid uses {vertical, horizontal}. Daxes fills in defaults on the supplied options table. With drawbox=true it draws a graduated rectangle instead of the crossing axes, using the current coordinate-system bounds on each axis whose limits are \"auto\" and explicit limits otherwise. The frame uses the requested graduation steps, with tick labels and axis legends on the bottom and left. It temporarily replaces options.limits with the resolved bounds and restores that field after drawing.",
       "signatures": [
         {
           "id": "draw",
@@ -270,7 +270,7 @@
         "g:Daxes({0, 1, 1}, {grid = {true, false}, arrows = \"-Stealth\"})"
       ],
       "limitations": [
-        "When drawbox is true, layout and grid behavior come from Dgradbox; in particular individual grid directions are not forwarded to its grid."
+        "In drawbox mode a grid is drawn in both directions if either grid direction is enabled; the frame does not honor the individual direction flags."
       ],
       "evidence": [
         {
@@ -283,7 +283,7 @@
           "sourceId": "luadraw-3.8",
           "file": "files/luadraw_graph2d.lua",
           "startLine": 695,
-          "endLine": 712
+          "endLine": 775
         },
         {
           "sourceId": "luadraw-3.8",

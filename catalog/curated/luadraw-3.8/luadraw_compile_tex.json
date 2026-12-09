@@ -825,9 +825,18 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options passed to drawing commands.",
+          "nestedOptionSet": "decorations.Dpath",
+          "description": "TikZ options string or, with the decorations extension, a Dpath options table for the glyph paths.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -1061,9 +1070,18 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "Extra TikZ options passed to drawing commands.",
+          "nestedOptionSet": "decorations.Dpath",
+          "description": "TikZ options string or, with the decorations extension, a Dpath options table for the projected glyph paths. Dpath3d is called without clipping.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [

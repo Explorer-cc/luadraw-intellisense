@@ -223,9 +223,18 @@
             {
               "name": "draw_options",
               "type": {
-                "kind": "string"
+                "kind": "union",
+                "types": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "table"
+                  }
+                ]
               },
-              "description": "Extra TikZ drawing options.",
+              "optionSet": "decorations.Dpolyline",
+              "description": "TikZ options string or, with the decorations extension, a Dpolyline options table.",
               "optional": true,
               "nil": true,
               "defaultText": "\"\""
@@ -258,7 +267,7 @@
                   }
                 ]
               },
-              "description": "Optional clipping rectangle; false disables clipping. Supply a draw-options string (possibly empty) to forward clipping correctly.",
+              "description": "Optional clipping rectangle; false disables clipping. This positional argument applies when draw_options is a string (possibly empty). A decorated options table instead takes its rectangle from its clip field.",
               "optional": true,
               "nil": true,
               "constraints": [
@@ -290,7 +299,7 @@
       ],
       "examples": ["g:DplotXY({\"A\",\"B\",\"C\"}, {2,4,3}, \"blue\")"],
       "limitations": [
-        "With the standard Dpolyline installed, pass a string (even \"\") rather than nil as draw_options if supplying a clipping rectangle; otherwise the rectangle lands in the drawing-options slot."
+        "With standard Dpolyline, pass a string (even \"\") instead of nil as draw_options if supplying a clipping rectangle; otherwise the rectangle lands in the drawing-options slot. With a decorated options table, the positional clip argument is ignored."
       ],
       "evidence": [
         {
@@ -934,9 +943,18 @@
         {
           "name": "field_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "TikZ drawing options for vectors.",
+          "nestedOptionSet": "decorations.Dpolyline",
+          "description": "TikZ options string or, with the decorations extension, a Dpolyline options table for the projected vectors.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
@@ -1538,9 +1556,18 @@
         {
           "name": "draw_options",
           "type": {
-            "kind": "string"
+            "kind": "union",
+            "types": [
+              {
+                "kind": "string"
+              },
+              {
+                "kind": "table"
+              }
+            ]
           },
-          "description": "TikZ options forwarded to Dpolyline.",
+          "nestedOptionSet": "decorations.Dpolyline",
+          "description": "TikZ options string or, with the decorations extension, a Dpolyline options table. The table form uses its own clip field instead of the sampling rectangle.",
           "optional": true,
           "defaultText": "\"\"",
           "evidence": [
